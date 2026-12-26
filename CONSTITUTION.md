@@ -159,6 +159,15 @@ This extends beyond agents to any autonomous process — CI pipelines, local pla
 
 ---
 
+### 16. What Can Be Lost
+**Things and places can be lost for good. People can't.** Nobody dies here and nobody is hurt for good. What was broken, burnt, given away or washed out stays gone, no frame brings it back, and somebody minds.
+
+- **Nobody chooses the bad luck.** It comes from a public random number of that morning, written down with its address, so that anybody can check it and nobody can throw again.
+- **What people do counts the next morning.** Luck decides what happens, never what they make of it.
+- A child might open this page. Every story here keeps to that.
+
+---
+
 ## Design Guardrails
 
 These keep us honest when building new features:
@@ -229,8 +238,9 @@ This constitution can be amended by submitting a PR to `CONSTITUTION.md`. Like e
 | 2026-03-28 | 15 | Added Worktrees, Not Wrecking Balls | Autonomous agents must use git worktrees for isolation. Good citizenship = no clobbering shared state. |
 | 2026-03-28 | Guardrails | Added "Isolated Writes" | Programmatic writes must run in worktrees, not the shared working tree. |
 | 2026-03-28 | 10a | Added Data Sloshing principle | Universe state flows into terrain/weather/audio via seed system. Client-side interpolation between polls keeps world alive. Every data point has a visual expression. |
+| 2026-12-26 | 16 | Added What Can Be Lost | Everybody's health stood at 100 of 100, and nothing that happened mattered. The owner left it to the platform to decide. |
 
 
 ---
 
-*Ratified: 2026-02-10 · Amended: 2026-03-28*
+*Ratified: 2026-02-10 · Amended: 2026-12-26*

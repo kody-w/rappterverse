@@ -432,6 +432,7 @@ const WorldAgents = {
         this.portalMeshes = [];
 
         const objects = GameState.getWorldObjects(worldId);
+        this._madeShown = objects.filter(o => o.made).map(o => o.id).join();
         objects.forEach(obj => {
             if (obj.type === 'portal') this.createPortal(scene, obj);
             else if (obj.type === 'browser') this.createScreen(scene, obj, worldId);
@@ -562,7 +563,43 @@ const WorldAgents = {
         });
     },
 
+    // What people here made or found: [shape, sizes, x, y, z, colour] for each part. Rough, but a bench is a bench.
+    MADE: {
+        box:    [['b', [1.2, 0.8, 0.9], 0, 0.4, 0, 0x9a6b3f], ['b', [1.3, 0.12, 1], 0, 0.86, 0, 0x7a5230]],
+        book:   [['b', [0.9, 0.14, 0.65], 0, 0.75, 0, 0xb04a3a], ['b', [0.8, 0.7, 0.55], 0, 0.35, 0, 0x6b5a48]],
+        sign:   [['b', [0.12, 1.8, 0.12], 0, 0.9, 0, 0x7a5230], ['b', [1.6, 0.8, 0.1], 0, 1.7, 0.05, 0xd8c08a]],
+        plant:  [['c', [0.4, 0.3, 0.5], 0, 0.25, 0, 0xa8573a], ['s', [0.5], 0, 0.9, 0, 0x4f9a4a], ['s', [0.32], 0.3, 1.2, 0.1, 0x67b35c]],
+        lamp:   [['c', [0.08, 0.12, 1.5], 0, 0.75, 0, 0x55504a], ['s', [0.3], 0, 1.65, 0, 0xffd27a, 1]],
+        cloth:  [['b', [1.4, 0.18, 1], 0, 0.1, 0, 0x8a6fb0], ['b', [1.1, 0.16, 0.8], 0.05, 0.26, 0, 0xa58acb]],
+        tool:   [['c', [0.06, 0.06, 2], 0, 1, 0, 0x8a6238, 0, 0.25], ['b', [0.7, 0.14, 0.2], -0.26, 1.95, 0, 0x8d9499]],
+        pot:    [['c', [0.55, 0.4, 0.7], 0, 0.35, 0, 0x6d7278], ['c', [0.6, 0.6, 0.08], 0, 0.74, 0, 0x8d9499]],
+        bench:  [['b', [2, 0.14, 0.6], 0, 0.6, 0, 0x9a6b3f], ['b', [0.14, 0.6, 0.5], -0.8, 0.3, 0, 0x7a5230], ['b', [0.14, 0.6, 0.5], 0.8, 0.3, 0, 0x7a5230]],
+        statue: [['b', [0.9, 0.5, 0.9], 0, 0.25, 0, 0x8d9499], ['c', [0.25, 0.4, 1.1], 0, 1.05, 0, 0xc9cdd1], ['s', [0.28], 0, 1.8, 0, 0xc9cdd1]],
+        wheel:  [['t', [0.7, 0.1], 0, 0.8, 0, 0x7a5230], ['b', [1.3, 0.08, 0.08], 0, 0.8, 0, 0x9a6b3f], ['b', [0.08, 1.3, 0.08], 0, 0.8, 0, 0x9a6b3f]],
+        door:   [['b', [1.2, 2.2, 0.12], 0, 1.1, 0, 0x9a6b3f], ['s', [0.07], 0.42, 1.1, 0.12, 0xd8c08a]]
+    },
+
+    createMade(scene, obj) {
+        const group = new THREE.Group();
+        (this.MADE[obj.model] || this.MADE.box).forEach(([shape, size, x, y, z, colour, glows, leans]) => {
+            const geo = shape === 'b' ? new THREE.BoxGeometry(...size) : shape === 'c' ? new THREE.CylinderGeometry(size[0], size[1], size[2], 12)
+                : shape === 's' ? new THREE.SphereGeometry(size[0], 12, 10) : new THREE.TorusGeometry(size[0], size[1], 8, 20);
+            const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+                color: colour, emissive: colour, emissiveIntensity: glows ? 1 : 0.18, roughness: 0.8, metalness: 0.05
+            }));
+            mesh.position.set(x, y, z);
+            if (leans) mesh.rotation.z = leans;
+            group.add(mesh);
+        });
+        const ground = typeof WorldTerrain !== 'undefined' && WorldTerrain.getHeight ? WorldTerrain.getHeight(obj.position.x, obj.position.z) : 0;
+        group.position.set(obj.position.x, ground || 0, obj.position.z);
+        group.userData.made = obj;
+        scene.add(group);
+        this.objectMeshes.push(group);
+    },
+
     createDecoration(scene, obj) {
+        if (obj.made) { this.createMade(scene, obj); return; }
         const color = new THREE.Color(obj.color || '#ffffff');
         let geo;
         switch(obj.model) {

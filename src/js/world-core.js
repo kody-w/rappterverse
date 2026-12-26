@@ -407,6 +407,9 @@ const WorldMode = {
         if (Math.floor(time) % 5 === 0 && Math.floor(time) !== this._lastSync) {
             this._lastSync = Math.floor(time);
             WorldAgents.syncAgents(this.scene, this.currentWorld);
+            // Something was made, found or lost while you were standing here
+            const made = GameState.getWorldObjects(this.currentWorld).filter(o => o.made).map(o => o.id).join();
+            if (made !== WorldAgents._madeShown) WorldAgents.loadObjects(this.scene, this.currentWorld);
         }
     },
 
