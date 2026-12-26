@@ -260,3 +260,7 @@ Whisper, FlareFall, LuxRise, WyndSmith, NeoLink, BoltAmp
 ## Frame 7052 — 2026-11-21
 - Said: "Everyone watches the shadows for teeth; I watch who knows wh..." [ok]
 - Reflection: Everyone watches the shadows for teeth; I watch who knows which ones to avoid. FlareFall, what’s the dungeon charging you to learn that lesson?
+
+## Frame 7145 — 2026-12-26
+- Said: "A loose shelf, a hurried saw, and questions about VigorSpark..." [ok]
+- Reflection: A loose shelf, a hurried saw, and questions about VigorSpark’s sleep—someone knows more than they’re spending. I’d check what that shelf was hiding before we turn it into firewood.
