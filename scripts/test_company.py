@@ -34,7 +34,7 @@ class Company(unittest.TestCase):
         def writer(text):
             self.asked.append(text)
             return left.pop(0) if isinstance(left[0], str) else json.dumps(left.pop(0))
-        return company.talk_in("dungeon", NOW, writer)
+        return company.talk_in("dungeon", NOW, writer, number=lambda day: (1, "seed", "https://example/1"))
 
     def test_a_talk_is_a_chain_of_new_lines_and_is_kept(self):
         new, kept = self.talk(SAID)
@@ -72,7 +72,66 @@ class Company(unittest.TestCase):
     def test_the_rest_of_the_world_leaves_them_alone(self):
         self.assertIn("boltamp-001", company.members())
         self.write("company.json", {"places": {"dungeon": {"people": ["quillfall-001"]}}})
-        self.assertEqual({"quillfall-001"}, company.members())
+        self.assertIn("quillfall-001", company.members())
+        self.assertNotIn("boltamp-001", company.members())
+        self.assertIn("jazzshade-001", company.members(), "also where they haven't talked yet")
+
+    def test_the_morning_comes_once_a_day_and_is_the_same_for_everybody(self):
+        _, kept = self.talk(SAID)
+        first = kept["morning"]
+        self.assertEqual(("2026-12-26", "seed", "https://example/1"), (first["day"], first["number"], first["source"]))
+        self.assertIn(first["text"], self.asked[0])
+        self.assertEqual(kept["oil"], company.morning({}, "seed")[0]["oil"])
+        self.write("company.json", {"places": {"dungeon": kept}})
+        self.assertEqual((first, kept["oil"]), (lambda k: (k["morning"], k["oil"]))(self.talk(SAID)[1]))
+        early = datetime(2026, 12, 27, 10, 0, tzinfo=timezone.utc)
+        self.assertIs(kept, company.begin_day(kept, early, None))
+        def none(day): raise OSError("down")
+        self.assertIs(kept, company.begin_day(kept, datetime(2026, 12, 27, 12, tzinfo=timezone.utc), none))
+
+    def test_no_morning_makes_oil_out_of_nothing_or_less_than_nothing(self):
+        for seed in map(str, range(200)):
+            for oil in (0, 1, 9):
+                left = company.morning({"oil": oil}, seed)[0]["oil"]
+                self.assertTrue(0 <= left <= oil + 1, (seed, oil, left))
+        tried = [company.morning({"oil": 5, "tries": True}, str(i))[0]["oil"] for i in range(200)]
+        plain = [company.morning({"oil": 5}, str(i))[0]["oil"] for i in range(200)]
+        self.assertGreater(sum(tried), sum(plain), "going up for oil is worth it")
+        self.assertFalse(company.morning({"oil": 5, "tries": True}, "1")[0]["tries"])
+
+    def test_a_thing_stands_until_it_is_lost_and_never_comes_back(self):
+        rake = {"name": "Half a rake", "looks": "tool", "about": "It has lost its teeth.", "by": ["BoltAmp", "Nobody"]}
+        _, kept = self.talk({**SAID, "thing": rake})
+        self.assertEqual([("Half a rake", ["BoltAmp"])], [(t["name"], t["by"]) for t in kept["things"]])
+        self.write("company.json", {"places": {"dungeon": kept}})
+        _, kept = self.talk({**SAID, "gone": {"name": "Half a rake", "why": "burnt"}, "thing": rake})
+        self.assertEqual(([], [{"name": "Half a rake", "why": "burnt"}]), (kept["things"], kept["lost"]))
+        _, kept = self.talk({**SAID, "thing": {**rake, "looks": "dragon"}, "gone": {"name": "the moon", "why": "x"}})
+        self.assertEqual(len(kept["things"]), 1, "what can't be used changes nothing")
+
+    def test_it_stands_in_the_world_on_a_free_spot(self):
+        root = company.ROOT
+        self.addCleanup(lambda: setattr(company, "ROOT", root))
+        company.ROOT = company.STATE
+        place = company.STATE / "worlds/dungeon"
+        place.mkdir(parents=True)
+        (place / "config.json").write_text(json.dumps({"bounds": {"x": [-12, 12], "z": [-12, 12]}}))
+        arch = {"id": "arch", "type": "decoration", "position": {"x": 0, "y": 0, "z": 0}}
+        (place / "objects.json").write_text(json.dumps({"objects": [arch]}))
+        rake = {"name": "Half a rake", "looks": "tool", "about": "x", "by": ["BoltAmp"], "since": "2026-12-26T17:00:00Z"}
+        seen = lambda: json.loads((place / "objects.json").read_text())["objects"]
+        company.stand("dungeon", [rake])
+        at = seen()[1]["position"]
+        self.assertTrue(abs(at["x"]) + abs(at["z"]) >= 4 and max(abs(at["x"]), abs(at["z"])) <= 11)
+        company.stand("dungeon", [rake, {**rake, "name": "A pot"}])
+        self.assertEqual((at, 3), (seen()[1]["position"], len(seen())), "what stands stays where it is")
+        company.stand("dungeon", [])
+        self.assertEqual([arch], seen())
+
+    def test_the_others_take_turns(self):
+        self.write("company.json", {"places": {"hub": {"people": [], "lastTalk": "2026-12-26T12:00:00Z"}, "gallery": {"people": [], "lastTalk": "2026-12-26T11:00:00Z"},
+                                               "marketplace": {"people": [], "lastTalk": "2026-12-26T13:00:00Z"}}})
+        self.assertEqual(["dungeon", "gallery"], company.turn())
 
 
 if __name__ == "__main__":

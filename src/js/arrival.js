@@ -217,6 +217,14 @@ const Arrival = {
         return best;
     },
 
+    // Something made or found here that you are standing at
+    nearestThing() {
+        const me = WorldMode.player && WorldMode.player.mesh.position;
+        const at = me && WorldAgents.objectMeshes.filter(o => o.userData.made)
+            .map(o => [Math.hypot(o.position.x - me.x, o.position.z - me.z), o.userData.made]).sort((a, b) => a[0] - b[0])[0];
+        return at && at[0] < 3 ? at[1] : null;
+    },
+
     render() {
         const box = document.getElementById('near-you');
         if (!box || GameState.mode !== 'world' || !this.peaceful(GameState.currentWorld)) return;
@@ -226,11 +234,12 @@ const Arrival = {
         const id = this.held ? this.personId : this.nearest();
         const words = this.lastWords(GameState.currentWorld);
         const talking = this.held && this.talk.length ? this.talk : null;
-        const said = talking ? talking[this.step] : words.find(m => m.author.id === id);
+        const thing = this.held ? null : this.nearestThing();
+        const said = thing ? null : talking ? talking[this.step] : words.find(m => m.author.id === id);
         const over = !talking || this.step === talking.length - 1;
         const others = talking ? [] : words.filter(m => m.author.id !== id).slice(0, 3);
         const when = said ? DataManager.ago(Date.now() - Date.parse(said.timestamp)) : '';
-        const now = JSON.stringify([id, said && said.id, when, this._story, others.map(m => m.id), door && door.name]);
+        const now = JSON.stringify([id, said && said.id, when, this._story, thing && thing.id, others.map(m => m.id), door && door.name]);
         if (now === this._shown) return;
         this._shown = now;
         const line = (tag, cls, text, to) => {
@@ -241,9 +250,10 @@ const Arrival = {
             return el;
         };
         box.textContent = '';
-        line('div', 'near-name', id ? GameState.getAgentName(id) : WORLDS[GameState.currentWorld].name, box);
-        line('div', 'near-when', said ? 'said this ' + when : id ? 'has not said anything here lately' : 'Nobody is beside you.', box);
+        line('div', 'near-name', thing ? thing.name : id ? GameState.getAgentName(id) : WORLDS[GameState.currentWorld].name, box);
+        line('div', 'near-when', thing ? (thing.by && thing.by.length ? 'by ' + thing.by.join(' and ') : 'found here') : said ? 'said this ' + when : id ? 'has not said anything here lately' : 'Nobody is beside you.', box);
         if (said) line('div', 'near-words', '\u201c' + said.content + '\u201d', box);
+        if (thing) line('div', 'near-words', thing.description || '', box);
         if (this._story) line('div', 'near-story', this._story, box);
         const row = line('div', 'near-others', others.length ? 'Go to' : '', box);
         const press = (text, does) => {
@@ -282,8 +292,10 @@ const Arrival = {
         let text = 'Nobody has written that down yet.';
         try {
             const res = await fetch(`${RAW}/state/company.json?_=${Date.now()}`, { cache: 'no-store' });
-            const now = res.ok && (await res.json()).places[world].now;
-            if (Array.isArray(now) && now.length) text = now.slice(-5).map(n => '\u2022 ' + n).join('\n');
+            const place = res.ok && (await res.json()).places[world];
+            const lines = [...(place.morning ? ['This morning: ' + place.morning.text] : []), ...place.now.slice(-5),
+                ...(place.lost || []).slice(-2).map(l => 'Lost for good: ' + l.name + (l.why ? ', ' + l.why : ''))];
+            if (lines.length) text = lines.map(n => '\u2022 ' + n).join('\n');
         } catch(e) { /* the talk can be followed without it */ }
         if (GameState.currentWorld !== world) return;
         this._story = text;
