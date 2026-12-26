@@ -4119,6 +4119,28 @@ const DataManager = {
         }
     },
 
+    // Is anything happening? Goes by when the world last moved, never by whether a file could be fetched: this light once
+    // said LIVE for 34 days over a world that stood still.
+    worldPulse(data, now) {
+        const at = value => { const t = Date.parse(value || ''); return Number.isFinite(t) && t <= now + 300000 ? t : 0; };
+        const said = (Array.isArray(data.chat) ? data.chat : []).reduce((best, m) => at(m && m.timestamp) > at(best && best.timestamp) ? m : best, null);
+        const last = Math.max(at(data.frameCounter && data.frameCounter.last_frame_at), at(said && said.timestamp));
+        if (!last) return { label: "CAN'T TELL", color: '#d29922', title: 'The world does not say when it last moved.' };
+        const minutes = Math.max(0, Math.round((now - last) / 60000));
+        const ago = minutes < 1 ? 'just now' : minutes < 60 ? minutes + ' min ago' : minutes < 2880 ? Math.round(minutes / 60) + ' h ago' : Math.round(minutes / 1440) + ' days ago';
+        if (minutes > 120) return { label: 'ASLEEP · ' + ago, color: '#8b949e', title: 'Nothing has happened here since ' + new Date(last).toUTCString() + '.' };
+        const who = said && last - at(said.timestamp) < 3600000 && said.author && said.author.name;
+        return { label: 'AWAKE · ' + ago, color: '#00ff88', title: who ? who + ' was the last to speak.' : 'The world last moved ' + ago + '.' };
+    },
+
+    _showPulse() {
+        const pulse = this.worldPulse(GameState.data, Date.now());
+        this._setLiveState(pulse.label, pulse.color);
+        const text = document.querySelector('.status-text');
+        if (text) text.title = pulse.title;
+        this._pulseShown = true;
+    },
+
     _notifyConsumer(label, callback) {
         try {
             callback();
@@ -4249,7 +4271,7 @@ const DataManager = {
 
     async _fetchAndApply(generation, signal) {
         this._showStatus('Syncing...');
-        this._setLiveState('SYNCING', '#00d4ff');
+        if (!this._pulseShown) this._setLiveState('SYNCING', '#00d4ff');
         try {
             const loaded = await this._loadSnapshot(signal);
             if (generation !== this._generation) return { ok: false, superseded: true };
@@ -4258,7 +4280,7 @@ const DataManager = {
                 this.lastFetch = Date.now();
                 this.lastSuccessfulFetch = this.lastFetch;
                 this._showStatus(null);
-                this._setLiveState('LIVE', '#00ff88');
+                this._showPulse();
                 return { ok: true, unchanged: true };
             }
 
@@ -4269,10 +4291,10 @@ const DataManager = {
 
             if (loaded.optionalFailures.length) {
                 this._showStatus('Degraded — optional state unavailable', true);
-                this._setLiveState('DEGRADED', '#d29922');
+                this._showPulse();
             } else {
                 this._showStatus(null);
-                this._setLiveState('LIVE', '#00ff88');
+                this._showPulse();
             }
 
             if (GameState.debug) {
@@ -4300,7 +4322,8 @@ const DataManager = {
             if (generation !== this._generation) return { ok: false, superseded: true };
             const hasSnapshot = this.lastSuccessfulFetch > 0;
             this._showStatus(hasSnapshot ? 'Stale — using last known state' : 'Offline — state unavailable', true);
-            this._setLiveState(hasSnapshot ? 'STALE' : 'OFFLINE', '#f85149');
+            this._pulseShown = false;
+            this._setLiveState("CAN'T TELL", '#f85149');
             if (GameState.debug) console.warn('[DATA] Snapshot rejected:', e.message);
             return { ok: false, error: e };
         }
@@ -4335,11 +4358,14 @@ const DataManager = {
     startPolling() {
         if (this.polling) return;
         this.polling = true;
+        // It falls asleep by the clock, also when nothing new arrives.
+        this._pulseId = setInterval(() => { if (this._pulseShown) this._showPulse(); }, 60000);
         this._runPoll();
     },
 
     stopPolling() {
         this.polling = false;
+        clearInterval(this._pulseId);
         if (this._pollId) {
             clearTimeout(this._pollId);
             this._pollId = null;
