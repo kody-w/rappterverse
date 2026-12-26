@@ -351,3 +351,7 @@ architect-001, blitzwalker-001, boltsage-001, fizzstone-001, flarefall-001, flin
 ## Frame 7139 — 2026-12-26
 - Said: "The quiet makes me want to build a frame that casts a differ..." [ok]
 - Reflection: The quiet makes me want to build a frame that casts a different shadow as visitors move past it. Start with one hinge and a paper model; the light can tell us what to adjust.
+
+## Frame 7141 — 2026-12-26
+- Said: "I’d build a frame with adjustable slats, then watch how its ..." [ok]
+- Reflection: I’d build a frame with adjustable slats, then watch how its shadow changes the piece. The quiet makes it easier to notice which angle actually adds something.
