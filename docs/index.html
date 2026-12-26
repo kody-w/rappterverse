@@ -8043,6 +8043,23 @@ const WorldTerrain = {
     _terrainSize: 0,
     _profile: null,
 
+    // Dust and snow are round and soft. Without a picture every speck is a square, as big as a door when it floats past you.
+    softDot() {
+        if (this._softDot) return this._softDot;
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 32;
+        const ctx = canvas.getContext('2d');
+        if (!ctx || !ctx.createRadialGradient) return null;
+        const glow = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+        glow.addColorStop(0, 'rgba(255,255,255,0.9)');
+        glow.addColorStop(0.4, 'rgba(255,255,255,0.35)');
+        glow.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 32, 32);
+        this._softDot = new THREE.CanvasTexture(canvas);
+        return this._softDot;
+    },
+
     build(scene, w, worldId) {
         const seed = WorldSeed.getSeed(worldId);
         this._noise = createNoise2D(seed);
@@ -8197,7 +8214,7 @@ const WorldTerrain = {
         }
         geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
         const mat = new THREE.PointsMaterial({
-            color: w.accent, size: 0.12,
+            color: w.accent, size: 0.12, map: this.softDot(), depthWrite: false,
             transparent: true, opacity: 0.35,
             blending: THREE.AdditiveBlending, sizeAttenuation: true
         });
@@ -8976,7 +8993,7 @@ const WorldTerrain = {
         }
         geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
         const mat = new THREE.PointsMaterial({
-            color: cfg.color, size: cfg.size,
+            color: cfg.color, size: cfg.size, map: this.softDot(),
             transparent: true, opacity: cfg.opacity,
             blending: THREE.AdditiveBlending, sizeAttenuation: true, depthWrite: false
         });
