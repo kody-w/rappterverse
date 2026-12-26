@@ -5,7 +5,7 @@ const { createWorld } = require('./test-harness');
 
 let testNum = 0, passed = 0, failed = 0, errors = [];
 console.log('TAP version 14');
-console.log('1..20');
+console.log('1..21');
 
 function ok(condition, description, detail) {
     testNum++;
@@ -222,6 +222,14 @@ try {
     ok(w.run('Arrival.where({agent:"d"})') === 'hub' && w.run('Arrival.where({world:"arena"})') === 'arena' && w.run('Arrival.where({agent:"gone",world:"nowhere"})') === 'dungeon',
         'A link decides where you come in, if the place and the person exist');
 } catch(e) { ok(false, 'Who you meet', e.message); }
+
+// ── T15b: Coming back ──
+try {
+    var w = createWorld('hub');
+    var place = '{morning:{text:"Quiet."},now:["A","B","C"],lost:[{name:"the rake",why:"burnt"}]}';
+    ok(w.run('Arrival.newToYou(' + place + ',null).news.length') === 0 && w.run('Arrival.newToYou(' + place + ',["A","This morning: Quiet."]).news.join("|")') === 'B|C|Lost for good: the rake, burnt',
+        'Whoever comes back is told only what is new to them, and a stranger nothing');
+} catch(e) { ok(false, 'Whoever comes back is told only what is new to them', e.message); }
 
 // ── T16: Peace ──
 try {

@@ -15206,6 +15206,7 @@ const Arrival = {
     enter(worldId, agentId) {
         document.body.classList.toggle('peaceful', this.peaceful(worldId));
         if (!this.peaceful(worldId)) return;
+        this.missed(worldId);
         const words = this.lastWords(worldId)[0];
         if (!agentId && this.listen(this.lastTalk(worldId))) return;
         this.meet(agentId || (words && words.author.id));
@@ -15438,6 +15439,26 @@ const Arrival = {
         out.addEventListener('click', () => this.leave());
     },
 
+    // What a place's own record says that this visitor hasn't read yet. Kept in their browser, sent nowhere.
+    newToYou(place, before) {
+        const now = [...(place.morning ? ['This morning: ' + place.morning.text] : []), ...(place.now || []), ...(place.lost || []).map(l => 'Lost for good: ' + l.name + (l.why ? ', ' + l.why : ''))];
+        return { now, news: before ? now.filter(line => !before.includes(line)) : [] };
+    },
+
+    async missed(worldId) {
+        let store = {};
+        try { store = JSON.parse(localStorage.getItem('rappterverse-seen') || '{}') || {}; } catch(e) { /* every visit is the first */ }
+        try {
+            const place = (await (await fetch(`${RAW}/state/company.json?_=${Date.now()}`, { cache: 'no-store' })).json()).places[worldId];
+            if (!place) return;
+            const before = store[worldId], { now, news } = this.newToYou(place, before && before.lines);
+            localStorage.setItem('rappterverse-seen', JSON.stringify({ ...store, [worldId]: { lines: now, at: Date.now() } }));
+            if (!news.length || GameState.currentWorld !== worldId || GameState.mode !== 'world' || this._story) return;
+            this._story = `You were here ${DataManager.ago(Date.now() - before.at)}. Since then:\n` + news.slice(-4).map(n => '\u2022 ' + n).join('\n');
+            this.render();
+        } catch(e) { /* without it you simply come in */ }
+    },
+
     // For whoever comes in the middle: what is true here just now, as the world itself keeps it.
     async story() {
         if (this._story) { this._story = ''; this.render(); return; }
@@ -15446,8 +15467,7 @@ const Arrival = {
         try {
             const res = await fetch(`${RAW}/state/company.json?_=${Date.now()}`, { cache: 'no-store' });
             const place = res.ok && (await res.json()).places[world];
-            const lines = [...(place.morning ? ['This morning: ' + place.morning.text] : []), ...place.now.slice(-5),
-                ...(place.lost || []).slice(-2).map(l => 'Lost for good: ' + l.name + (l.why ? ', ' + l.why : ''))];
+            const lines = this.newToYou(place).now;
             if (lines.length) text = lines.map(n => '\u2022 ' + n).join('\n');
         } catch(e) { /* the talk can be followed without it */ }
         if (GameState.currentWorld !== world) return;
