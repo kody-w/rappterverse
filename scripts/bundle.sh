@@ -24,6 +24,7 @@ CSS_FILES=(
     src/css/approach.css
     src/css/landing.css
     src/css/world.css
+    src/css/arrival.css
     src/css/bridge.css
     src/css/hud.css
     src/css/stats.css
@@ -60,6 +61,7 @@ JS_FILES=(
     src/js/inventory.js
     src/js/abilities.js
     src/js/enemy-hero.js
+    src/js/arrival.js
     src/js/world-core.js
     src/js/bridge.js
     src/js/hud.js

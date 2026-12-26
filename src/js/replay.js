@@ -41,6 +41,8 @@ const ReplaySystem = {
         this.snapshots = [];
         this.recording = true;
         this.playing = false;
+        this._ghostCreeps = [];         // cleanup() reads these on every way out of a world, replay or not
+        this._ghostProjectiles = [];
         this._lastSnapshotTime = 0;
         this._buildOverlay();
     },

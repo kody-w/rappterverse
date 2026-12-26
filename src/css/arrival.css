@@ -1,0 +1,49 @@
+/* Arrival — who is beside you, what they said, and the way out. Everything that belongs to a match waits in the arena. */
+#near-you { display: none; }
+.peaceful #near-you {
+  display: block;
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 14px 18px;
+  max-height: 24vh;
+  overflow-y: auto;
+  background: rgba(10, 14, 22, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  color: #f0f4f8;
+  font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+  z-index: var(--z-ui);
+}
+.near-name { font-size: 20px; font-weight: 700; display: inline; }
+.near-when { font-size: 13px; color: #a9b4c0; display: inline; margin-left: 8px; }
+.near-words { font-size: 16px; line-height: 1.45; margin-top: 6px; }
+.near-others { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: #a9b4c0; }
+.near-go {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f0f4f8;
+  font: inherit;
+  cursor: pointer;
+}
+.near-go:hover, .near-go:focus-visible { background: rgba(255, 255, 255, 0.18); }
+.near-out { margin-left: auto; }
+
+.peaceful #hud-bottom-center, .peaceful #hud-bottom-left, .peaceful #combat-hud, .peaceful #player-stats-bar, .peaceful #ability-bar,
+.peaceful #gold-kda-bar, .peaceful #level-badge, .peaceful #warmup-timer, .peaceful #enemy-hero-hud, .peaceful #minimap,
+.peaceful #frame-timeline, .peaceful #timeline-narrative, .peaceful #universe-card, .peaceful #relationship-legend,
+.peaceful #world-populations, .peaceful #refresh-timer, .peaceful #chat-feed, .peaceful #quest-tracker, .peaceful #chronicle-launch,
+.peaceful #interaction-prompt, .peaceful #touch-action-zone, .peaceful #btn-minimap { display: none !important; }
+
+@media (max-width: 600px) {
+  .peaceful #near-you { top: 60px; bottom: auto; padding: 12px 14px; max-height: 32vh; }
+  .near-words { font-size: 15px; }
+  .peaceful .top-bar-world, .peaceful .agent-count-badge, .peaceful .top-bar .hud-btn { display: none; }
+  .peaceful .status-text { white-space: nowrap; }
+}

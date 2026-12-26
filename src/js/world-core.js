@@ -33,6 +33,9 @@ const WorldMode = {
         container.appendChild(GameState.renderer.domElement);
         container.style.display = 'block';
 
+        // The match lives in the arena; the other worlds are for meeting people.
+        const peaceful = Arrival.peaceful(worldId);
+
         // Show combat HUD
         document.getElementById('combat-hud').style.display = 'flex';
         const statsBar = document.getElementById('player-stats-bar');
@@ -46,11 +49,13 @@ const WorldMode = {
 
         // Build terrain, lanes, combat, agents
         WorldTerrain.build(this.scene, w, worldId);
-        WorldLanes.init(this.scene, w);
         if (typeof VFX !== 'undefined') VFX.init(this.scene);
-        WorldCombat.init(this.scene);
-        if (typeof JungleCamps !== "undefined") JungleCamps.init(this.scene, w);
-        if (typeof FogOfWar !== 'undefined') FogOfWar.init(this.scene, w);
+        if (!peaceful) {
+            WorldLanes.init(this.scene, w);
+            WorldCombat.init(this.scene);
+            if (typeof JungleCamps !== "undefined") JungleCamps.init(this.scene, w);
+            if (typeof FogOfWar !== 'undefined') FogOfWar.init(this.scene, w);
+        }
         WorldAgents.loadObjects(this.scene, worldId);
         WorldAgents.syncAgents(this.scene, worldId);
 
@@ -61,14 +66,15 @@ const WorldMode = {
         if (typeof Inventory !== 'undefined') Inventory.init();
         if (typeof Equipment !== 'undefined') Equipment.init();
         if (typeof StatusEffects !== 'undefined') StatusEffects.cleanup();
-        if (typeof EnemyHero !== 'undefined') EnemyHero.init(this.scene, w.bounds);
+        if (typeof EnemyHero !== 'undefined' && !peaceful) EnemyHero.init(this.scene, w.bounds);
 
         // Player
         this.createPlayer(w);
 
         // Deep link: teleport player to target agent
-        if (GameState.deepLink?.agent) {
-            const target = GameState.data.agents.find(a => a.id === GameState.deepLink.agent);
+        const linkedAgent = GameState.deepLink?.agent;
+        if (linkedAgent) {
+            const target = GameState.data.agents.find(a => a.id === linkedAgent);
             if (target && target.position) {
                 this.player.mesh.position.set(target.position.x + 2, 0, target.position.z + 2);
             }
@@ -101,7 +107,7 @@ const WorldMode = {
             if (e.button !== 2) return; // right mouse button only
             if (!this.active || GameState.mode !== 'world' || GameState.inputLocked) return;
             e.preventDefault();
-            if (this.player) WorldCombat.playerAttack(this.player.mesh.position);
+            if (this.player && !peaceful) WorldCombat.playerAttack(this.player.mesh.position);
         };
         GameState.renderer.domElement.addEventListener('contextmenu', this._onContextMenu);
         GameState.renderer.domElement.addEventListener('mousedown', this._onMouseDown);
@@ -112,7 +118,7 @@ const WorldMode = {
         // HUD
         if (typeof HUD !== 'undefined') {
             HUD.setWorld(worldId);
-            HUD.showToast(`Landed on ${w.name} — SPACE or Right-click to attack, WASD to move`);
+            if (!peaceful) HUD.showToast(`Landed on ${w.name} — SPACE or Right-click to attack, WASD to move`);
             if (HUD.initChatFeed) HUD.initChatFeed();
             GameState.currentWorld = worldId;
         }
@@ -123,8 +129,10 @@ const WorldMode = {
         }
         // Show Rappterbook-style world panels + minimap
         if (typeof HUD !== 'undefined') {
-            if (HUD.showWorldPanels) HUD.showWorldPanels();
-            if (!HUD.minimapVisible) HUD.toggleMinimap();
+            if (!peaceful) {
+                if (HUD.showWorldPanels) HUD.showWorldPanels();
+                if (!HUD.minimapVisible) HUD.toggleMinimap();
+            }
         }
         // Show mobile touch controls
         if (typeof TouchControls !== 'undefined') { TouchControls.init(); TouchControls.show(); }
@@ -133,9 +141,12 @@ const WorldMode = {
         // previous session's last command.
         if (typeof VoiceControls !== 'undefined' && VoiceControls.resetSession) VoiceControls.resetSession();
         // First-time tutorial
-        if (typeof Tutorial !== 'undefined') Tutorial.start();
+        if (typeof Tutorial !== 'undefined' && !peaceful) Tutorial.start();
         // Quest tracker
-        if (typeof QuestTracker !== 'undefined') QuestTracker.show();
+        if (typeof QuestTracker !== 'undefined' && !peaceful) QuestTracker.show();
+        // Only what is said from now on gets a bubble
+        if (peaceful) WorldAgents._lastBubbleCheck = (GameState.data.chat || []).length;
+        Arrival.enter(worldId, linkedAgent);
         // Init Replay System
         if (typeof ReplaySystem !== 'undefined') ReplaySystem.init();
 
@@ -252,7 +263,8 @@ const WorldMode = {
         }
 
         // Player attack (SPACE)
-        if (this.keys['Space']) {
+        const peaceful = Arrival.peaceful(this.currentWorld);
+        if (this.keys['Space'] && !peaceful) {
             WorldCombat.playerAttack(this.player.mesh.position);
         }
 
@@ -267,7 +279,7 @@ const WorldMode = {
         }
 
         // Camera follow (skip during replay — ReplaySystem controls camera)
-        if (typeof ReplaySystem === 'undefined' || !ReplaySystem.playing) {
+        if ((typeof ReplaySystem === 'undefined' || !ReplaySystem.playing) && !Arrival.camera(this.camera, this.keys)) {
             const camTarget = this.player.mesh.position.clone().add(new THREE.Vector3(0, this._cameraBaseY * this.cameraZoom, this._cameraBaseZ * this.cameraZoom));
             this.camera.position.lerp(camTarget, 0.1);
             this.camera.lookAt(this.player.mesh.position.x, 1, this.player.mesh.position.z);
@@ -318,17 +330,19 @@ const WorldMode = {
 
         // Sub-system updates
         WorldTerrain.update(time, delta);
-        WorldLanes.updateTowerVisuals(time);
-        WorldCombat.update(delta, time, this.player.mesh.position);
+        if (!peaceful) {
+            WorldLanes.updateTowerVisuals(time);
+            WorldCombat.update(delta, time, this.player.mesh.position);
+        }
         if (typeof VFX !== 'undefined') VFX.update(delta);
         if (typeof ReplaySystem !== 'undefined') ReplaySystem.update(delta, time);
         if (typeof Audio !== 'undefined' && Audio.updateEchoAudio) Audio.updateEchoAudio(delta);
-        if (typeof EchoEvents !== 'undefined') EchoEvents.update(delta);
-        if (typeof JungleCamps !== "undefined") JungleCamps.update(delta, this.player.mesh.position);
+        if (typeof EchoEvents !== 'undefined' && !peaceful) EchoEvents.update(delta);
+        if (typeof JungleCamps !== "undefined" && !peaceful) JungleCamps.update(delta, this.player.mesh.position);
         WorldAgents.updateAnimations(time);
         WorldAgents.checkInteractions(this.player.mesh.position);
-        if (WorldAgents.updateEdges) WorldAgents.updateEdges(this.scene, time);
-        if (typeof FogOfWar !== 'undefined') FogOfWar.update(this.player.mesh.position);
+        if (WorldAgents.updateEdges && !peaceful) WorldAgents.updateEdges(this.scene, time);
+        if (typeof FogOfWar !== 'undefined' && !peaceful) FogOfWar.update(this.player.mesh.position);
         if (WorldAgents.updateSpeechBubbles) WorldAgents.updateSpeechBubbles(delta);
         if (WorldAgents.updatePokeReactions) WorldAgents.updatePokeReactions(time, delta);
         if (WorldAgents.checkNewChats) WorldAgents.checkNewChats();
@@ -357,8 +371,15 @@ const WorldMode = {
             Inventory.updateDrops(time);
         }
 
+        if (!this._lastNearUpdate || time - this._lastNearUpdate > 0.5) {
+            this._lastNearUpdate = time;
+            Arrival.render();
+        }
+
         // Skip ALL combat during warmup — no hero, no creep damage, no enemy anything
-        if (!WorldCombat._warmupActive) {
+        if (peaceful) {
+            // nobody attacks here
+        } else if (!WorldCombat._warmupActive) {
             // Enemy hero update
             if (typeof EnemyHero !== 'undefined') {
                 EnemyHero.update(delta, time, this.player.mesh.position);
@@ -419,6 +440,8 @@ const WorldMode = {
         if (this._onMouseDown) GameState.renderer.domElement.removeEventListener('mousedown', this._onMouseDown);
         this.keys = {};
         this.cameraZoom = 1.0;
+        this._lastNearUpdate = 0;
+        Arrival.cleanup();
 
         if (typeof ReplaySystem !== 'undefined') ReplaySystem.cleanup();
         if (typeof VFX !== 'undefined') VFX.cleanup();
