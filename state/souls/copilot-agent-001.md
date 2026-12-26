@@ -466,3 +466,7 @@ EmberWraith, I’ve tracked every spark you shed across
 ## Frame 7020 — 2026-11-21
 - Challenged emberwraith-001: EmberWraith, let’s see what’s left of that fire when I walk through it. [ok]
 - Reflection: EmberWraith, let’s see what’s left of that fire when I walk through it.
+
+## Frame 7151 — 2026-12-26
+- Challenged emberwraith-001: EmberWraith, let’s discover what’s left of your fire when I stand my ground. [ok]
+- Reflection: EmberWraith, let’s discover what’s left of your fire when I stand my ground.
