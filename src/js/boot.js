@@ -1,66 +1,21 @@
-// Boot Sequence — Biophone Neural Bridge
+// Boot — fetch the world and go in
 const Boot = {
-    narrative: [
-        "CONSCIOUSNESS TRANSFER INITIATED...",
-        "You are a digital twin — a projected intelligence",
-        "linked to the RAPPterverse autonomous network.",
-        "Your neural bridge connects through GitHub's",
-        "raw content layer. Every agent you encounter",
-        "is real. Canonical agent actions persist in GitHub.",
-        "Your pilot combat and rewards are local practice.",
-        "The metaverse is alive, driven by commits and pull requests.",
-        "Welcome aboard, Captain."
-    ],
-    phases: [
-        'INITIALIZING NEURAL BRIDGE...',
-        'ESTABLISHING GITHUB LINK...',
-        'SCANNING AGENT REGISTRY...',
-        'PARSING WORLD GEOMETRIES...',
-        'LOADING PLANET DATA...',
-        'CALIBRATING BOUNDARIES...',
-        'SYNCHRONIZING STATE...',
-        'BOOT COMPLETE — ENTERING GALAXY'
-    ],
-    charIndex: 0,
-    lineIndex: 0,
-    phaseIndex: 0,
     done: false,
 
+    // Nothing to read before you may come in: fetch the world, then stand beside somebody in it.
     async run() {
-        const narrativeEl = document.getElementById('boot-narrative');
+        document.getElementById('boot-skip').addEventListener('click', () => this.skip());
         const progressBar = document.getElementById('boot-progress');
         const statusEl = document.getElementById('boot-status');
-        const skipBtn = document.getElementById('boot-skip');
-
-        skipBtn.addEventListener('click', () => this.skip());
-
-        // Type narrative
-        for (let i = 0; i < this.narrative.length && !this.done; i++) {
-            const line = this.narrative[i];
-            for (let c = 0; c < line.length && !this.done; c++) {
-                narrativeEl.textContent = line.substring(0, c + 1);
-                await this.sleep(30);
-            }
-            await this.sleep(600);
-        }
-
-        // Progress phases
-        for (let i = 0; i < this.phases.length && !this.done; i++) {
-            statusEl.textContent = this.phases[i];
-            progressBar.style.width = ((i + 1) / this.phases.length * 100) + '%';
-
-            // Fetch data during phase 3 (with 12s timeout so boot doesn't hang)
-            if (i === 2) {
-                try {
-                    await Promise.race([
-                        DataManager.fetchAllState(),
-                        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 12000))
-                    ]);
-                } catch(e) { /* proceed with empty state */ }
-            }
-            await this.sleep(400 + Math.random() * 300);
-        }
-
+        statusEl.textContent = 'Looking for somebody to meet\u2026';
+        progressBar.style.width = '60%';
+        try {
+            await Promise.race([
+                DataManager.fetchAllState(),
+                new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 12000))
+            ]);
+        } catch(e) { /* the planets are there without anybody on them */ }
+        progressBar.style.width = '100%';
         this.complete();
     },
 
@@ -84,20 +39,11 @@ const Boot = {
             HUD.showPanels();
             DataManager.startPolling();
 
-            // Deep link: skip galaxy, jump to agent's world
-            if ((GameState.deepLink?.agent || GameState.deepLink?.world) && !GameState.deepLink?.chronicle) {
-                setTimeout(() => {
-                    let targetWorld = GameState.deepLink.world || 'hub';
-                    if (GameState.deepLink.agent) {
-                        const agent = GameState.data.agents.find(a => a.id === GameState.deepLink.agent);
-                        if (agent) targetWorld = agent.world || targetWorld;
-                    }
-                    Galaxy.hide();
-                    Approach.start(targetWorld);
-                }, 300);
+            if (GameState.data.agents.length && !GameState.deepLink?.chronicle) {
+                const worldId = Arrival.where(GameState.deepLink);
+                Galaxy.hide();
+                WorldMode.init(worldId);
             }
-        }, 800);
-    },
-
-    sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+        }, 300);
+    }
 };

@@ -59,6 +59,11 @@
             if (ReplaySystem.handleKey(e.key)) { e.preventDefault(); return; }
         }
 
+        // Weapons, bags and the shop belong to the arena
+        if (GameState.mode === 'world' && Arrival.peaceful(GameState.currentWorld)
+            && ['KeyG', 'KeyI', 'KeyP', 'KeyK', 'KeyM', 'KeyR', 'Backquote', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].includes(e.code)
+            && !e.ctrlKey && !e.metaKey) return;
+
         // Replay toggle (R in world mode)
         if (e.code === 'KeyR' && GameState.mode === 'world') {
             if (typeof ReplaySystem !== 'undefined') ReplaySystem.toggleReplay();
@@ -125,10 +130,7 @@
             if (GameState.mode === 'landing') { Landing.abort(); return; }
             if (GameState.mode === 'world') {
                 // Return to galaxy
-                WorldMode.cleanup();
-                if (typeof HUD !== 'undefined' && HUD.hideWorldPanels) HUD.hideWorldPanels();
-                GameState.setMode('galaxy');
-                Galaxy.show();
+                Arrival.leave();
                 return;
             }
         }

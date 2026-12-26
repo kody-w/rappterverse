@@ -358,37 +358,7 @@ const Chronicle = {
         if (requested && !this.deepLinkOpened && this.find(requested)) {
             this.deepLinkOpened = true;
             this.openWhenStable(requested);
-            return;
         }
-        this.scheduleFirstPremiere(featured);
-    },
-
-    scheduleFirstPremiere(featured) {
-        if (!featured || this.autoScheduled || GameState.deepLink?.chronicle) return;
-        let seen = false;
-        try {
-            seen = localStorage.getItem(`rappterverse-chronicle-seen:${featured.id}`) === '1';
-        } catch (error) {
-            seen = true;
-        }
-        if (seen) return;
-
-        this.autoScheduled = true;
-        // Neither this retry chain nor openWhenStable() below was ever
-        // canceled — there was no Chronicle.cleanup() and nothing called
-        // one. Tracking the pending handle here (and in openWhenStable) lets
-        // a new cleanup() stop a leftover retry loop from firing an overlay
-        // into a world session that started well after this one ended.
-        const tryOpen = (attempt) => {
-            this._premiereTimer = null;
-            if (this.open) return;
-            if (!['galaxy', 'world'].includes(GameState.mode) && attempt < 80) {
-                this._premiereTimer = setTimeout(() => tryOpen(attempt + 1), 500);
-                return;
-            }
-            if (['galaxy', 'world'].includes(GameState.mode)) this.openById(featured.id);
-        };
-        this._premiereTimer = setTimeout(() => tryOpen(0), 2200);
     },
 
     openWhenStable(id, attempt) {
@@ -468,7 +438,6 @@ const Chronicle = {
     // pop the overlay (and lock input via openById -> lockBackground) into
     // a later, unrelated world session.
     cleanup() {
-        if (this._premiereTimer) { clearTimeout(this._premiereTimer); this._premiereTimer = null; }
         if (this._deepLinkTimer) { clearTimeout(this._deepLinkTimer); this._deepLinkTimer = null; }
         if (this.open) this.close();
     },

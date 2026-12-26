@@ -296,7 +296,7 @@ button:focus-visible,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.8s ease;
+  transition: opacity 0.3s ease;
 }
 
 #boot-screen.fade-out {
@@ -321,16 +321,6 @@ button:focus-visible,
   font-size: 12px;
   color: rgba(255, 255, 255, 0.4);
   letter-spacing: 4px;
-}
-
-.boot-narrative {
-  max-width: 500px;
-  font-size: 14px;
-  color: #aaa;
-  line-height: 1.6;
-  text-align: center;
-  min-height: 80px;
-  margin-bottom: 24px;
 }
 
 .boot-progress {
@@ -920,6 +910,57 @@ button:focus-visible,
   font-size: 10px;
   border-left: 1px solid rgba(255, 255, 255, 0.08);
   padding-left: 12px;
+}
+
+/* === css/arrival.css === */
+/* Arrival — who is beside you, what they said, and the way out. Everything that belongs to a match waits in the arena. */
+#near-you { display: none; }
+.peaceful #near-you {
+  display: block;
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 14px 18px;
+  max-height: 24vh;
+  overflow-y: auto;
+  background: rgba(10, 14, 22, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  color: #f0f4f8;
+  font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+  z-index: var(--z-ui);
+}
+.near-name { font-size: 20px; font-weight: 700; display: inline; }
+.near-when { font-size: 13px; color: #a9b4c0; display: inline; margin-left: 8px; }
+.near-words { font-size: 16px; line-height: 1.45; margin-top: 6px; }
+.near-others { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: #a9b4c0; }
+.near-go {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f0f4f8;
+  font: inherit;
+  cursor: pointer;
+}
+.near-go:hover, .near-go:focus-visible { background: rgba(255, 255, 255, 0.18); }
+.near-out { margin-left: auto; }
+
+.peaceful #hud-bottom-center, .peaceful #hud-bottom-left, .peaceful #combat-hud, .peaceful #player-stats-bar, .peaceful #ability-bar,
+.peaceful #gold-kda-bar, .peaceful #level-badge, .peaceful #warmup-timer, .peaceful #enemy-hero-hud, .peaceful #minimap,
+.peaceful #frame-timeline, .peaceful #timeline-narrative, .peaceful #universe-card, .peaceful #relationship-legend,
+.peaceful #world-populations, .peaceful #refresh-timer, .peaceful #chat-feed, .peaceful #quest-tracker, .peaceful #chronicle-launch,
+.peaceful #interaction-prompt, .peaceful #touch-action-zone, .peaceful #btn-minimap { display: none !important; }
+
+@media (max-width: 600px) {
+  .peaceful #near-you { top: 60px; bottom: auto; padding: 12px 14px; max-height: 32vh; }
+  .near-words { font-size: 15px; }
+  .peaceful .top-bar-world, .peaceful .agent-count-badge, .peaceful .top-bar .hud-btn { display: none; }
+  .peaceful .status-text { white-space: nowrap; }
 }
 
 /* === css/bridge.css === */
@@ -3269,11 +3310,10 @@ button:focus-visible,
 <div id="boot-screen">
     <div class="boot-logo">🌌</div>
     <div class="boot-title">RAPPTERVERSE</div>
-    <div class="boot-subtitle">AUTONOMOUS AGENT METAVERSE</div>
-    <div class="boot-narrative" id="boot-narrative"></div>
+    <div class="boot-subtitle">A small world of AI people</div>
     <div class="boot-progress"><div class="boot-progress-bar" id="boot-progress"></div></div>
-    <div class="boot-status" id="boot-status">INITIALIZING NEURAL BRIDGE...</div>
-    <button class="boot-skip" id="boot-skip">SKIP [SPACE]</button>
+    <div class="boot-status" id="boot-status">Looking for somebody to meet…</div>
+    <button class="boot-skip" id="boot-skip">See the planets instead</button>
 </div>
 
 <!-- ===== PROOF OF BECOMING ===== -->
@@ -3419,6 +3459,7 @@ button:focus-visible,
 
 <!-- ===== WORLD VIEW ===== -->
 <div id="world-container"></div>
+<div id="near-you" role="region" aria-label="Who is beside you" aria-live="polite"></div>
 <div class="interaction-prompt" id="interaction-prompt">Press E to interact</div>
 
 <!-- ===== BOTTOM-CENTER STACK: ability bar (closest to edge) + combat status above it ===== -->
@@ -4119,6 +4160,11 @@ const DataManager = {
         }
     },
 
+    ago(ms) {
+        const minutes = Math.max(0, Math.round(ms / 60000));
+        return minutes < 1 ? 'just now' : minutes < 60 ? minutes + ' min ago' : minutes < 2880 ? Math.round(minutes / 60) + ' h ago' : Math.round(minutes / 1440) + ' days ago';
+    },
+
     // Is anything happening? Goes by when the world last moved, never by whether a file could be fetched: this light once
     // said LIVE for 34 days over a world that stood still.
     worldPulse(data, now) {
@@ -4127,7 +4173,7 @@ const DataManager = {
         const last = Math.max(at(data.frameCounter && data.frameCounter.last_frame_at), at(said && said.timestamp));
         if (!last) return { label: "CAN'T TELL", color: '#d29922', title: 'The world does not say when it last moved.' };
         const minutes = Math.max(0, Math.round((now - last) / 60000));
-        const ago = minutes < 1 ? 'just now' : minutes < 60 ? minutes + ' min ago' : minutes < 2880 ? Math.round(minutes / 60) + ' h ago' : Math.round(minutes / 1440) + ' days ago';
+        const ago = DataManager.ago(now - last);
         if (minutes > 120) return { label: 'ASLEEP · ' + ago, color: '#8b949e', title: 'Nothing has happened here since ' + new Date(last).toUTCString() + '.' };
         const who = said && last - at(said.timestamp) < 3600000 && said.author && said.author.name;
         return { label: 'AWAKE · ' + ago, color: '#00ff88', title: who ? who + ' was the last to speak.' : 'The world last moved ' + ago + '.' };
@@ -4736,37 +4782,7 @@ const Chronicle = {
         if (requested && !this.deepLinkOpened && this.find(requested)) {
             this.deepLinkOpened = true;
             this.openWhenStable(requested);
-            return;
         }
-        this.scheduleFirstPremiere(featured);
-    },
-
-    scheduleFirstPremiere(featured) {
-        if (!featured || this.autoScheduled || GameState.deepLink?.chronicle) return;
-        let seen = false;
-        try {
-            seen = localStorage.getItem(`rappterverse-chronicle-seen:${featured.id}`) === '1';
-        } catch (error) {
-            seen = true;
-        }
-        if (seen) return;
-
-        this.autoScheduled = true;
-        // Neither this retry chain nor openWhenStable() below was ever
-        // canceled — there was no Chronicle.cleanup() and nothing called
-        // one. Tracking the pending handle here (and in openWhenStable) lets
-        // a new cleanup() stop a leftover retry loop from firing an overlay
-        // into a world session that started well after this one ended.
-        const tryOpen = (attempt) => {
-            this._premiereTimer = null;
-            if (this.open) return;
-            if (!['galaxy', 'world'].includes(GameState.mode) && attempt < 80) {
-                this._premiereTimer = setTimeout(() => tryOpen(attempt + 1), 500);
-                return;
-            }
-            if (['galaxy', 'world'].includes(GameState.mode)) this.openById(featured.id);
-        };
-        this._premiereTimer = setTimeout(() => tryOpen(0), 2200);
     },
 
     openWhenStable(id, attempt) {
@@ -4846,7 +4862,6 @@ const Chronicle = {
     // pop the overlay (and lock input via openById -> lockBackground) into
     // a later, unrelated world session.
     cleanup() {
-        if (this._premiereTimer) { clearTimeout(this._premiereTimer); this._premiereTimer = null; }
         if (this._deepLinkTimer) { clearTimeout(this._deepLinkTimer); this._deepLinkTimer = null; }
         if (this.open) this.close();
     },
@@ -6395,69 +6410,24 @@ const Equipment = {
 };
 
 // === js/boot.js ===
-// Boot Sequence — Biophone Neural Bridge
+// Boot — fetch the world and go in
 const Boot = {
-    narrative: [
-        "CONSCIOUSNESS TRANSFER INITIATED...",
-        "You are a digital twin — a projected intelligence",
-        "linked to the RAPPterverse autonomous network.",
-        "Your neural bridge connects through GitHub's",
-        "raw content layer. Every agent you encounter",
-        "is real. Canonical agent actions persist in GitHub.",
-        "Your pilot combat and rewards are local practice.",
-        "The metaverse is alive, driven by commits and pull requests.",
-        "Welcome aboard, Captain."
-    ],
-    phases: [
-        'INITIALIZING NEURAL BRIDGE...',
-        'ESTABLISHING GITHUB LINK...',
-        'SCANNING AGENT REGISTRY...',
-        'PARSING WORLD GEOMETRIES...',
-        'LOADING PLANET DATA...',
-        'CALIBRATING BOUNDARIES...',
-        'SYNCHRONIZING STATE...',
-        'BOOT COMPLETE — ENTERING GALAXY'
-    ],
-    charIndex: 0,
-    lineIndex: 0,
-    phaseIndex: 0,
     done: false,
 
+    // Nothing to read before you may come in: fetch the world, then stand beside somebody in it.
     async run() {
-        const narrativeEl = document.getElementById('boot-narrative');
+        document.getElementById('boot-skip').addEventListener('click', () => this.skip());
         const progressBar = document.getElementById('boot-progress');
         const statusEl = document.getElementById('boot-status');
-        const skipBtn = document.getElementById('boot-skip');
-
-        skipBtn.addEventListener('click', () => this.skip());
-
-        // Type narrative
-        for (let i = 0; i < this.narrative.length && !this.done; i++) {
-            const line = this.narrative[i];
-            for (let c = 0; c < line.length && !this.done; c++) {
-                narrativeEl.textContent = line.substring(0, c + 1);
-                await this.sleep(30);
-            }
-            await this.sleep(600);
-        }
-
-        // Progress phases
-        for (let i = 0; i < this.phases.length && !this.done; i++) {
-            statusEl.textContent = this.phases[i];
-            progressBar.style.width = ((i + 1) / this.phases.length * 100) + '%';
-
-            // Fetch data during phase 3 (with 12s timeout so boot doesn't hang)
-            if (i === 2) {
-                try {
-                    await Promise.race([
-                        DataManager.fetchAllState(),
-                        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 12000))
-                    ]);
-                } catch(e) { /* proceed with empty state */ }
-            }
-            await this.sleep(400 + Math.random() * 300);
-        }
-
+        statusEl.textContent = 'Looking for somebody to meet\u2026';
+        progressBar.style.width = '60%';
+        try {
+            await Promise.race([
+                DataManager.fetchAllState(),
+                new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 12000))
+            ]);
+        } catch(e) { /* the planets are there without anybody on them */ }
+        progressBar.style.width = '100%';
         this.complete();
     },
 
@@ -6481,22 +6451,13 @@ const Boot = {
             HUD.showPanels();
             DataManager.startPolling();
 
-            // Deep link: skip galaxy, jump to agent's world
-            if ((GameState.deepLink?.agent || GameState.deepLink?.world) && !GameState.deepLink?.chronicle) {
-                setTimeout(() => {
-                    let targetWorld = GameState.deepLink.world || 'hub';
-                    if (GameState.deepLink.agent) {
-                        const agent = GameState.data.agents.find(a => a.id === GameState.deepLink.agent);
-                        if (agent) targetWorld = agent.world || targetWorld;
-                    }
-                    Galaxy.hide();
-                    Approach.start(targetWorld);
-                }, 300);
+            if (GameState.data.agents.length && !GameState.deepLink?.chronicle) {
+                const worldId = Arrival.where(GameState.deepLink);
+                Galaxy.hide();
+                WorldMode.init(worldId);
             }
-        }, 800);
-    },
-
-    sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+        }, 300);
+    }
 };
 
 // === js/galaxy.js ===
@@ -11244,6 +11205,8 @@ const ReplaySystem = {
         this.snapshots = [];
         this.recording = true;
         this.playing = false;
+        this._ghostCreeps = [];         // cleanup() reads these on every way out of a world, replay or not
+        this._ghostProjectiles = [];
         this._lastSnapshotTime = 0;
         this._buildOverlay();
     },
@@ -15132,6 +15095,216 @@ const EnemyHero = {
     }
 };
 
+// === js/arrival.js ===
+// Arrival — you come in beside somebody, close enough to read what they just said. The wall of text, the planets and the
+// flight used to come first, and after a minute of pressing keys a visitor had met nobody.
+const Arrival = {
+    personId: null,
+    held: false,
+    angle: 0,
+    _shown: '',
+
+    // Only the arena is a battlefield. Everywhere else nothing attacks, and no weapons cover the people.
+    peaceful(worldId) { return worldId !== 'arena'; },
+
+    // The last thing each person here said, newest first.
+    lastWords(worldId) {
+        const here = new Set(GameState.getWorldAgents(worldId).map(a => a.id));
+        const byWho = {};
+        (GameState.data.chat || []).forEach(m => {
+            const id = m && m.author && m.author.id;
+            if (!here.has(id) || !m.content || m.world !== worldId) return;
+            if (!byWho[id] || Date.parse(m.timestamp) >= Date.parse(byWho[id].timestamp)) byWho[id] = m;
+        });
+        return Object.values(byWho).sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
+    },
+
+    // Where to come in: where somebody spoke last, unless the link asks for somebody or somewhere.
+    where(link) {
+        const asked = link && link.agent && GameState.data.agents.find(a => a.id === link.agent);
+        if (asked && WORLDS[asked.world]) return asked.world;
+        if (link && WORLDS[link.world]) return link.world;
+        const newest = Object.keys(WORLDS).filter(w => this.peaceful(w)).map(w => this.lastWords(w)[0]).filter(Boolean)
+            .sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))[0];
+        return newest ? newest.world : 'hub';
+    },
+
+    enter(worldId, agentId) {
+        document.body.classList.toggle('peaceful', this.peaceful(worldId));
+        if (!this.peaceful(worldId)) return;
+        const words = this.lastWords(worldId)[0];
+        this.meet(agentId || (words && words.author.id));
+    },
+
+    meet(agentId) {
+        const mesh = WorldAgents.agentMeshes[agentId];
+        this.personId = mesh ? agentId : null;
+        this.held = !!mesh;
+        if (mesh) {
+            const at = mesh.group.position;
+            this._makeRoom(agentId, at);
+            this.angle = this._clearView(agentId, at);
+            WorldMode.player.mesh.position.set(at.x + Math.sin(this.angle) * 2.5, 0, at.z + Math.cos(this.angle) * 2.5);
+        }
+        this.render();
+    },
+
+    // Dozens stand on the same few steps. Whoever is closer than an arm's length steps back, so that one person stands out.
+    _makeRoom(agentId, at) {
+        Object.entries(WorldAgents.agentMeshes).forEach(([id, m], i) => {
+            if (id === agentId) return;
+            const p = m.group.position;
+            let dx = p.x - at.x, dz = p.z - at.z, d = Math.hypot(dx, dz);
+            if (d >= 3) return;
+            if (d < 0.1) { dx = Math.sin(i * 2.4); dz = Math.cos(i * 2.4); d = 1; }
+            p.x = at.x + dx / d * (3 + d / 2);
+            p.z = at.z + dz / d * (3 + d / 2);
+        });
+    },
+
+    // Names and speech bubbles only for whoever is near; all of them at once can't be read.
+    labels() {
+        const me = WorldMode.player && WorldMode.player.mesh.position;
+        if (!me) return;
+        Object.entries(WorldAgents.agentMeshes).forEach(([id, m]) => {
+            const near = this.held ? id === this.personId : Math.hypot(m.group.position.x - me.x, m.group.position.z - me.z) < 7;
+            m.group.children.forEach(c => { if (c.isSprite && c !== m.bubble) c.visible = near; });
+            m.bubble.visible = near && !this.held;
+            m.ring.scale.setScalar(this.held && id === this.personId ? 1.8 : 1);
+        });
+    },
+
+    // From which side does nobody, and nothing, stand in between?
+    _clearView(agentId, at) {
+        let best = 0, fewest = Infinity;
+        const things = [], people = new Set(Object.values(WorldAgents.agentMeshes).map(m => m.group));
+        const collect = o => {
+            if (people.has(o) || o === WorldMode.player.mesh) return;
+            if (o.isMesh && !o.isInstancedMesh && o.visible) things.push(o);
+            o.children.forEach(collect);
+        };
+        WorldMode.scene.updateMatrixWorld();
+        collect(WorldMode.scene);
+        const ray = new THREE.Raycaster();
+        const head = new THREE.Vector3(at.x, at.y + 1.6, at.z), feet = new THREE.Vector3(at.x, at.y + 0.4, at.z);
+        for (let i = 0; i < 12; i++) {
+            const angle = (i % 2 ? -1 : 1) * Math.ceil(i / 2) * Math.PI / 6;
+            const x = Math.sin(angle), z = Math.cos(angle);
+            const between = Object.entries(WorldAgents.agentMeshes).filter(([id, m]) => {
+                if (id === agentId) return false;
+                const dx = m.group.position.x - at.x, dz = m.group.position.z - at.z, along = dx * x + dz * z;
+                return along > -0.5 && along < 7 && Math.abs(dx * z - dz * x) < 1.4;
+            }).length + [head, feet].filter(to => {
+                const from = new THREE.Vector3(at.x + x * 6, at.y + 2.2, at.z + z * 6), way = to.clone().sub(from);
+                ray.set(from, way.clone().normalize());
+                ray.near = 0;
+                ray.far = way.length() - 0.3;
+                return ray.intersectObjects(things, false).length > 0;
+            }).length * 3;
+            if (between < fewest) { fewest = between; best = angle; }
+        }
+        return best;
+    },
+
+    // Called every frame. True while the camera stays with somebody; the first step you take lets go.
+    camera(camera, keys) {
+        const mesh = this.held && WorldAgents.agentMeshes[this.personId];
+        const walking = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].some(k => keys[k]);
+        if (!mesh || walking) this.held = false;
+        if (WorldMode.player) WorldMode.player.mesh.visible = !this.held;
+        if (!this.held) return false;
+        mesh.behaviorState = 'idle';
+        mesh.behaviorTimer = mesh.stateTimer = 2;
+        mesh.group.rotation.y = this.angle;
+        const at = mesh.group.position;
+        this._keepClear(at);
+        // On a tall screen the card is above and the joystick below, so the person stands in the middle.
+        const tall = window.innerWidth < 600;
+        camera.position.set(at.x + Math.sin(this.angle) * 6, at.y + 2.2, at.z + Math.cos(this.angle) * 6);
+        camera.lookAt(at.x, at.y + (tall ? 1.6 : 1), at.z);
+        return true;
+    },
+
+    // People go on walking about. Nobody walks through the one you are listening to, or between the two of you.
+    _keepClear(at) {
+        const x = Math.sin(this.angle), z = Math.cos(this.angle);
+        Object.entries(WorldAgents.agentMeshes).forEach(([id, m]) => {
+            if (id === this.personId) return;
+            const p = m.group.position, dx = p.x - at.x, dz = p.z - at.z;
+            const along = dx * x + dz * z, side = dx * z - dz * x;
+            if (along < -2.2 || along > 7.5 || Math.abs(side) >= 2.2) return;
+            const push = (side < 0 ? -1 : 1) * 0.12;
+            p.x += z * push;
+            p.z -= x * push;
+        });
+    },
+
+    nearest() {
+        const me = WorldMode.player && WorldMode.player.mesh.position;
+        let best = null, near = 6;
+        if (me) Object.entries(WorldAgents.agentMeshes).forEach(([id, m]) => {
+            const d = Math.hypot(m.group.position.x - me.x, m.group.position.z - me.z);
+            if (d < near) { near = d; best = id; }
+        });
+        return best;
+    },
+
+    render() {
+        const box = document.getElementById('near-you');
+        if (!box || GameState.mode !== 'world' || !this.peaceful(GameState.currentWorld)) return;
+        this.labels();
+        const door = WorldAgents.interactTarget;
+        const id = this.held ? this.personId : this.nearest();
+        const words = this.lastWords(GameState.currentWorld);
+        const said = words.find(m => m.author.id === id);
+        const others = words.filter(m => m.author.id !== id).slice(0, 3);
+        const when = said ? DataManager.ago(Date.now() - Date.parse(said.timestamp)) : '';
+        const now = JSON.stringify([id, said && said.id, when, others.map(m => m.id), door && door.name]);
+        if (now === this._shown) return;
+        this._shown = now;
+        const line = (tag, cls, text, to) => {
+            const el = document.createElement(tag);
+            el.className = cls;
+            el.textContent = text;
+            to.appendChild(el);
+            return el;
+        };
+        box.textContent = '';
+        line('div', 'near-name', id ? GameState.getAgentName(id) : WORLDS[GameState.currentWorld].name, box);
+        line('div', 'near-when', said ? 'said this ' + when : id ? 'has not said anything here lately' : 'Nobody is beside you.', box);
+        if (said) line('div', 'near-words', '\u201c' + said.content + '\u201d', box);
+        const row = line('div', 'near-others', others.length ? 'Go to' : '', box);
+        others.forEach(m => {
+            const button = line('button', 'near-go', GameState.getAgentName(m.author.id), row);
+            button.type = 'button';
+            button.title = m.content;
+            button.addEventListener('click', () => { button.blur(); this.meet(m.author.id); });
+        });
+        if (door) {
+            const through = line('button', 'near-go', 'Through to ' + door.name, row);
+            through.type = 'button';
+            through.addEventListener('click', () => WorldMode.interact());
+        }
+        const out = line('button', 'near-go near-out', 'All worlds', row);
+        out.type = 'button';
+        out.addEventListener('click', () => this.leave());
+    },
+
+    leave() {
+        WorldMode.cleanup();
+        if (typeof HUD !== 'undefined' && HUD.hideWorldPanels) HUD.hideWorldPanels();
+        GameState.setMode('galaxy');
+        Galaxy.show();
+    },
+
+    cleanup() {
+        document.body.classList.remove('peaceful');
+        this.personId = null;
+        this.held = false;
+        this._shown = '';
+    }
+};
+
 // === js/world-core.js ===
 // World Core — WorldMode Orchestrator (Player, Camera, Game Loop)
 const WorldMode = {
@@ -15168,6 +15341,9 @@ const WorldMode = {
         container.appendChild(GameState.renderer.domElement);
         container.style.display = 'block';
 
+        // The match lives in the arena; the other worlds are for meeting people.
+        const peaceful = Arrival.peaceful(worldId);
+
         // Show combat HUD
         document.getElementById('combat-hud').style.display = 'flex';
         const statsBar = document.getElementById('player-stats-bar');
@@ -15181,11 +15357,13 @@ const WorldMode = {
 
         // Build terrain, lanes, combat, agents
         WorldTerrain.build(this.scene, w, worldId);
-        WorldLanes.init(this.scene, w);
         if (typeof VFX !== 'undefined') VFX.init(this.scene);
-        WorldCombat.init(this.scene);
-        if (typeof JungleCamps !== "undefined") JungleCamps.init(this.scene, w);
-        if (typeof FogOfWar !== 'undefined') FogOfWar.init(this.scene, w);
+        if (!peaceful) {
+            WorldLanes.init(this.scene, w);
+            WorldCombat.init(this.scene);
+            if (typeof JungleCamps !== "undefined") JungleCamps.init(this.scene, w);
+            if (typeof FogOfWar !== 'undefined') FogOfWar.init(this.scene, w);
+        }
         WorldAgents.loadObjects(this.scene, worldId);
         WorldAgents.syncAgents(this.scene, worldId);
 
@@ -15196,14 +15374,15 @@ const WorldMode = {
         if (typeof Inventory !== 'undefined') Inventory.init();
         if (typeof Equipment !== 'undefined') Equipment.init();
         if (typeof StatusEffects !== 'undefined') StatusEffects.cleanup();
-        if (typeof EnemyHero !== 'undefined') EnemyHero.init(this.scene, w.bounds);
+        if (typeof EnemyHero !== 'undefined' && !peaceful) EnemyHero.init(this.scene, w.bounds);
 
         // Player
         this.createPlayer(w);
 
         // Deep link: teleport player to target agent
-        if (GameState.deepLink?.agent) {
-            const target = GameState.data.agents.find(a => a.id === GameState.deepLink.agent);
+        const linkedAgent = GameState.deepLink?.agent;
+        if (linkedAgent) {
+            const target = GameState.data.agents.find(a => a.id === linkedAgent);
             if (target && target.position) {
                 this.player.mesh.position.set(target.position.x + 2, 0, target.position.z + 2);
             }
@@ -15236,7 +15415,7 @@ const WorldMode = {
             if (e.button !== 2) return; // right mouse button only
             if (!this.active || GameState.mode !== 'world' || GameState.inputLocked) return;
             e.preventDefault();
-            if (this.player) WorldCombat.playerAttack(this.player.mesh.position);
+            if (this.player && !peaceful) WorldCombat.playerAttack(this.player.mesh.position);
         };
         GameState.renderer.domElement.addEventListener('contextmenu', this._onContextMenu);
         GameState.renderer.domElement.addEventListener('mousedown', this._onMouseDown);
@@ -15247,7 +15426,7 @@ const WorldMode = {
         // HUD
         if (typeof HUD !== 'undefined') {
             HUD.setWorld(worldId);
-            HUD.showToast(`Landed on ${w.name} — SPACE or Right-click to attack, WASD to move`);
+            if (!peaceful) HUD.showToast(`Landed on ${w.name} — SPACE or Right-click to attack, WASD to move`);
             if (HUD.initChatFeed) HUD.initChatFeed();
             GameState.currentWorld = worldId;
         }
@@ -15258,8 +15437,10 @@ const WorldMode = {
         }
         // Show Rappterbook-style world panels + minimap
         if (typeof HUD !== 'undefined') {
-            if (HUD.showWorldPanels) HUD.showWorldPanels();
-            if (!HUD.minimapVisible) HUD.toggleMinimap();
+            if (!peaceful) {
+                if (HUD.showWorldPanels) HUD.showWorldPanels();
+                if (!HUD.minimapVisible) HUD.toggleMinimap();
+            }
         }
         // Show mobile touch controls
         if (typeof TouchControls !== 'undefined') { TouchControls.init(); TouchControls.show(); }
@@ -15268,9 +15449,12 @@ const WorldMode = {
         // previous session's last command.
         if (typeof VoiceControls !== 'undefined' && VoiceControls.resetSession) VoiceControls.resetSession();
         // First-time tutorial
-        if (typeof Tutorial !== 'undefined') Tutorial.start();
+        if (typeof Tutorial !== 'undefined' && !peaceful) Tutorial.start();
         // Quest tracker
-        if (typeof QuestTracker !== 'undefined') QuestTracker.show();
+        if (typeof QuestTracker !== 'undefined' && !peaceful) QuestTracker.show();
+        // Only what is said from now on gets a bubble
+        if (peaceful) WorldAgents._lastBubbleCheck = (GameState.data.chat || []).length;
+        Arrival.enter(worldId, linkedAgent);
         // Init Replay System
         if (typeof ReplaySystem !== 'undefined') ReplaySystem.init();
 
@@ -15387,7 +15571,8 @@ const WorldMode = {
         }
 
         // Player attack (SPACE)
-        if (this.keys['Space']) {
+        const peaceful = Arrival.peaceful(this.currentWorld);
+        if (this.keys['Space'] && !peaceful) {
             WorldCombat.playerAttack(this.player.mesh.position);
         }
 
@@ -15402,7 +15587,7 @@ const WorldMode = {
         }
 
         // Camera follow (skip during replay — ReplaySystem controls camera)
-        if (typeof ReplaySystem === 'undefined' || !ReplaySystem.playing) {
+        if ((typeof ReplaySystem === 'undefined' || !ReplaySystem.playing) && !Arrival.camera(this.camera, this.keys)) {
             const camTarget = this.player.mesh.position.clone().add(new THREE.Vector3(0, this._cameraBaseY * this.cameraZoom, this._cameraBaseZ * this.cameraZoom));
             this.camera.position.lerp(camTarget, 0.1);
             this.camera.lookAt(this.player.mesh.position.x, 1, this.player.mesh.position.z);
@@ -15453,17 +15638,19 @@ const WorldMode = {
 
         // Sub-system updates
         WorldTerrain.update(time, delta);
-        WorldLanes.updateTowerVisuals(time);
-        WorldCombat.update(delta, time, this.player.mesh.position);
+        if (!peaceful) {
+            WorldLanes.updateTowerVisuals(time);
+            WorldCombat.update(delta, time, this.player.mesh.position);
+        }
         if (typeof VFX !== 'undefined') VFX.update(delta);
         if (typeof ReplaySystem !== 'undefined') ReplaySystem.update(delta, time);
         if (typeof Audio !== 'undefined' && Audio.updateEchoAudio) Audio.updateEchoAudio(delta);
-        if (typeof EchoEvents !== 'undefined') EchoEvents.update(delta);
-        if (typeof JungleCamps !== "undefined") JungleCamps.update(delta, this.player.mesh.position);
+        if (typeof EchoEvents !== 'undefined' && !peaceful) EchoEvents.update(delta);
+        if (typeof JungleCamps !== "undefined" && !peaceful) JungleCamps.update(delta, this.player.mesh.position);
         WorldAgents.updateAnimations(time);
         WorldAgents.checkInteractions(this.player.mesh.position);
-        if (WorldAgents.updateEdges) WorldAgents.updateEdges(this.scene, time);
-        if (typeof FogOfWar !== 'undefined') FogOfWar.update(this.player.mesh.position);
+        if (WorldAgents.updateEdges && !peaceful) WorldAgents.updateEdges(this.scene, time);
+        if (typeof FogOfWar !== 'undefined' && !peaceful) FogOfWar.update(this.player.mesh.position);
         if (WorldAgents.updateSpeechBubbles) WorldAgents.updateSpeechBubbles(delta);
         if (WorldAgents.updatePokeReactions) WorldAgents.updatePokeReactions(time, delta);
         if (WorldAgents.checkNewChats) WorldAgents.checkNewChats();
@@ -15492,8 +15679,15 @@ const WorldMode = {
             Inventory.updateDrops(time);
         }
 
+        if (!this._lastNearUpdate || time - this._lastNearUpdate > 0.5) {
+            this._lastNearUpdate = time;
+            Arrival.render();
+        }
+
         // Skip ALL combat during warmup — no hero, no creep damage, no enemy anything
-        if (!WorldCombat._warmupActive) {
+        if (peaceful) {
+            // nobody attacks here
+        } else if (!WorldCombat._warmupActive) {
             // Enemy hero update
             if (typeof EnemyHero !== 'undefined') {
                 EnemyHero.update(delta, time, this.player.mesh.position);
@@ -15554,6 +15748,8 @@ const WorldMode = {
         if (this._onMouseDown) GameState.renderer.domElement.removeEventListener('mousedown', this._onMouseDown);
         this.keys = {};
         this.cameraZoom = 1.0;
+        this._lastNearUpdate = 0;
+        Arrival.cleanup();
 
         if (typeof ReplaySystem !== 'undefined') ReplaySystem.cleanup();
         if (typeof VFX !== 'undefined') VFX.cleanup();
@@ -21963,6 +22159,11 @@ const QuestTracker = {
             if (ReplaySystem.handleKey(e.key)) { e.preventDefault(); return; }
         }
 
+        // Weapons, bags and the shop belong to the arena
+        if (GameState.mode === 'world' && Arrival.peaceful(GameState.currentWorld)
+            && ['KeyG', 'KeyI', 'KeyP', 'KeyK', 'KeyM', 'KeyR', 'Backquote', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].includes(e.code)
+            && !e.ctrlKey && !e.metaKey) return;
+
         // Replay toggle (R in world mode)
         if (e.code === 'KeyR' && GameState.mode === 'world') {
             if (typeof ReplaySystem !== 'undefined') ReplaySystem.toggleReplay();
@@ -22029,10 +22230,7 @@ const QuestTracker = {
             if (GameState.mode === 'landing') { Landing.abort(); return; }
             if (GameState.mode === 'world') {
                 // Return to galaxy
-                WorldMode.cleanup();
-                if (typeof HUD !== 'undefined' && HUD.hideWorldPanels) HUD.hideWorldPanels();
-                GameState.setMode('galaxy');
-                Galaxy.show();
+                Arrival.leave();
                 return;
             }
         }

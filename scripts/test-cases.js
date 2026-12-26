@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// RAPPterverse Headless Test Suite — 13 TAP-format gameplay tests
+// RAPPterverse Headless Test Suite — TAP-format gameplay tests
 'use strict';
 const { createWorld } = require('./test-harness');
 
 let testNum = 0, passed = 0, failed = 0, errors = [];
 console.log('TAP version 14');
-console.log('1..13');
+console.log('1..19');
 
 function ok(condition, description, detail) {
     testNum++;
@@ -199,6 +199,32 @@ try {
         'Full session: 5 waves without crash',
         'waves=' + s.combat.waveNumber + ' creeps=' + s.combat.creepCount + ' momentum=' + Math.round(s.combat.momentum));
 } catch(e) { ok(false, 'Full session: 5 waves without crash', e.message); }
+
+// ── T14: Leaving ──
+try {
+    var w = createWorld('arena');
+    w.run('WorldMode.cleanup()');   // threw until a replay had been watched, so nobody could leave a world
+    ok(w.run('WorldMode.active') === false, 'Leaving a world works without having watched a replay');
+} catch(e) { ok(false, 'Leaving a world works without having watched a replay', e.message); }
+
+// ── T15: Who you meet ──
+try {
+    var w = createWorld('arena');
+    w.run('GameState.data.agents=[{id:"a",name:"Ann",world:"dungeon"},{id:"b",name:"Bo",world:"hub"},{id:"c",name:"Cy",world:"arena"},{id:"d",name:"Dee",world:"hub"}];' +
+        'var said=function(id,world,at){return{id:id+at,author:{id:id},world:world,content:"x",timestamp:"2026-12-26T1"+at+":00:00Z"}};' +
+        'GameState.data.chat=[said("b","hub",0),said("a","dungeon",3),said("d","hub",2),said("b","hub",1),said("c","arena",5),said("a","hub",4)]');
+    ok(w.run('Arrival.where(null)') === 'dungeon', 'You come in where somebody spoke last, never in the arena');
+    ok(w.run('Arrival.lastWords("hub").map(function(m){return m.id}).join()') === 'd2,b1', 'One line each, newest first, and only from who is still there');
+    ok(w.run('Arrival.where({agent:"d"})') === 'hub' && w.run('Arrival.where({world:"arena"})') === 'arena' && w.run('Arrival.where({agent:"gone",world:"nowhere"})') === 'dungeon',
+        'A link decides where you come in, if the place and the person exist');
+} catch(e) { ok(false, 'Who you meet', e.message); }
+
+// ── T16: Peace ──
+try {
+    var w = createWorld('hub');
+    w.tickSeconds(200);
+    ok(w.run('WorldCombat.creeps.length') === 0 && w.run('WorldMode.active') === true, 'Nothing attacks outside the arena');
+} catch(e) { ok(false, 'Nothing attacks outside the arena', e.message); }
 
 // ── Summary ──
 console.log('');

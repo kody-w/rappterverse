@@ -108,6 +108,11 @@ const DataManager = {
         }
     },
 
+    ago(ms) {
+        const minutes = Math.max(0, Math.round(ms / 60000));
+        return minutes < 1 ? 'just now' : minutes < 60 ? minutes + ' min ago' : minutes < 2880 ? Math.round(minutes / 60) + ' h ago' : Math.round(minutes / 1440) + ' days ago';
+    },
+
     // Is anything happening? Goes by when the world last moved, never by whether a file could be fetched: this light once
     // said LIVE for 34 days over a world that stood still.
     worldPulse(data, now) {
@@ -116,7 +121,7 @@ const DataManager = {
         const last = Math.max(at(data.frameCounter && data.frameCounter.last_frame_at), at(said && said.timestamp));
         if (!last) return { label: "CAN'T TELL", color: '#d29922', title: 'The world does not say when it last moved.' };
         const minutes = Math.max(0, Math.round((now - last) / 60000));
-        const ago = minutes < 1 ? 'just now' : minutes < 60 ? minutes + ' min ago' : minutes < 2880 ? Math.round(minutes / 60) + ' h ago' : Math.round(minutes / 1440) + ' days ago';
+        const ago = DataManager.ago(now - last);
         if (minutes > 120) return { label: 'ASLEEP · ' + ago, color: '#8b949e', title: 'Nothing has happened here since ' + new Date(last).toUTCString() + '.' };
         const who = said && last - at(said.timestamp) < 3600000 && said.author && said.author.name;
         return { label: 'AWAKE · ' + ago, color: '#00ff88', title: who ? who + ' was the last to speak.' : 'The world last moved ' + ago + '.' };
