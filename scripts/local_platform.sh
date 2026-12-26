@@ -492,11 +492,25 @@ job_static_api() {
   python3 scripts/build_static_api.py 2>&1
 }
 
+wait_for_github() {
+  # Other work shares this account's 5,000 calls an hour. When they are gone, wait for the new hour: failing here on
+  # 26 December 2026 threw away the last step of a frame that was already made and pushed.
+  local left reset now
+  read -r left reset <<< "$(gh api rate_limit --jq '.resources.core | "\(.remaining) \(.reset)"' 2>/dev/null)"
+  [[ "$left" =~ ^[0-9]+$ && "$reset" =~ ^[0-9]+$ ]] || return 0
+  [ "$left" -lt "${GITHUB_CALLS_NEEDED:-60}" ] || return 0
+  now=$(date +%s)
+  [ "$reset" -gt "$now" ] || return 0
+  log "  Only $left GitHub calls left this hour, waiting $((reset - now + 10))s"
+  sleep $((reset - now + 10))
+}
+
 wait_for_reconciliation() {
   local head_sha="$1"
   local pr_url="$2"
   local attempts=0
   local waiting_since=$SECONDS
+  local unanswered=0
   while true; do
     # One pull request GitHub had left half made (#19668, no refs/pull/*/head) held the world up for 34 days: it could neither
     # be accepted nor refused. Whatever isn't settled in time is closed, put on the abandoned list, and the next frame starts from main.
@@ -509,8 +523,14 @@ wait_for_reconciliation() {
     local status
     if ! status=$(gh api "repos/${GH_REPO:-kody-w/rappterverse}/commits/$head_sha/status" \
       --jq '[.statuses[] | select(.context == "state-reconciler")][0].state // ""'); then
-      err "  Unable to query reconciliation status: $pr_url"
-      return 1
+      unanswered=$((unanswered + 1))
+      if [ "$unanswered" -ge 5 ]; then
+        err "  Unable to query reconciliation status: $pr_url"
+        return 1
+      fi
+      wait_for_github
+      sleep 15
+      continue
     fi
     if [ "$status" = "success" ]; then
       return 0
@@ -696,6 +716,7 @@ job_git_sync() {
       return "$lineage_rc"
     fi
   fi
+  wait_for_github
   local branch="auto/local-frame-${frame}-$(date -u +%Y%m%d-%H%M%S)-$$"
   git config user.name "rappterverse-local-platform" || return $?
   git config user.email "41898282+github-actions[bot]@users.noreply.github.com" || return $?
@@ -1028,6 +1049,7 @@ run_cycle() {
   local cycle_failed=0
 
   # ── Phase 1: SYNC CLEAN ISOLATED BASE ──
+  wait_for_github
   if ! git fetch --no-tags origin main; then
     err "Unable to fetch canonical main"
     return 1
