@@ -5,6 +5,12 @@ const Arrival = {
     held: false,
     angle: 0,
     _shown: '',
+    talk: [],        // the last talk here, line by line, while you watch it
+    step: 0,
+    _nextAt: 0,
+    _places: null,
+    _middle: null,
+    _story: '',
 
     // Only the arena is a battlefield. Everywhere else nothing attacks, and no weapons cover the people.
     peaceful(worldId) { return worldId !== 'arena'; },
@@ -21,11 +27,24 @@ const Arrival = {
         return Object.values(byWho).sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
     },
 
-    // Where to come in: where somebody spoke last, unless the link asks for somebody or somewhere.
+    // The last talk here: the lines that answer each other, up to the newest.
+    lastTalk(worldId) {
+        const chat = GameState.data.chat || [], byId = {};
+        chat.forEach(m => { byId[m.id] = m; });
+        let line = chat.filter(m => m.world === worldId && m.replyTo && byId[m.replyTo]).pop();
+        const talk = [];
+        while (line && !talk.includes(line)) { talk.unshift(line); line = byId[line.replyTo]; }
+        return talk.length > 2 ? talk : [];
+    },
+
+    // Where to come in: where people last talked to each other, or else where somebody spoke last, unless the link asks for somebody or somewhere.
     where(link) {
         const asked = link && link.agent && GameState.data.agents.find(a => a.id === link.agent);
         if (asked && WORLDS[asked.world]) return asked.world;
         if (link && WORLDS[link.world]) return link.world;
+        const talk = Object.keys(WORLDS).filter(w => this.peaceful(w)).map(w => this.lastTalk(w).pop()).filter(Boolean)
+            .sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))[0];
+        if (talk) return talk.world;
         const newest = Object.keys(WORLDS).filter(w => this.peaceful(w)).map(w => this.lastWords(w)[0]).filter(Boolean)
             .sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))[0];
         return newest ? newest.world : 'hub';
@@ -35,13 +54,48 @@ const Arrival = {
         document.body.classList.toggle('peaceful', this.peaceful(worldId));
         if (!this.peaceful(worldId)) return;
         const words = this.lastWords(worldId)[0];
+        if (!agentId && this.listen(this.lastTalk(worldId))) return;
         this.meet(agentId || (words && words.author.id));
+    },
+
+    // Watch a talk from its first line. Whoever is in it stands side by side, so you see who says what to whom.
+    listen(talk) {
+        const people = [...new Set(talk.map(m => m.author.id))];
+        if (people.length < 2 || people.some(id => !WorldAgents.agentMeshes[id])) return false;
+        this.meet(people[0]);
+        this.talk = talk;
+        const at = WorldAgents.agentMeshes[people[0]].group.position.clone(), gap = window.innerWidth < 600 ? 0.9 : 1.7;
+        this._places = people.map((id, i) => {
+            const off = (i - (people.length - 1) / 2) * gap;
+            return { id, x: at.x + Math.cos(this.angle) * off, z: at.z - Math.sin(this.angle) * off };
+        });
+        this._middle = at;
+        this._say(0);
+        return true;
+    },
+
+    _say(step) {
+        this.step = step;
+        this.personId = this.talk[step].author.id;
+        // Time to read it, and a breath
+        this._nextAt = performance.now() + 1800 + this.talk[step].content.split(' ').length * 260;
+        this.render();
+    },
+
+    // Called often: the next line when it is time, and a new talk as soon as one has come in.
+    _follow() {
+        if (!this.held || !this.talk.length || performance.now() < this._nextAt) return;
+        if (this.step < this.talk.length - 1) { this._say(this.step + 1); return; }
+        const newest = this.lastTalk(GameState.currentWorld);
+        if (newest.length && newest[0].id !== this.talk[0].id) this.listen(newest);
     },
 
     meet(agentId) {
         const mesh = WorldAgents.agentMeshes[agentId];
         this.personId = mesh ? agentId : null;
         this.held = !!mesh;
+        this.talk = [];
+        this._places = null;
         if (mesh) {
             const at = mesh.group.position;
             this._makeRoom(agentId, at);
@@ -69,12 +123,15 @@ const Arrival = {
         const me = WorldMode.player && WorldMode.player.mesh.position;
         if (!me) return;
         Object.entries(WorldAgents.agentMeshes).forEach(([id, m]) => {
-            const near = this.held ? id === this.personId : Math.hypot(m.group.position.x - me.x, m.group.position.z - me.z) < 7;
+            const near = this.held ? id === this.personId || this._isIn(id) : Math.hypot(m.group.position.x - me.x, m.group.position.z - me.z) < 7;
             m.group.children.forEach(c => { if (c.isSprite && c !== m.bubble) c.visible = near; });
             m.bubble.visible = near && !this.held;
+            m.group.children.forEach(c => { if (c.isSprite && c !== m.bubble) c.material.opacity = this._isIn(id) && id !== this.personId ? 0.35 : 1; });
             m.ring.scale.setScalar(this.held && id === this.personId ? 1.8 : 1);
         });
     },
+
+    _isIn(id) { return !!this._places && this._places.some(p => p.id === id); },
 
     // From which side does nobody, and nothing, stand in between?
     _clearView(agentId, at) {
@@ -115,26 +172,35 @@ const Arrival = {
         if (!mesh || walking) this.held = false;
         if (WorldMode.player) WorldMode.player.mesh.visible = !this.held;
         if (!this.held) return false;
-        mesh.behaviorState = 'idle';
-        mesh.behaviorTimer = mesh.stateTimer = 2;
-        mesh.group.rotation.y = this.angle;
-        const at = mesh.group.position;
+        const at = this._middle && this._places ? this._middle : mesh.group.position;
+        const speaks = this._places && this._places.findIndex(p => p.id === this.personId);
+        (this._places || [{ id: this.personId, x: at.x, z: at.z }]).forEach((p, i) => {
+            const m = WorldAgents.agentMeshes[p.id];
+            if (!m) return;
+            m.behaviorState = 'idle';
+            m.behaviorTimer = m.stateTimer = 2;
+            m.group.position.x = p.x;
+            m.group.position.z = p.z;
+            // Whoever listens turns towards whoever speaks
+            m.group.rotation.y = this.angle + (this._places ? Math.sign(speaks - i) * 0.7 : 0);
+        });
         this._keepClear(at);
         // On a tall screen the card is above and the joystick below, so the person stands in the middle.
         const tall = window.innerWidth < 600;
-        camera.position.set(at.x + Math.sin(this.angle) * 6, at.y + 2.2, at.z + Math.cos(this.angle) * 6);
+        const far = this._places && tall ? 8 : 6;
+        camera.position.set(at.x + Math.sin(this.angle) * far, at.y + 2.2, at.z + Math.cos(this.angle) * far);
         camera.lookAt(at.x, at.y + (tall ? 1.6 : 1), at.z);
         return true;
     },
 
     // People go on walking about. Nobody walks through the one you are listening to, or between the two of you.
     _keepClear(at) {
-        const x = Math.sin(this.angle), z = Math.cos(this.angle);
+        const x = Math.sin(this.angle), z = Math.cos(this.angle), wide = this._places ? 3.8 : 2.2;
         Object.entries(WorldAgents.agentMeshes).forEach(([id, m]) => {
-            if (id === this.personId) return;
+            if (id === this.personId || this._isIn(id)) return;
             const p = m.group.position, dx = p.x - at.x, dz = p.z - at.z;
             const along = dx * x + dz * z, side = dx * z - dz * x;
-            if (along < -2.2 || along > 7.5 || Math.abs(side) >= 2.2) return;
+            if (along < -2.2 || along > 7.5 || Math.abs(side) >= wide) return;
             const push = (side < 0 ? -1 : 1) * 0.12;
             p.x += z * push;
             p.z -= x * push;
@@ -154,14 +220,17 @@ const Arrival = {
     render() {
         const box = document.getElementById('near-you');
         if (!box || GameState.mode !== 'world' || !this.peaceful(GameState.currentWorld)) return;
+        this._follow();
         this.labels();
         const door = WorldAgents.interactTarget;
         const id = this.held ? this.personId : this.nearest();
         const words = this.lastWords(GameState.currentWorld);
-        const said = words.find(m => m.author.id === id);
-        const others = words.filter(m => m.author.id !== id).slice(0, 3);
+        const talking = this.held && this.talk.length ? this.talk : null;
+        const said = talking ? talking[this.step] : words.find(m => m.author.id === id);
+        const over = !talking || this.step === talking.length - 1;
+        const others = talking ? [] : words.filter(m => m.author.id !== id).slice(0, 3);
         const when = said ? DataManager.ago(Date.now() - Date.parse(said.timestamp)) : '';
-        const now = JSON.stringify([id, said && said.id, when, others.map(m => m.id), door && door.name]);
+        const now = JSON.stringify([id, said && said.id, when, this._story, others.map(m => m.id), door && door.name]);
         if (now === this._shown) return;
         this._shown = now;
         const line = (tag, cls, text, to) => {
@@ -175,7 +244,21 @@ const Arrival = {
         line('div', 'near-name', id ? GameState.getAgentName(id) : WORLDS[GameState.currentWorld].name, box);
         line('div', 'near-when', said ? 'said this ' + when : id ? 'has not said anything here lately' : 'Nobody is beside you.', box);
         if (said) line('div', 'near-words', '\u201c' + said.content + '\u201d', box);
+        if (this._story) line('div', 'near-story', this._story, box);
         const row = line('div', 'near-others', others.length ? 'Go to' : '', box);
+        const press = (text, does) => {
+            const button = line('button', 'near-go', text, row);
+            button.type = 'button';
+            button.addEventListener('click', () => { button.blur(); does(); });
+        };
+        if (talking) {
+            line('span', '', `${this.step + 1} of ${talking.length}`, row);
+            if (over) press('Again', () => this.listen(talking));
+            else press('Next', () => this._say(this.step + 1));
+            press(this._story ? 'Close' : 'What is going on?', () => this.story());
+        } else if (this.lastTalk(GameState.currentWorld).length) {
+            press('Listen to them', () => this.listen(this.lastTalk(GameState.currentWorld)));
+        }
         others.forEach(m => {
             const button = line('button', 'near-go', GameState.getAgentName(m.author.id), row);
             button.type = 'button';
@@ -192,6 +275,21 @@ const Arrival = {
         out.addEventListener('click', () => this.leave());
     },
 
+    // For whoever comes in the middle: what is true here just now, as the world itself keeps it.
+    async story() {
+        if (this._story) { this._story = ''; this.render(); return; }
+        const world = GameState.currentWorld;
+        let text = 'Nobody has written that down yet.';
+        try {
+            const res = await fetch(`${RAW}/state/company.json?_=${Date.now()}`, { cache: 'no-store' });
+            const now = res.ok && (await res.json()).places[world].now;
+            if (Array.isArray(now) && now.length) text = now.slice(-5).map(n => '\u2022 ' + n).join('\n');
+        } catch(e) { /* the talk can be followed without it */ }
+        if (GameState.currentWorld !== world) return;
+        this._story = text;
+        this.render();
+    },
+
     leave() {
         WorldMode.cleanup();
         if (typeof HUD !== 'undefined' && HUD.hideWorldPanels) HUD.hideWorldPanels();
@@ -204,5 +302,8 @@ const Arrival = {
         this.personId = null;
         this.held = false;
         this._shown = '';
+        this._story = '';
+        this.talk = [];
+        this._places = null;
     }
 };

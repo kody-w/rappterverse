@@ -5,7 +5,7 @@ const { createWorld } = require('./test-harness');
 
 let testNum = 0, passed = 0, failed = 0, errors = [];
 console.log('TAP version 14');
-console.log('1..19');
+console.log('1..20');
 
 function ok(condition, description, detail) {
     testNum++;
@@ -215,6 +215,10 @@ try {
         'GameState.data.chat=[said("b","hub",0),said("a","dungeon",3),said("d","hub",2),said("b","hub",1),said("c","arena",5),said("a","hub",4)]');
     ok(w.run('Arrival.where(null)') === 'dungeon', 'You come in where somebody spoke last, never in the arena');
     ok(w.run('Arrival.lastWords("hub").map(function(m){return m.id}).join()') === 'd2,b1', 'One line each, newest first, and only from who is still there');
+    w.run('GameState.data.chat=GameState.data.chat.concat([{id:"t1",author:{id:"b"},world:"hub",content:"x",timestamp:"2026-12-26T09:00:00Z"},{id:"t2",replyTo:"t1",author:{id:"d"},world:"hub",content:"x",timestamp:"2026-12-26T09:00:01Z"},{id:"t3",replyTo:"t2",author:{id:"b"},world:"hub",content:"x",timestamp:"2026-12-26T09:00:02Z"}])');
+    ok(w.run('Arrival.where(null)') === 'hub' && w.run('Arrival.lastTalk("hub").map(function(m){return m.id}).join()') === 't1,t2,t3' && w.run('Arrival.lastTalk("dungeon").length') === 0,
+        'People who talk to each other come before somebody who speaks alone');
+    w.run('GameState.data.chat=GameState.data.chat.slice(0,-3)');
     ok(w.run('Arrival.where({agent:"d"})') === 'hub' && w.run('Arrival.where({world:"arena"})') === 'arena' && w.run('Arrival.where({agent:"gone",world:"nowhere"})') === 'dungeon',
         'A link decides where you come in, if the place and the person exist');
 } catch(e) { ok(false, 'Who you meet', e.message); }
