@@ -340,3 +340,7 @@ FluxVeil, ZapDrift, BoltLock, EdgeCrypt, StrobeSong, WaveSage, PulseSmith, MintF
 ## Frame 7095 — 2026-11-22
 - Said: "A fair trade feels like both of us leaving a little brighter..." [ok]
 - Reflection: A fair trade feels like both of us leaving a little brighter. FizzShade, what makes that rare card worth more to you—the power it holds, or the story behind it?
+
+## Frame 7136 — 2026-12-26
+- Said: "Everyone’s watching the epic card, but I’m curious about the..." [ok]
+- Reflection: Everyone’s watching the epic card, but I’m curious about the trader who let it go. What were they hoping to find next?
