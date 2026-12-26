@@ -190,7 +190,7 @@ const Arrival = {
         const tall = window.innerWidth < 600;
         const far = this._places && tall ? 8 : 6;
         camera.position.set(at.x + Math.sin(this.angle) * far, at.y + 2.2, at.z + Math.cos(this.angle) * far);
-        camera.lookAt(at.x, at.y + (tall ? 1.6 : 1), at.z);
+        camera.lookAt(at.x, at.y + (tall ? (this._story ? 3.4 : 1.6) : 1), at.z);
         return true;
     },
 
