@@ -378,6 +378,11 @@ job_agent_dispatch() {
   fi
 }
 
+job_company() {
+  # A few people in one place talk to each other and remember it (scripts/company.py).
+  python3 scripts/company.py 2>&1
+}
+
 job_world_growth() {
   # Full world heartbeat: growth + interaction + academy + economy + zoo + dashboard
   # Original: world-growth.yml every 4 hours
@@ -1064,6 +1069,9 @@ run_cycle() {
   if should_run "job_agent_dispatch" 28; then
     if ! run_job job_agent_dispatch; then cycle_failed=1; fi
   fi
+
+  # ── Phase 4b: COMPANY (a few people talk). A talk that fails is skipped; it never holds a frame back ──
+  run_advisory_job job_company
 
   # ── Phase 5: HEARTBEAT (world growth — every 4 hours) ──
   if should_run "job_world_growth" 235; then

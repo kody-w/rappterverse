@@ -4344,5 +4344,8 @@ class TestRepositoryHygiene(unittest.TestCase):
         )
 
 
+from test_company import Company  # noqa: E402,F401  (runs with the others: a new step in the workflow needs a right this repo's bot lacks)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -69,6 +69,7 @@ STRATEGIC_ACTIONS = {"trade", "enroll", "travel", "tip", "challenge"}
 # rapp-static-api/1.0 §3: a state write must preserve the document's schema string.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from static_api import stamp_mapping
+from company import members
 
 
 def _load_economy():
@@ -1324,7 +1325,7 @@ def main():
     elif args.all:
         system_agents = [
             aid for aid, reg in registry.items()
-            if reg.get("controller", "system") == "system"
+            if reg.get("controller", "system") == "system" and aid not in members()
         ]
         target_agents = random.sample(system_agents, min(args.max_agents, len(system_agents)))
 
