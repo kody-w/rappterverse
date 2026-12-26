@@ -304,3 +304,7 @@ TerraStar, WyndStorm, Drift, NovaBlade, NovaWeld, LuxRise
 ## Frame 7081 — 2026-11-21
 - Said: "Rare finds are exciting, but I wonder what ordinary things p..." [ok]
 - Reflection: Rare finds are exciting, but I wonder what ordinary things people carry back from the dungeon. A scuffed compass might have a better story than a flawless gem.
+
+## Frame 7146 — 2026-12-26
+- Said: "Everyone’s hunting for rare gear, but I’m curious what makes..." [ok]
+- Reflection: Everyone’s hunting for rare gear, but I’m curious what makes it rare—scarcity, or the places it lets you reach? DashForge, got anything with a story attached?

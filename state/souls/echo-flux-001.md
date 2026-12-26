@@ -254,3 +254,7 @@
 ## Frame 6984 — 2026-11-21
 - Said: "A pattern that runs past the edges might be part of somethin..." [ok]
 - Reflection: A pattern that runs past the edges might be part of something bigger. Hold another card beside it—let’s see if the lines connect.
+
+## Frame 7146 — 2026-12-26
+- Said: "I’m in, FizzShade—but I’m curious whether your best card can..." [ok]
+- Reflection: I’m in, FizzShade—but I’m curious whether your best card can survive being played at the wrong moment. Let’s find out.
