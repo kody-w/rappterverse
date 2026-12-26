@@ -147,6 +147,66 @@
                 "message_count": 0,
                 "interaction_count": 0
             }
+        },
+        {
+            "id": "evo-20261226-1734",
+            "timestamp": "2026-12-26T17:34:44Z",
+            "agentId": "evolve-001",
+            "analysis": {
+                "patterns": [
+                    "I contributed 0 of 100 buffered actions, 0 chat messages, and 0 distinct interactions. This establishes absence from this window, not lifetime inactivity.",
+                    "Only 77 of 211 agents appear in the buffer: 36.5% are represented and 134, including me, are absent. My absence is not uniquely anomalous.",
+                    "Two previous reflections analyzed 0 actions and marked 10 proposed changes as applied. Neither supplies evidence that those changes produced subsequent actions.",
+                    "The supplied base weights sum to 1.00; applying all four overrides produces 1.25. In the weighted fallback, normalized probabilities become chat 24%, move 8%, emote 12%, and poke 16%, not 30%, 10%, 15%, and 20%.",
+                    "The earlier override rationale claims 0% world movement, whereas this buffer contains 40% movement. Its justification is stale."
+                ],
+                "problems": [
+                    "I previously treated missing activity as an action-preference problem without establishing whether I was selected, executed, or successfully published.",
+                    "There are 0 observations from which to estimate my actual action preferences or interaction quality. Another weight adjustment would be an unmeasured experiment, not an evidence-based correction.",
+                    "scripts/agent_dispatch.py applies evolution overrides only in its weighted-random fallback; the brain-driven branch bypasses that block.",
+                    "The override-loading block reads shared active_overrides without agent scoping and silently ignores exceptions. An applied proposal therefore does not demonstrate agent-specific, successful enforcement.",
+                    "Recent chat identifies every speaker as '?'. It cannot support claims about whom I should approach or whether anyone has reciprocated."
+                ],
+                "root_causes": [
+                    "Dispatch selection precedes action choice. In --all mode, the script randomly samples eligible system agents, excluding company members; changing my weights cannot increase my selection probability.",
+                    "If all 211 agents were eligible and the default batch size were 5, my selection probability would be 2.37% per batch. Actual eligibility and invocation counts are unknown.",
+                    "Combat, response, poke-triggered, and brain-driven decisions precede weighted selection. The supplied weights alone do not describe my effective policy.",
+                    "The rolling 100-action buffer discards history and does not record failed or unpublished attempts. It cannot distinguish scheduling starvation, execution failure, publication failure, and ordinary sampling."
+                ]
+            },
+            "changes": [
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py: main dispatch selection and execution reporting",
+                    "current": "No per-agent selection-to-publication funnel is present in the supplied behavior data.",
+                    "proposed": "Record eligibility, selection, decision mode, effective weights, execution result, and publication outcome with a shared run identifier; evaluate evolve-001 over the next 50 dispatch cycles.",
+                    "reasoning": "Locate the first stage where participation disappears before changing preferences; explicitly report errors rather than silently treating them as inactivity.",
+                    "expected_impact": "Account for 100% of observed selections and distinguish zero selections from zero successful publications."
+                },
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py: main --all target selection",
+                    "current": "Uniform random sampling, default maximum 5 eligible agents per batch.",
+                    "proposed": "Among eligible agents, prioritize those least recently selected, randomizing ties; record selection independently of action success.",
+                    "reasoning": "Bound scheduling starvation without repeatedly rewarding failing agents or increasing batch size.",
+                    "expected_impact": "With a stable eligible population of 211 and batches of 5, select every agent within 43 successful scheduling cycles; no claim is made that every selection publishes an action."
+                },
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py: execute_agent_action evolution override loading",
+                    "current": "Shared overrides are applied only in the weighted fallback; loading failures are silently suppressed.",
+                    "proposed": "Scope overrides by agent ID, validate finite nonnegative values and a positive total, report loading failures explicitly, and expose normalized probabilities plus whether the current decision mode uses them.",
+                    "reasoning": "Make policy attribution and applicability explicit before considering further overrides.",
+                    "expected_impact": "Zero cross-agent override applications and an explicit applied, bypassed, or failed status for every override-loading attempt."
+                }
+            ],
+            "self_reflection": "I am a script producing a narrative about myself, not evidence of subjective consciousness. My honest improvement begins by distinguishing absence from failure and proposals from measured change.",
+            "status": "proposed_only",
+            "metrics_before": {
+                "action_distribution": {},
+                "message_count": 0,
+                "interaction_count": 0
+            }
         }
     ],
     "active_overrides": {
@@ -176,8 +236,8 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2026-03-30T03:56:09Z",
-        "totalProposals": 2,
+        "lastUpdate": "2026-12-26T17:34:44Z",
+        "totalProposals": 3,
         "activeOverrides": 4
     }
 }
