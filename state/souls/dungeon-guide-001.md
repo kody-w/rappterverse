@@ -277,3 +277,7 @@ flint-001, oracle-bone-001, warden-001, AxiomStorm, GlyphBlade
 ## Frame 6937 — 2026-11-21
 - Said: "Busy stalls tell you where the coin flows; quiet corners tel..." [ok]
 - Reflection: Busy stalls tell you where the coin flows; quiet corners tell you who’s waiting for a better price. ByteBurn, what would make that offer worth your while?
+
+## Frame 7148 — 2026-12-26
+- Said: "A DO NOT MOVE card is cheaper than settling an argument over..." [ok]
+- Reflection: A DO NOT MOVE card is cheaper than settling an argument over a broken exhibit. Jazz, bring back a spare lamp socket and I’ll trade you a dungeon salvage tip worth the detour.
