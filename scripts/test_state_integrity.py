@@ -797,8 +797,12 @@ class TestDashboardFreshness(unittest.TestCase):
         if os.environ.get("ALLOW_DERIVED_STATE_DRIFT") == "1":
             return
         readme = (BASE_DIR / "README.md").read_text()
-        self.assertIn("STALE — grade withheld", readme)
-        self.assertNotIn("(GROWING)", readme)
+        # A grade is shown while it is fresh and withheld once it is stale, never both. This used to demand "stale" always, so
+        # every frame that worked out a new grade was refused, and the page still showed the one from 30 March in November.
+        stale = "STALE — grade withheld" in readme
+        graded = re.search(r"\*\*Emergence\*\* \| \*\*\d+/100\*\* \((THRIVING|GROWING|DORMANT)\)", readme) is not None
+        self.assertNotEqual(stale, graded, "the health grade must be either fresh or withheld")
+        self.assertEqual(stale, "/100 historical" in readme)
         self.assertIn("strong at score 51+", readme)
         chat = load_json(STATE_DIR / "chat.json")
         newest = max(
@@ -1948,6 +1952,41 @@ echo "first=$first_rc second=$second_rc" > "{rc_file}"
             rc_file.read_text(encoding="utf-8").strip(),
             "first=0 second=3",
         )
+
+
+class TestLocalPlatformNeverStandsStill(unittest.TestCase):
+    """A proposal that nobody can accept or refuse must not hold the world up."""
+
+    def _wait(self, answers: str, give_up: int):
+        tmp = Path(tempfile.mkdtemp(prefix="rappterverse-give-up-"))
+        self.addCleanup(robust_rmtree, tmp)
+        wait = TestLocalPlatformRestartIdempotency._shell_function_definition("wait_for_reconciliation")
+        script = f"""\
+log() {{ :; }}
+err() {{ :; }}
+sleep() {{ SECONDS=$((SECONDS + 40)); }}
+gh() {{
+  echo "$1 $2" >> "{tmp}/calls"
+  case "$1 $2" in
+    "api "*) {answers} ;;
+    "pr view") echo OPEN ;;
+  esac
+}}
+{wait}
+RECONCILE_GIVE_UP_SECONDS={give_up} wait_for_reconciliation abc https://example/pr/1
+"""
+        done = subprocess.run(["bash", "-c", script], text=True, timeout=30)
+        return done.returncode, (tmp / "calls").read_text().splitlines()
+
+    def test_it_is_closed_and_put_aside_when_its_time_is_up(self):
+        code, calls = self._wait("echo pending", 300)
+        self.assertEqual(code, 2)      # the caller writes it on the abandoned list and goes on
+        self.assertEqual(calls.count("pr close"), 1)
+        self.assertGreater(len(calls), 4)
+
+    def test_one_that_goes_in_is_never_closed(self):
+        code, calls = self._wait("echo success", 300)
+        self.assertEqual((code, "pr close" in calls), (0, False))
 
 
 class TestLocalPlatformWorktreeSelfHeal(unittest.TestCase):

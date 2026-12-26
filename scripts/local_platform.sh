@@ -491,7 +491,16 @@ wait_for_reconciliation() {
   local head_sha="$1"
   local pr_url="$2"
   local attempts=0
+  local waiting_since=$SECONDS
   while true; do
+    # One pull request GitHub had left half made (#19668, no refs/pull/*/head) held the world up for 34 days: it could neither
+    # be accepted nor refused. Whatever isn't settled in time is closed, put on the abandoned list, and the next frame starts from main.
+    if [ $((SECONDS - waiting_since)) -ge "${RECONCILE_GIVE_UP_SECONDS:-5400}" ]; then
+      err "  Not settled after ${RECONCILE_GIVE_UP_SECONDS:-5400}s, putting it aside: $pr_url"
+      gh pr close "$pr_url" --repo "${GH_REPO:-kody-w/rappterverse}" \
+        --comment "Put aside by the world loop: nobody could accept or refuse this in time. The next frame starts from main." || return 1
+      return 2
+    fi
     local status
     if ! status=$(gh api "repos/${GH_REPO:-kody-w/rappterverse}/commits/$head_sha/status" \
       --jq '[.statuses[] | select(.context == "state-reconciler")][0].state // ""'); then
