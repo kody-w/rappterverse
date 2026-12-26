@@ -1962,9 +1962,11 @@ class TestLocalPlatformNeverStandsStill(unittest.TestCase):
         self.addCleanup(robust_rmtree, tmp)
         wait = TestLocalPlatformRestartIdempotency._shell_function_definition("wait_for_reconciliation")
         script = f"""\
+CALLS_FILE="{tmp}/calls"
 log() {{ :; }}
 err() {{ :; }}
 sleep() {{ SECONDS=$((SECONDS + 40)); }}
+wait_for_github() {{ :; }}
 gh() {{
   echo "$1 $2" >> "{tmp}/calls"
   case "$1 $2" in
@@ -1977,6 +1979,30 @@ RECONCILE_GIVE_UP_SECONDS={give_up} wait_for_reconciliation abc https://example/
 """
         done = subprocess.run(["bash", "-c", script], text=True, timeout=30)
         return done.returncode, (tmp / "calls").read_text().splitlines()
+
+    def test_one_refused_question_is_no_verdict(self):
+        code, calls = self._wait('[ "$(grep -c "^api" "$CALLS_FILE")" -gt 2 ] && echo success || return 1', 3000)
+        self.assertEqual((code, len(calls)), (0, 3))
+        code, calls = self._wait("return 1", 3000)
+        self.assertEqual((code, len(calls)), (1, 5))
+
+    def _quota(self, left, reset_in):
+        body = TestLocalPlatformRestartIdempotency._shell_function_definition("wait_for_github")
+        script = f"""\
+log() {{ :; }}
+sleep() {{ echo "$1"; }}
+gh() {{ echo "{left} $(( $(date +%s) + {reset_in} ))"; }}
+{body}
+wait_for_github
+"""
+        return subprocess.run(["bash", "-c", script], text=True, capture_output=True, timeout=30)
+
+    def test_it_waits_for_the_new_hour_when_the_calls_are_gone(self):
+        done = self._quota(3, 600)
+        self.assertEqual(done.returncode, 0)
+        self.assertIn(int(done.stdout), range(605, 612))
+        self.assertEqual(self._quota(900, 600).stdout, "")
+        self.assertEqual(self._quota("", 600).stdout, "")
 
     def test_it_is_closed_and_put_aside_when_its_time_is_up(self):
         code, calls = self._wait("echo pending", 300)
