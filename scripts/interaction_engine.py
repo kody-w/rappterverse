@@ -286,6 +286,7 @@ NPC_IDS = {
 # rapp-static-api/1.0 §3: a state write must preserve the document's schema string.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from static_api import stamp_mapping
+from company import members
 
 
 def load_json(p: Path) -> dict:
@@ -772,6 +773,7 @@ def interaction_tick(dry_run: bool = False):
         if agent["id"] not in NPC_IDS
         and agent.get("status") == "active"
         and agent.get("controller", "system") == "system"
+        and agent["id"] not in members()
     ]
     if len(players) < 2:
         print("  ⏸️  Not enough players for interactions")

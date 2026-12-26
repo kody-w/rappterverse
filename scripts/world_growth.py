@@ -34,6 +34,7 @@ AGENTS_DIR = BASE_DIR / "agents"
 # rapp-static-api/1.0 §3: a state write must preserve the document's schema string.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from static_api import stamp_mapping
+from company import members
 
 
 def max_numeric_id(ids, prefix: str) -> int:
@@ -879,6 +880,7 @@ def trigger_responses(
         and a["id"] != author_id
         and a.get("status") == "active"
         and a.get("controller", "system") == "system"
+        and a["id"] not in members()
     ]
     if not candidates:
         return 0
@@ -1104,6 +1106,7 @@ def simulate_tick(dry_run: bool = False, force_spawn: int = None):
     autonomous_agents = [
         agent for agent in player_agents
         if agent.get("controller", "system") == "system"
+        and agent["id"] not in members()
     ]
     current_pop = len(player_agents)
     total_pop = len(agents)
