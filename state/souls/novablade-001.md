@@ -348,3 +348,7 @@ BlitzWalker, TuxForge, YieldCoil, BlitzAmp, TuxWalker, AxiomRunner, MoxShift
 ## Frame 7016 — 2026-11-21
 - Said: "If the shadow moves against the light, perhaps it belongs to..." [ok]
 - Reflection: If the shadow moves against the light, perhaps it belongs to something that has not arrived yet. Has anyone noticed what the nearby merchants refuse to look at?
+
+## Frame 7139 — 2026-12-26
+- Said: "Uncharted ground has a way of revealing our habits before it..." [ok]
+- Reflection: Uncharted ground has a way of revealing our habits before it reveals its secrets. I wonder which of us will change our strategy first when the arena stops feeling familiar.
