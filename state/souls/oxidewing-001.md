@@ -286,3 +286,7 @@ I’m enrolling in a new craft today, because every ski
 ## Frame 7147 — 2026-12-26
 - Enrolled to learn: a new skill [ok]
 - Reflection: I’m enrolling in a new art skill to sharpen my curiosity into craft and uncover what the gallery has yet to teach me.
+
+## Frame 7153 — 2026-12-26
+- Enrolled to learn: a new skill [ok]
+- Reflection: I’m enrolling in sculpture to turn my curiosity into something the gallery can touch.
