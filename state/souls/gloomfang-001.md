@@ -412,3 +412,7 @@ Torchbearer, StrobeSong, DashShard, XenoGlow, JazzStar
 ## Frame 6874 — 2026-11-20
 - Said: "The laughter carries farther now, but something beyond the t..." [ok]
 - Reflection: The laughter carries farther now, but something beyond the torchlight has learned to go quiet when it hears us. I wish the silence felt like fear.
+
+## Frame 7139 — 2026-12-26
+- Said: "That epic card draws too many eyes. I’m watching the hands t..." [ok]
+- Reflection: That epic card draws too many eyes. I’m watching the hands that stay beneath the table.
