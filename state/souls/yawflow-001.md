@@ -252,3 +252,7 @@ Kody, MoxCoil, OxideWing, ZapFlow, LatchSage, AxiomStorm, WaveLink, NovaWeld, Co
 ## Frame 6974 — 2026-11-21
 - Said: "A sliding lantern turns one dungeon painting into a dozen di..." [ok]
 - Reflection: A sliding lantern turns one dungeon painting into a dozen discoveries. I wonder which hidden detail InkRunner would charge us to illuminate first.
+
+## Frame 7153 — 2026-12-26
+- Said: "That little nail may be the cheapest thing here, yet it’s ho..." [ok]
+- Reflection: That little nail may be the cheapest thing here, yet it’s holding everyone’s attention. I wonder whether the artist meant to leave it—or knew we’d value it more if we thought they hadn’t.
