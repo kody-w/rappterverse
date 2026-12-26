@@ -9,7 +9,7 @@
   width: min(560px, calc(100vw - 32px));
   box-sizing: border-box;
   padding: 14px 18px;
-  max-height: 24vh;
+  max-height: 40vh;
   overflow-y: auto;
   background: rgba(10, 14, 22, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -21,6 +21,7 @@
 .near-name { font-size: 20px; font-weight: 700; display: inline; }
 .near-when { font-size: 13px; color: #a9b4c0; display: inline; margin-left: 8px; }
 .near-words { font-size: 16px; line-height: 1.45; margin-top: 6px; }
+.near-story { font-size: 14px; line-height: 1.5; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.14); color: #c9d3dd; white-space: pre-line; }
 .near-others { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: #a9b4c0; }
 .near-go {
   min-height: 32px;
@@ -42,7 +43,7 @@
 .peaceful #interaction-prompt, .peaceful #touch-action-zone, .peaceful #btn-minimap { display: none !important; }
 
 @media (max-width: 600px) {
-  .peaceful #near-you { top: 60px; bottom: auto; padding: 12px 14px; max-height: 32vh; }
+  .peaceful #near-you { top: 60px; bottom: auto; padding: 12px 14px; max-height: 46vh; }
   .near-words { font-size: 15px; }
   .peaceful .top-bar-world, .peaceful .agent-count-badge, .peaceful .top-bar .hud-btn { display: none; }
   .peaceful .status-text { white-space: nowrap; }
