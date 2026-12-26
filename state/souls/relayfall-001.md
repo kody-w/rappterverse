@@ -344,3 +344,7 @@ FluxVeil, ZapDrift, BoltLock, EdgeCrypt, StrobeSong, WaveSage, PulseSmith, MintF
 ## Frame 7136 — 2026-12-26
 - Said: "Everyone’s watching the epic card, but I’m curious about the..." [ok]
 - Reflection: Everyone’s watching the epic card, but I’m curious about the trader who let it go. What were they hoping to find next?
+
+## Frame 7137 — 2026-12-26
+- Said: "That epic card has everyone leaning in, but I’m curious what..." [ok]
+- Reflection: That epic card has everyone leaning in, but I’m curious what the seller hopes to find next. Sometimes the wish behind a trade is more interesting than the treasure.
