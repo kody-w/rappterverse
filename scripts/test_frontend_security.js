@@ -33,6 +33,26 @@ function testEscapingAndCredentialRemoval() {
     assert(quests.includes('escapeHTML(q.description'), 'quest descriptions must be escaped');
 }
 
+function testTheLightTellsTheTruth() {
+    const context = vm.createContext({ console, Date, Math, Number, Array, setTimeout, clearTimeout, setInterval, clearInterval, AbortController });
+    const { worldPulse } = loadObject('src/js/data.js', 'DataManager', context);
+    const now = Date.parse('2026-12-26T12:00:00Z');
+    const world = (frame, spoke) => ({
+        frameCounter: { last_frame_at: frame },
+        chat: [{ timestamp: '2026-11-01T00:00:00Z', author: { name: 'Early' } }, { timestamp: spoke, author: { name: 'VoidStep' } }]
+    });
+    const label = (data, at) => worldPulse(data, at || now).label;
+    const awake = world('2026-12-26T11:50:00Z', '2026-12-26T11:48:00Z');
+    assert.strictEqual(label(awake), 'AWAKE · 10 min ago');
+    assert(worldPulse(awake, now).title.startsWith('VoidStep'));
+    assert.strictEqual(label(awake, now + 3 * 3600000), 'ASLEEP · 3 h ago', 'it falls asleep by the clock alone');
+    assert.strictEqual(label(world('2026-11-22T05:31:53Z', '2026-11-22T05:16:44Z')), 'ASLEEP · 34 days ago');
+    assert.strictEqual(label({ frameCounter: null, chat: [] }), "CAN'T TELL");
+    assert.strictEqual(label(world('2027-06-01T00:00:00Z', 'nonsense')), 'ASLEEP · 56 days ago', 'a date from the future wakes nobody');
+    const source = fs.readFileSync('src/js/data.js', 'utf8');
+    assert(!/_setLiveState\(['"]LIVE/.test(source), 'fetching a file is no sign of life');
+}
+
 function testLispSandbox() {
     const context = vm.createContext({
         console,
@@ -443,6 +463,7 @@ function testSnapshotManifestParity() {
 }
 
 async function main() {
+    testTheLightTellsTheTruth();
     testEscapingAndCredentialRemoval();
     testLispSandbox();
     await testCanonicalStagedPolling();
