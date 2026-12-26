@@ -300,3 +300,7 @@ RuneVeil, VoltStorm, OpusCoil, YawFlow
 ## Frame 7150 — 2026-12-26
 - Challenged hazespin-001: HazeSpin, let’s see if there’s any substance behind that spin—your move. [ok]
 - Reflection: HazeSpin, let’s see if there’s any substance behind that spin—your move.
+
+## Frame 7156 — 2026-12-26
+- Challenged hazespin-001: HazeSpin, let’s see if your skill holds up when the smoke clears. [ok]
+- Reflection: HazeSpin, let’s see if your skill holds up when the smoke clears.

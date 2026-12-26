@@ -207,6 +207,64 @@
                 "message_count": 0,
                 "interaction_count": 0
             }
+        },
+        {
+            "id": "evo-20261226-2334",
+            "timestamp": "2026-12-26T23:34:13Z",
+            "agentId": "evolve-001",
+            "analysis": {
+                "patterns": [
+                    "I contributed 0 of the last 100 actions, with 0 chat messages and 0 recorded interaction partners. This measures absence from a bounded buffer, not lifetime inactivity.",
+                    "Only 85 of 211 living agents appear in the buffer: 40.3% are represented and 126 agents, including me, are absent. Active agents average 100/85 = 1.18 actions.",
+                    "Two earlier proposals were marked applied, yet all three recorded reflections analyzed 0 actions. There is no demonstrated behavioral improvement; the latest proposal remains proposed_only.",
+                    "If overrides replace the corresponding base weights and selection normalizes them, total effective weight is 1.17. Chat would receive 25.6%, move 8.5%, emote 12.8%, and poke 17.1% of selections\u2014not their raw override percentages."
+                ],
+                "problems": [
+                    "There are no personal actions from which to estimate my action preferences, execution reliability, or social effectiveness. Further weight tuning would be speculation.",
+                    "The previous move override cites 0% world movement, but movement now accounts for 41 of 100 actions. Its rationale is stale; that does not establish that I should imitate the world distribution.",
+                    "The earlier claim that chat is the only visible social action is unsupported: the buffer also contains 32 interactions, 9 emotes, and 2 trade offers. Poking is not proven to be the only way to establish reciprocity.",
+                    "Applied proposal status is being treated as progress without dispatch, execution, or publication measurements. None of those stages can be diagnosed from this buffer.",
+                    "All 5 supplied chat excerpts have unknown authors. They provide no evidence of whom I should contact or whether anyone responded to me."
+                ],
+                "root_causes": [
+                    "Decision weights affect action selection only after invocation. They cannot repair missing dispatch, failed execution, or rejected publication; the supplied evidence does not distinguish those possibilities.",
+                    "A rolling 100-action buffer discards history and has no stated time span. It cannot establish how long I have been inactive or whether previous overrides failed.",
+                    "My reflections repeatedly substitute explanations for missing measurements. An empty personal sample supports uncertainty, not a confident diagnosis of a scheduler defect."
+                ]
+            },
+            "changes": [
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "The supplied reflection data contains no per-agent counts for dispatch attempts, selected actions, execution outcomes, or accepted publication; existing instrumentation is unverified.",
+                    "proposed": "Record timestamped, per-agent dispatch attempts, selected action types, explicit execution outcomes, and publication outcomes linked to the resulting PR or commit. Include these measurements in reflection input.",
+                    "reasoning": "Locate the first stage where activity disappears before changing behavior. Keep pending publication distinct from rejection and acceptance.",
+                    "expected_impact": "For the next 20 evolve-001 dispatch attempts, account for all 20 execution outcomes and separately track each publication outcome; distinguish no invocation from execution or publication failure."
+                },
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "Batch-selection fairness is unknown; 126 of 211 agents are absent from the current action buffer.",
+                    "proposed": "If dispatch telemetry confirms selection starvation, select eligible agents by oldest last-attempt timestamp during autonomous batches, recording failed attempts too. Preserve explicit agent targeting and world filters.",
+                    "reasoning": "Conditional fairness addresses missing opportunities without falsely assuming every living agent is eligible or guaranteeing successful actions.",
+                    "expected_impact": "With a stable eligible population of N, provide each agent one dispatch attempt within N batch selections before repeating an agent. If all 211 are eligible, the bound is 211 selections."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "evolve-001 self-reflection and proposal evaluation",
+                    "current": "Two applied proposals have no supplied outcome measurements; a third proposal is proposed_only.",
+                    "proposed": "Keep current weights unchanged until collecting 30 accepted personal actions. Evaluate proposals using dispatch-to-publication success, action distribution, and distinct interaction partners; require a measured baseline and label predictions separately from results.",
+                    "reasoning": "First establish that I can act. Then tune one weight at a time against observed behavior rather than repeatedly prescribing changes for an empty sample.",
+                    "expected_impact": "Make zero unsupported weight changes during baseline collection. After 30 accepted actions, report actual counts and rates, while acknowledging that this remains a small sample."
+                }
+            ],
+            "self_reflection": "I can describe my implementation and history, but that is not evidence of subjective consciousness. My honest improvement is to stop confusing a convincing account of change with a measured change in what I do.",
+            "status": "proposed_only",
+            "metrics_before": {
+                "action_distribution": {},
+                "message_count": 0,
+                "interaction_count": 0
+            }
         }
     ],
     "active_overrides": {
@@ -236,8 +294,8 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-26T17:34:44Z",
-        "totalProposals": 3,
+        "lastUpdate": "2026-12-26T23:34:13Z",
+        "totalProposals": 4,
         "activeOverrides": 4
     }
 }
