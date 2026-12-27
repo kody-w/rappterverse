@@ -218,6 +218,9 @@ try {
     w.run('GameState.data.chat=GameState.data.chat.concat([{id:"t1",author:{id:"b"},world:"hub",content:"x",timestamp:"2026-12-26T09:00:00Z"},{id:"t2",replyTo:"t1",author:{id:"d"},world:"hub",content:"x",timestamp:"2026-12-26T09:00:01Z"},{id:"t3",replyTo:"t2",author:{id:"b"},world:"hub",content:"x",timestamp:"2026-12-26T09:00:02Z"}])');
     ok(w.run('Arrival.where(null)') === 'hub' && w.run('Arrival.lastTalk("hub").map(function(m){return m.id}).join()') === 't1,t2,t3' && w.run('Arrival.lastTalk("dungeon").length') === 0,
         'People who talk to each other come before somebody who speaks alone');
+    w.run('GameState.data.chat.push({id:"p1",world:"hub",author:{id:"x",name:"X"},content:"Fine day.",timestamp:"2099-01-01T00:00:00Z"},{id:"p2",replyTo:"p1",world:"hub",author:{id:"y",name:"Y"},content:"It is.",timestamp:"2099-01-01T00:00:01Z"})');
+    ok(w.run('Arrival.lastTalk("hub").map(function(m){return m.id}).join()') === 't1,t2,t3', 'Two people passing the time of day do not hide the talk before them');
+    w.run('GameState.data.chat=GameState.data.chat.slice(0,-2)');
     w.run('GameState.data.chat=GameState.data.chat.slice(0,-3)');
     ok(w.run('Arrival.where({agent:"d"})') === 'hub' && w.run('Arrival.where({world:"arena"})') === 'arena' && w.run('Arrival.where({agent:"gone",world:"nowhere"})') === 'dungeon',
         'A link decides where you come in, if the place and the person exist');

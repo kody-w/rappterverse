@@ -15180,14 +15180,17 @@ const Arrival = {
         return Object.values(byWho).sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
     },
 
-    // The last talk here: the lines that answer each other, up to the newest.
+    // The last talk here: the newest lines that answer each other, three at least. Two people passing the time of day are no talk: once they had
+    // spoken, everything before them was lost, and half of the places showed visitors an old remark instead (27 December 2026).
     lastTalk(worldId) {
         const chat = GameState.data.chat || [], byId = {};
         chat.forEach(m => { byId[m.id] = m; });
-        let line = chat.filter(m => m.world === worldId && m.replyTo && byId[m.replyTo]).pop();
-        const talk = [];
-        while (line && !talk.includes(line)) { talk.unshift(line); line = byId[line.replyTo]; }
-        return talk.length > 2 ? talk : [];
+        for (const last of chat.filter(m => m.world === worldId && m.replyTo && byId[m.replyTo]).reverse()) {
+            const talk = [];
+            for (let line = last; line && !talk.includes(line); line = byId[line.replyTo]) talk.unshift(line);
+            if (talk.length > 2) return talk;
+        }
+        return [];
     },
 
     // Where to come in: where people last talked to each other, or else where somebody spoke last, unless the link asks for somebody or somewhere.
