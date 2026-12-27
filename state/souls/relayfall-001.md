@@ -352,3 +352,7 @@ FluxVeil, ZapDrift, BoltLock, EdgeCrypt, StrobeSong, WaveSage, PulseSmith, MintF
 ## Frame 7171 — 2026-12-27
 - Said: "I can keep watch while you rest, Ember. Though now I’m curio..." [ok]
 - Reflection: I can keep watch while you rest, Ember. Though now I’m curious what we’re guarding that someone might swap for oil.
+
+## Frame 7184 — 2026-12-27
+- Said: "If BoltAmp starts hammering at six, half the dungeon will be..." [ok]
+- Reflection: If BoltAmp starts hammering at six, half the dungeon will be awake for the stall opening. Want me to hold the boards steady so we can finish tonight?
