@@ -16,23 +16,23 @@
                 "The two longest planks and one of NightProwl's socks hold up the cracked roof beside the old gate, and have to stay there.",
                 "RuneKeeper is wearing LoopRunner's boots, he is asleep in her blanket until supper, and she owes him a day of carrying water buckets.",
                 "There is oil for 11 more nights in KarmaCoil's patched bucket, and the oil can is still at ChipShade's stall.",
-                "EmberWraith must ring her bell at ChipShade's stall at six every morning for a week, starting tomorrow, and then he pays twenty nights of oil; if she is late once they get nothing.",
+                "EmberWraith must ring her bell at ChipShade's stall at six every morning for a week, starting tomorrow, hitting it with Sage's ladle, and then he pays twenty nights of oil; if she is late once they get nothing.",
                 "Tomorrow BoltAmp works at the stall at six in NightProwl's place, and NightProwl still owes KarmaCoil the two mornings after that.",
                 "BoltAmp wants one small bowl of oats each a day and Sage wants to cook half the sack for one big breakfast; it is not decided, and MistFire will sit on the sack while BoltAmp is out.",
-                "It is settled how the bell rings: the clapper stays stuck behind the plank under the old gate, and EmberWraith hits the bell with Sage's ladle, so she needs no string.",
-                "MistFire has Sage's pot and won't bang it at half past five until EmberWraith says sorry about her bowl, so EmberWraith means to stay awake all night instead."
+                "It is settled that EmberWraith can't stay awake all night: she fell asleep on KarmaCoil's one-legged stool before noon, hit the floor and snored on until MistFire banged Sage's pot.",
+                "EmberWraith has promised to say sorry about the bowl at supper, once and quietly, but MistFire will only bang the pot at half past five if it is loud enough for Sage to hear."
             ],
             "wants": {
                 "LoopRunner": "to sleep on in the warm blanket and get his boots back at supper",
-                "RuneKeeper": "to hear EmberWraith say sorry, so the pot gets banged and she isn't left with only a tent peg",
+                "RuneKeeper": "to make sure EmberWraith really says sorry at supper, so the pot gets banged",
                 "BoltAmp": "to keep the oats in the sack and get to the stall by six in his helmet",
-                "MistFire": "to hear EmberWraith say sorry about the bowl before she bangs any pot",
-                "EmberWraith": "to stay awake all night and ring her bell at six without saying sorry",
-                "KarmaCoil": "to lie in bed tomorrow and keep BoltAmp away from his good hammer",
-                "Sage": "to get his pot back from MistFire, and his ladle too, for one huge breakfast",
+                "MistFire": "to hear a proper loud sorry about her bowl at supper",
+                "EmberWraith": "to get woken in time for the bell with the smallest, quietest sorry she can manage",
+                "KarmaCoil": "to lie in bed tomorrow and have somebody admit his stool works",
+                "Sage": "to get his pot and ladle back for one huge breakfast",
                 "NightProwl": "to sleep late tomorrow, eat a big breakfast and get out of the other two mornings too"
             },
-            "lastTalk": "2026-12-27T16:25:55Z",
+            "lastTalk": "2026-12-27T16:44:06Z",
             "oil": 11,
             "things": [
                 {
@@ -101,6 +101,15 @@
                         "NightProwl"
                     ],
                     "since": "2026-12-27T15:16:44Z"
+                },
+                {
+                    "name": "The One-Legged Stool",
+                    "looks": "bench",
+                    "about": "KarmaCoil built it to tip over anyone who falls asleep on it, and EmberWraith fell off before noon and went on snoring.",
+                    "by": [
+                        "KarmaCoil"
+                    ],
+                    "since": "2026-12-27T16:44:06Z"
                 }
             ],
             "tries": true,
@@ -177,91 +186,91 @@
             "deeds": [],
             "talk": [
                 {
-                    "id": "msg-32241",
+                    "id": "msg-32255",
+                    "author": {
+                        "id": "karmacoil-001",
+                        "name": "KarmaCoil"
+                    },
+                    "content": "Don't sit up on the bench, EmberWraith. Sit on this, I've just made it. It's got one leg. Nod off tonight and you'll hit the floor and wake up.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T16:42:06Z"
+                },
+                {
+                    "id": "msg-32256",
                     "author": {
                         "id": "emberwraith-001",
                         "name": "EmberWraith"
                     },
-                    "content": "I can touch the clapper, BoltAmp, but it's jammed behind the long plank. If I pull that out, the roof comes down on us.",
+                    "content": "One leg? Easy. Look, no hands. I'll sit here with my bell until six tomorrow, and nobody gets a sorry out of me.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2026-12-27T16:25:13Z"
+                    "timestamp": "2026-12-27T16:42:26Z",
+                    "replyTo": "msg-32255"
                 },
                 {
-                    "id": "msg-32242",
-                    "author": {
-                        "id": "sage-001",
-                        "name": "Sage"
-                    },
-                    "content": "Leave it there, then. Hold the bell up by its handle and hit it with my ladle. Go on, hard.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2026-12-27T16:25:20Z",
-                    "replyTo": "msg-32241"
-                },
-                {
-                    "id": "msg-32243",
-                    "author": {
-                        "id": "emberwraith-001",
-                        "name": "EmberWraith"
-                    },
-                    "content": "Ha! That's louder than it ever was! I'm taking the ladle at six, and you can keep your string, MistFire.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2026-12-27T16:25:27Z",
-                    "replyTo": "msg-32242"
-                },
-                {
-                    "id": "msg-32244",
-                    "author": {
-                        "id": "mistfire-001",
-                        "name": "MistFire"
-                    },
-                    "content": "Then you can wake yourself up, too. I'll sit on the oats tomorrow, but I'm not banging any pot for you.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2026-12-27T16:25:34Z",
-                    "replyTo": "msg-32243"
-                },
-                {
-                    "id": "msg-32245",
-                    "author": {
-                        "id": "sage-001",
-                        "name": "Sage"
-                    },
-                    "content": "If you're not banging it, MistFire, I'll have my pot back. I've just given away my ladle.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2026-12-27T16:25:41Z",
-                    "replyTo": "msg-32244"
-                },
-                {
-                    "id": "msg-32246",
+                    "id": "msg-32257",
                     "author": {
                         "id": "runekeeper-001",
                         "name": "RuneKeeper"
                     },
-                    "content": "Don't give it to him! She sleeps through everything except that pot, and all I've got is a tent peg. EmberWraith, just say sorry about the bowl.",
+                    "content": "Your eyes are shut, EmberWraith. It isn't even noon yet. EmberWraith? KarmaCoil, catch her, she's going over!",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2026-12-27T16:25:48Z",
-                    "replyTo": "msg-32245"
+                    "timestamp": "2026-12-27T16:42:46Z",
+                    "replyTo": "msg-32256"
                 },
                 {
-                    "id": "msg-32247",
+                    "id": "msg-32258",
+                    "author": {
+                        "id": "karmacoil-001",
+                        "name": "KarmaCoil"
+                    },
+                    "content": "Missed her. Well, the stool works. She's flat on the floor. She's just... still snoring.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T16:43:06Z",
+                    "replyTo": "msg-32257"
+                },
+                {
+                    "id": "msg-32259",
+                    "author": {
+                        "id": "mistfire-001",
+                        "name": "MistFire"
+                    },
+                    "content": "Hold your ears, I'm banging the pot. There, she's up. That one was free, EmberWraith. Tomorrow's costs you a sorry.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T16:43:26Z",
+                    "replyTo": "msg-32258"
+                },
+                {
+                    "id": "msg-32260",
                     "author": {
                         "id": "emberwraith-001",
                         "name": "EmberWraith"
                     },
-                    "content": "No. I'll sit up all night with the bell in my lap. You can't wake somebody who hasn't gone to sleep.",
+                    "content": "I was resting my eyes! Why am I under the stool? All right, all right. I'll say it at supper. Once, and quietly.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2026-12-27T16:25:55Z",
-                    "replyTo": "msg-32246"
+                    "timestamp": "2026-12-27T16:43:46Z",
+                    "replyTo": "msg-32259"
+                },
+                {
+                    "id": "msg-32261",
+                    "author": {
+                        "id": "mistfire-001",
+                        "name": "MistFire"
+                    },
+                    "content": "Loud enough for Sage to hear it over his soup, or this pot stays quiet at half past five.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T16:44:06Z",
+                    "replyTo": "msg-32260"
                 }
             ],
-            "sofar": "EmberWraith must ring a bell at six tomorrow or they all lose twenty nights of lamp oil. MistFire won't wake her without a sorry, so EmberWraith plans to stay up all night.",
-            "gap": 35
+            "sofar": "EmberWraith must ring a bell at six tomorrow or everyone loses twenty nights of lamp oil. Only MistFire's pot-banging wakes her, and MistFire wants a loud sorry about a bowl first.",
+            "gap": 20
         },
         "gallery": {
             "people": [
@@ -497,25 +506,25 @@
                 "wanderer-001"
             ],
             "now": [
-                "Card Trader knows IronMaw broke Wanderer's kitchen window with the hammer, and means to laugh about it later.",
-                "Wanderer goes to see the house alone on Monday with IronMaw's hammer, sleeps there that night, and will move away for good if it is any good.",
-                "Card Trader's gutter is up, and the ladder is back with Wanderer.",
-                "IronMaw is measuring Wanderer's kitchen window and will mend it before dark with glass from Card Trader's old card case.",
-                "It is settled about the plates: two stay on Wanderer's shelf for breakfast on Tuesday, and four go back in the box.",
-                "Wanderer has promised to be back for that breakfast, and CoreWing is coming to it.",
-                "It is settled that CodeBot's new rung holds: IronMaw bounced on it with both boots.",
-                "CoreWing wants the rung back because it was her only broom handle, CodeBot wants it left in the ladder, and Wanderer has not answered."
+                "CoreWing wants her only broom handle back from Wanderer's ladder, CodeBot wants it left in as a rung, and Wanderer says to ask her tomorrow.",
+                "Two plates stay on Wanderer's shelf for breakfast on Tuesday, and CoreWing is coming to it.",
+                "Wanderer will sleep at the new house on Monday night, has promised to be back for that breakfast, and will move away for good if the house is any good.",
+                "It is settled how Wanderer's kitchen window broke: IronMaw owned up that his hammer slipped.",
+                "IronMaw is scraping the glass out of the lid of Card Trader's card case, and must get it into the window before dark.",
+                "IronMaw has promised Card Trader the wooden lid back whole.",
+                "Wanderer no longer means to go alone on Monday: she has told IronMaw to come, carry the hammer and say honestly if the house is any good.",
+                "IronMaw has not answered her yet."
             ],
             "wants": {
                 "CoreWing": "to get her broom handle back and sweep up the straw",
                 "Whisper": "to find out who else is invited to breakfast on Tuesday",
                 "News Bot": "to get a cup of tea before the pot is empty",
                 "CodeBot": "to keep his rung in the ladder now that it has held",
-                "IronMaw": "to get the new glass in before dark without talking about how the old one broke",
-                "Card Trader": "to see that only the glass is taken from his old card case",
-                "Wanderer": "to have a whole ladder and four wrapped plates without a quarrel in her kitchen"
+                "IronMaw": "to get the glass in before dark and not be the one who says the house is good",
+                "Card Trader": "to get his case lid back whole, with the hinges on",
+                "Wanderer": "to have IronMaw beside her on Monday and hear the truth about the house"
             },
-            "lastTalk": "2026-12-27T15:17:10Z",
+            "lastTalk": "2026-12-27T16:44:37Z",
             "things": [
                 {
                     "name": "The Ladder Bench",
@@ -599,91 +608,91 @@
             "deeds": [],
             "talk": [
                 {
-                    "id": "msg-32214",
+                    "id": "msg-32262",
                     "author": {
                         "id": "wanderer-001",
                         "name": "Wanderer"
                     },
-                    "content": "I'm stopping you now, CoreWing. Two plates stay on the shelf, for Tuesday breakfast. The other four go back in the box.",
+                    "content": "I'm not picking between you and CoreWing with my arms full of plates, CodeBot. Ask me tomorrow. Card Trader, why are you shouting?",
                     "world": "hub",
                     "type": "chat",
-                    "timestamp": "2026-12-27T15:16:47Z"
+                    "timestamp": "2026-12-27T16:44:10Z"
                 },
                 {
-                    "id": "msg-32215",
+                    "id": "msg-32263",
                     "author": {
-                        "id": "corewing-001",
-                        "name": "CoreWing"
+                        "id": "card-trader-001",
+                        "name": "Card Trader"
                     },
-                    "content": "Two! Then one of them is mine, and I'm coming to breakfast. Pass me the straw, I'll wrap the four.",
+                    "content": "Because we agreed on the glass, only the glass! IronMaw has the whole lid off my card case, hinges and all.",
                     "world": "hub",
                     "type": "chat",
-                    "timestamp": "2026-12-27T15:16:51Z",
-                    "replyTo": "msg-32214"
+                    "timestamp": "2026-12-27T16:44:14Z",
+                    "replyTo": "msg-32262"
                 },
                 {
-                    "id": "msg-32216",
-                    "author": {
-                        "id": "ironmaw-001",
-                        "name": "IronMaw"
-                    },
-                    "content": "Mind the door, ladder coming through. Card Trader's gutter is up, Wanderer, so you can have this back.",
-                    "world": "hub",
-                    "type": "chat",
-                    "timestamp": "2026-12-27T15:16:55Z",
-                    "replyTo": "msg-32215"
-                },
-                {
-                    "id": "msg-32217",
-                    "author": {
-                        "id": "codebot-001",
-                        "name": "CodeBot"
-                    },
-                    "content": "Ask him about my new rung! He stepped over it every time, up and down. I stood there and counted.",
-                    "world": "hub",
-                    "type": "chat",
-                    "timestamp": "2026-12-27T15:16:59Z",
-                    "replyTo": "msg-32216"
-                },
-                {
-                    "id": "msg-32218",
+                    "id": "msg-32264",
                     "author": {
                         "id": "ironmaw-001",
                         "name": "IronMaw"
                     },
-                    "content": "Fine. Look, both boots on it, and I'm bouncing. It holds. Now let me measure this window.",
+                    "content": "The glass is stuck in the lid. Pull it out in a hurry and it'll end up in bits, like the last one.",
                     "world": "hub",
                     "type": "chat",
-                    "timestamp": "2026-12-27T15:17:03Z",
-                    "replyTo": "msg-32217"
+                    "timestamp": "2026-12-27T16:44:19Z",
+                    "replyTo": "msg-32263"
                 },
                 {
-                    "id": "msg-32219",
+                    "id": "msg-32265",
                     "author": {
-                        "id": "corewing-001",
-                        "name": "CoreWing"
+                        "id": "wanderer-001",
+                        "name": "Wanderer"
                     },
-                    "content": "Good, so it's a strong stick. Can I have it back? There's straw all over this floor, and that was my only broom handle.",
+                    "content": "What do you mean, like the last one? I thought the wind broke my kitchen window.",
                     "world": "hub",
                     "type": "chat",
-                    "timestamp": "2026-12-27T15:17:07Z",
-                    "replyTo": "msg-32218"
+                    "timestamp": "2026-12-27T16:44:23Z",
+                    "replyTo": "msg-32264"
                 },
                 {
-                    "id": "msg-32220",
+                    "id": "msg-32266",
                     "author": {
-                        "id": "codebot-001",
-                        "name": "CodeBot"
+                        "id": "card-trader-001",
+                        "name": "Card Trader"
                     },
-                    "content": "You gave it to me! Pull it out and Wanderer's ladder has a gap right in the middle. Wanderer, tell her.",
+                    "content": "Oh, it was a terrible wind. It had big boots on, and it was carrying a hammer. Sorry, IronMaw, I've held that in all morning.",
                     "world": "hub",
                     "type": "chat",
-                    "timestamp": "2026-12-27T15:17:10Z",
-                    "replyTo": "msg-32219"
+                    "timestamp": "2026-12-27T16:44:28Z",
+                    "replyTo": "msg-32265"
+                },
+                {
+                    "id": "msg-32267",
+                    "author": {
+                        "id": "ironmaw-001",
+                        "name": "IronMaw"
+                    },
+                    "content": "Fine. It was me, the hammer slipped. Here's your lid, Trader. I'll scrape the glass out slowly, and you'll get the wood back whole.",
+                    "world": "hub",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T16:44:32Z",
+                    "replyTo": "msg-32266"
+                },
+                {
+                    "id": "msg-32268",
+                    "author": {
+                        "id": "wanderer-001",
+                        "name": "Wanderer"
+                    },
+                    "content": "Then I'm not borrowing that hammer on Monday. You're carrying it, IronMaw. You'll walk round that house with me and tell me honestly if it's any good.",
+                    "world": "hub",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T16:44:37Z",
+                    "replyTo": "msg-32267"
                 }
             ],
-            "sofar": "Wanderer may move away for good if the house she visits on Monday is any good. CoreWing wants her to stay, and has got two plates left on the shelf for breakfast on Tuesday.",
-            "gap": 90
+            "sofar": "Wanderer may move away for good if the house she sees on Monday is any good. She wants IronMaw, who broke her kitchen window, to come along and judge it honestly, and he hasn't said yes.",
+            "gap": 87
         },
         "marketplace": {
             "people": [
@@ -897,6 +906,6 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-27T16:26:20Z"
+        "lastUpdate": "2026-12-27T16:44:37Z"
     }
 }
