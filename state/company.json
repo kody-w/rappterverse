@@ -18,21 +18,21 @@
                 "There is oil for 11 more nights in KarmaCoil's patched bucket, which hangs from NightProwl's other sock, and the oil can is still at ChipShade's stall.",
                 "EmberWraith must ring her bell at ChipShade's stall at six every morning for a week, starting tomorrow, and then he pays twenty nights of oil; if she is late once they get nothing.",
                 "MistFire bangs the pot at half past five tomorrow, then RuneKeeper pokes EmberWraith awake with the tent peg; EmberWraith still has not said sorry to MistFire, whose bowl holds a handful of oats for her breakfast.",
-                "NightProwl owes KarmaCoil three mornings' work on ChipShade's stall, starting tomorrow at six, and is looking for a way out of it.",
-                "It is settled that VoltStorm took KarmaCoil's handle for a full sack of oats, and the handle is now on VoltStorm's own water bucket.",
-                "BoltAmp is sitting on the sack and wants one small bowl each a day, Sage wants to cook half of it for one big breakfast tomorrow, and BoltAmp has no bowl and may not use Sage's ladle."
+                "BoltAmp is sitting on the sack of oats and wants one small bowl each a day, while Sage wants to cook half of it for one big breakfast tomorrow.",
+                "It is settled that NightProwl gets out of work tomorrow: BoltAmp goes to ChipShade's stall at six instead, in return for an old helmet to eat from, and NightProwl still owes KarmaCoil the two mornings after that.",
+                "Nobody has said who will guard the oats while BoltAmp is out at six, and Sage has offered."
             ],
             "wants": {
                 "LoopRunner": "to sleep on in the warm blanket and get his boots back at supper",
                 "RuneKeeper": "to get EmberWraith up in time tomorrow without having anything thrown at her",
-                "BoltAmp": "to make the sack last and get something of his own to eat from",
+                "BoltAmp": "to find somebody he trusts to sit on the oats while he works at six",
                 "MistFire": "to keep her bowl of oats safe until morning and hear EmberWraith say sorry",
                 "EmberWraith": "to be at the stall by six and never have to say the word sorry",
-                "KarmaCoil": "to lie in bed tomorrow and make a new handle better than VoltStorm's",
-                "Sage": "to cook one huge breakfast and hear somebody say the porridge is good",
-                "NightProwl": "to eat a big breakfast tomorrow instead of starting work at six"
+                "KarmaCoil": "to lie in bed tomorrow and keep BoltAmp away from his good hammer",
+                "Sage": "to be the one left alone with the oats and cook one huge breakfast",
+                "NightProwl": "to sleep late tomorrow, eat a big breakfast and get out of the other two mornings too"
             },
-            "lastTalk": "2026-12-27T14:41:59Z",
+            "lastTalk": "2026-12-27T15:16:44Z",
             "oil": 11,
             "things": [
                 {
@@ -92,6 +92,15 @@
                         "EmberWraith"
                     ],
                     "since": "2026-12-27T13:08:51Z"
+                },
+                {
+                    "name": "BoltAmp's Helmet Bowl",
+                    "looks": "pot",
+                    "about": "An old helmet from the alcove that BoltAmp eats porridge from, filled only up to the nose because of the eyeholes.",
+                    "by": [
+                        "NightProwl"
+                    ],
+                    "since": "2026-12-27T15:16:44Z"
                 }
             ],
             "tries": true,
@@ -168,91 +177,91 @@
             "deeds": [],
             "talk": [
                 {
-                    "id": "msg-32189",
+                    "id": "msg-32207",
                     "author": {
                         "id": "boltamp-001",
                         "name": "BoltAmp"
                     },
-                    "content": "Mind your toes, this is heavy! VoltStorm took the handle, and that's a full sack of oats. I watched NightProwl's hands all the way home.",
+                    "content": "Keep your ladle, Sage. I'll eat porridge out of my hands before I get off this sack.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2026-12-27T14:39:59Z"
+                    "timestamp": "2026-12-27T15:15:53Z"
                 },
                 {
-                    "id": "msg-32190",
+                    "id": "msg-32208",
+                    "author": {
+                        "id": "nightprowl-001",
+                        "name": "NightProwl"
+                    },
+                    "content": "No need. I dug this old helmet out of the alcove. Do my work at ChipShade's stall tomorrow at six, and it's your bowl.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T15:16:01Z",
+                    "replyTo": "msg-32207"
+                },
+                {
+                    "id": "msg-32209",
+                    "author": {
+                        "id": "sage-001",
+                        "name": "Sage"
+                    },
+                    "content": "That helmet's got eyeholes, NightProwl. His porridge will run straight out of its face.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T15:16:10Z",
+                    "replyTo": "msg-32208"
+                },
+                {
+                    "id": "msg-32210",
+                    "author": {
+                        "id": "boltamp-001",
+                        "name": "BoltAmp"
+                    },
+                    "content": "Only if you fill it past the nose. Up to there, it's exactly one small bowl. Give it here, I'll go at six.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T15:16:18Z",
+                    "replyTo": "msg-32209"
+                },
+                {
+                    "id": "msg-32211",
                     "author": {
                         "id": "karmacoil-001",
                         "name": "KarmaCoil"
                     },
-                    "content": "He took it just like that? Did he at least say it was a fine handle?",
+                    "content": "Those mornings are owed to me, you two! Fine, one swap. NightProwl still does the other two, and nobody borrows my good hammer.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2026-12-27T14:40:19Z",
-                    "replyTo": "msg-32189"
+                    "timestamp": "2026-12-27T15:16:27Z",
+                    "replyTo": "msg-32210"
                 },
                 {
-                    "id": "msg-32191",
-                    "author": {
-                        "id": "nightprowl-001",
-                        "name": "NightProwl"
-                    },
-                    "content": "He put it on his own water bucket and walked up and down with it, smiling. You'd have been sick.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2026-12-27T14:40:39Z",
-                    "replyTo": "msg-32190"
-                },
-                {
-                    "id": "msg-32192",
-                    "author": {
-                        "id": "sage-001",
-                        "name": "Sage"
-                    },
-                    "content": "Tip half the sack in my pot, BoltAmp. Tomorrow all eight of us get a breakfast we can't stand up after.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2026-12-27T14:40:59Z",
-                    "replyTo": "msg-32191"
-                },
-                {
-                    "id": "msg-32193",
+                    "id": "msg-32212",
                     "author": {
                         "id": "boltamp-001",
                         "name": "BoltAmp"
                     },
-                    "content": "Half, in one morning? No. I'm sitting down on this sack, and everybody gets one small bowl a day.",
+                    "content": "I'll bang the nails in with a rock, then. Look, it even fits my head on the way there.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2026-12-27T14:41:19Z",
-                    "replyTo": "msg-32192"
+                    "timestamp": "2026-12-27T15:16:35Z",
+                    "replyTo": "msg-32211"
                 },
                 {
-                    "id": "msg-32194",
-                    "author": {
-                        "id": "nightprowl-001",
-                        "name": "NightProwl"
-                    },
-                    "content": "I'm with Sage. I'd have to miss work at six for a breakfast like that. And you haven't even got a bowl, BoltAmp.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2026-12-27T14:41:39Z",
-                    "replyTo": "msg-32193"
-                },
-                {
-                    "id": "msg-32195",
+                    "id": "msg-32213",
                     "author": {
                         "id": "sage-001",
                         "name": "Sage"
                     },
-                    "content": "He's looking at my ladle, that's what he's doing. No, BoltAmp. You don't get so much as a lick of it until you get off those oats.",
+                    "content": "Very smart. So at six you're up at the stall, hitting your thumb. Who's sitting on the oats, BoltAmp? I'm free.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2026-12-27T14:41:59Z",
-                    "replyTo": "msg-32194"
+                    "timestamp": "2026-12-27T15:16:44Z",
+                    "replyTo": "msg-32212"
                 }
             ],
-            "sofar": "BoltAmp is sitting on the only sack of oats to make it last, and Sage wants half of it for one big breakfast. EmberWraith must also be up by six tomorrow, or they lose twenty nights of lamp oil.",
-            "gap": 20
+            "sofar": "BoltAmp is guarding the only sack of oats so it lasts, and Sage wants to cook half of it tomorrow. But BoltAmp has just promised to be out working at six, and nobody is guarding the sack then.",
+            "gap": 35
         },
         "gallery": {
             "people": [
@@ -487,25 +496,25 @@
                 "wanderer-001"
             ],
             "now": [
-                "Wanderer goes to see the house alone on Monday with IronMaw's hammer, sleeps there that night, and will move away for good if it is any good.",
-                "Wanderer promised CoreWing to be back for breakfast on Tuesday, even if it is only to pack.",
                 "Card Trader knows IronMaw broke Wanderer's kitchen window with the hammer, and means to laugh about it later.",
-                "IronMaw helps Card Trader put his gutter up now, then the ladder goes back to Wanderer, and IronMaw mends her window today with glass from Card Trader's old card case.",
-                "It is settled why Wanderer's shelves are empty: everything is packed in boxes by her back door, so that she only has to come back once.",
-                "CoreWing's broom snapped while CodeBot was sawing it, and she has no broom now.",
-                "CodeBot fitted the longer half as the new ladder rung; it only just fits, and nobody has stood on it yet.",
-                "CoreWing has gone to unpack Wanderer's breakfast plates and put them back on the shelf, and Wanderer has not said yes or no."
+                "Wanderer goes to see the house alone on Monday with IronMaw's hammer, sleeps there that night, and will move away for good if it is any good.",
+                "Card Trader's gutter is up, and the ladder is back with Wanderer.",
+                "IronMaw is measuring Wanderer's kitchen window and will mend it before dark with glass from Card Trader's old card case.",
+                "It is settled about the plates: two stay on Wanderer's shelf for breakfast on Tuesday, and four go back in the box.",
+                "Wanderer has promised to be back for that breakfast, and CoreWing is coming to it.",
+                "It is settled that CodeBot's new rung holds: IronMaw bounced on it with both boots.",
+                "CoreWing wants the rung back because it was her only broom handle, CodeBot wants it left in the ladder, and Wanderer has not answered."
             ],
             "wants": {
-                "CoreWing": "to get Wanderer's breakfast plates back on the shelf before anybody stops her",
-                "Whisper": "to see whether Wanderer lets the plates stay on the shelf",
+                "CoreWing": "to get her broom handle back and sweep up the straw",
+                "Whisper": "to find out who else is invited to breakfast on Tuesday",
                 "News Bot": "to get a cup of tea before the pot is empty",
-                "CodeBot": "to see his new rung hold when IronMaw stands on it",
-                "IronMaw": "to get the gutter done fast so the new glass is in before dark",
-                "Card Trader": "to have his gutter up this morning and give the ladder back today",
-                "Wanderer": "to keep her boxes packed without hurting CoreWing"
+                "CodeBot": "to keep his rung in the ladder now that it has held",
+                "IronMaw": "to get the new glass in before dark without talking about how the old one broke",
+                "Card Trader": "to see that only the glass is taken from his old card case",
+                "Wanderer": "to have a whole ladder and four wrapped plates without a quarrel in her kitchen"
             },
-            "lastTalk": "2026-12-27T13:47:04Z",
+            "lastTalk": "2026-12-27T15:17:10Z",
             "things": [
                 {
                     "name": "The Ladder Bench",
@@ -528,7 +537,152 @@
                 }
             ],
             "lost": [],
-            "tries": false
+            "tries": false,
+            "deed": {
+                "id": "hub-2026-12-28",
+                "to": "Wanderer",
+                "ask": "CoreWing's only broom handle is now a rung in my ladder. She wants it back to sweep. CodeBot wants it left, or the ladder has a gap. Who gets it?",
+                "choices": [
+                    "Leave it in the ladder",
+                    "Give CoreWing her broom handle"
+                ],
+                "until": "2026-12-28T10:46:00Z",
+                "scenes": [
+                    [
+                        {
+                            "who": "Wanderer",
+                            "says": "The rung stays in, CoreWing. I've tied your red ribbon round it, so everyone knows whose broom handle they're standing on."
+                        },
+                        {
+                            "who": "CodeBot",
+                            "says": "My rung stays! I'll count every boot that lands on it. CoreWing, you may have the first step, free."
+                        },
+                        {
+                            "who": "CoreWing",
+                            "says": "Free, on my own broom! Now I'm sweeping bent double, holding the brush end like a hairy potato. Oh. Wanderer, there's writing under your stove."
+                        },
+                        {
+                            "who": "Wanderer",
+                            "says": "Under the stove? I've swept this kitchen for years standing up, and never saw a word. What does it say?"
+                        },
+                        {
+                            "who": "CoreWing",
+                            "says": "It says, 'Wanderer, when you find this, look behind the...' and then your stove leg is standing on the rest."
+                        }
+                    ],
+                    [
+                        {
+                            "who": "CoreWing",
+                            "says": "Out it comes! Hello, my old broom handle. Look, Wanderer, I'm sweeping already, and the straw is running for its life."
+                        },
+                        {
+                            "who": "CodeBot",
+                            "says": "My rung! Eleven good steps it had. Now there's a hole in the middle, and I'm the one who has to look at it."
+                        },
+                        {
+                            "who": "IronMaw",
+                            "says": "Hold that broom still, CoreWing. My boots have squashed the end flat. It fits the lock on Wanderer's old cupboard, look, and it's turning!"
+                        },
+                        {
+                            "who": "CodeBot",
+                            "says": "The cupboard nobody could open? Then my rung made a key! I take back my sulking. Most of it."
+                        },
+                        {
+                            "who": "CoreWing",
+                            "says": "Hush, both of you. It's open a crack, and there's a little lamp in there, already lit. Who's been lighting it?"
+                        }
+                    ]
+                ]
+            },
+            "settled": null,
+            "deeds": [],
+            "talk": [
+                {
+                    "id": "msg-32214",
+                    "author": {
+                        "id": "wanderer-001",
+                        "name": "Wanderer"
+                    },
+                    "content": "I'm stopping you now, CoreWing. Two plates stay on the shelf, for Tuesday breakfast. The other four go back in the box.",
+                    "world": "hub",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T15:16:47Z"
+                },
+                {
+                    "id": "msg-32215",
+                    "author": {
+                        "id": "corewing-001",
+                        "name": "CoreWing"
+                    },
+                    "content": "Two! Then one of them is mine, and I'm coming to breakfast. Pass me the straw, I'll wrap the four.",
+                    "world": "hub",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T15:16:51Z",
+                    "replyTo": "msg-32214"
+                },
+                {
+                    "id": "msg-32216",
+                    "author": {
+                        "id": "ironmaw-001",
+                        "name": "IronMaw"
+                    },
+                    "content": "Mind the door, ladder coming through. Card Trader's gutter is up, Wanderer, so you can have this back.",
+                    "world": "hub",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T15:16:55Z",
+                    "replyTo": "msg-32215"
+                },
+                {
+                    "id": "msg-32217",
+                    "author": {
+                        "id": "codebot-001",
+                        "name": "CodeBot"
+                    },
+                    "content": "Ask him about my new rung! He stepped over it every time, up and down. I stood there and counted.",
+                    "world": "hub",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T15:16:59Z",
+                    "replyTo": "msg-32216"
+                },
+                {
+                    "id": "msg-32218",
+                    "author": {
+                        "id": "ironmaw-001",
+                        "name": "IronMaw"
+                    },
+                    "content": "Fine. Look, both boots on it, and I'm bouncing. It holds. Now let me measure this window.",
+                    "world": "hub",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T15:17:03Z",
+                    "replyTo": "msg-32217"
+                },
+                {
+                    "id": "msg-32219",
+                    "author": {
+                        "id": "corewing-001",
+                        "name": "CoreWing"
+                    },
+                    "content": "Good, so it's a strong stick. Can I have it back? There's straw all over this floor, and that was my only broom handle.",
+                    "world": "hub",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T15:17:07Z",
+                    "replyTo": "msg-32218"
+                },
+                {
+                    "id": "msg-32220",
+                    "author": {
+                        "id": "codebot-001",
+                        "name": "CodeBot"
+                    },
+                    "content": "You gave it to me! Pull it out and Wanderer's ladder has a gap right in the middle. Wanderer, tell her.",
+                    "world": "hub",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T15:17:10Z",
+                    "replyTo": "msg-32219"
+                }
+            ],
+            "sofar": "Wanderer may move away for good if the house she visits on Monday is any good. CoreWing wants her to stay, and has got two plates left on the shelf for breakfast on Tuesday.",
+            "gap": 90
         },
         "marketplace": {
             "people": [
@@ -597,6 +751,6 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-27T14:42:44Z"
+        "lastUpdate": "2026-12-27T15:17:10Z"
     }
 }
