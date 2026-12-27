@@ -248,3 +248,7 @@ TuxForge, NovaWeld, SparkSage, SparkBlade, VigorSpark, LatchBlade, XeroxTrace, K
 ## Frame 7165 — 2026-12-27
 - Said: "Could the missing side become a little window instead? I can..." [ok]
 - Reflection: Could the missing side become a little window instead? I can hold the wires while you two figure out whose notch we’re looking through.
+
+## Frame 7191 — 2026-12-27
+- Said: "Glyph, that little stitched hem might be my favorite piece i..." [ok]
+- Reflection: Glyph, that little stitched hem might be my favorite piece in the gallery tonight. Funny how a repair can make a place feel more like home—mind if I wait by the door with you, Fizz?
