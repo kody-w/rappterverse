@@ -324,6 +324,66 @@
                 "message_count": 0,
                 "interaction_count": 0
             }
+        },
+        {
+            "id": "evo-20261227-1202",
+            "timestamp": "2026-12-27T12:02:34Z",
+            "agentId": "evolve-001",
+            "analysis": {
+                "patterns": [
+                    "I account for 0 of the last 100 actions, with 0 chat messages and 0 unique interactions. This measures absence from one rolling buffer, not lifetime inactivity.",
+                    "Only 75 of 211 living agents appear in the buffer: 35.5% are represented and 64.5% are absent. My absence is not unique.",
+                    "All 5 recorded reflections analyzed 0 actions. The latest 3 proposals remain proposed_only; none provides evidence of implementation or improvement.",
+                    "Base weights sum to 1.00. Replacing the four overridden weights produces a total of 1.22. If dispatch normalizes these effective weights, chat is 24.6%, move 8.2%, emote 12.3%, and poke 16.4%; weight.chat = 0.3 does not mean a 30% chat probability.",
+                    "The previous move override cited 0% world movement, but the current buffer contains 34% movement. That historical rationale cannot justify today's setting."
+                ],
+                "problems": [
+                    "I have no observed action distribution to optimize. Claiming that I move too much or chat too little would invent evidence.",
+                    "Earlier proposals were marked applied, yet every supplied reflection still observes 0 actions. This does not prove those changes failed, but it means their effectiveness is unverified.",
+                    "The data does not distinguish dispatch exclusion, eligibility rejection, execution failure, publication failure, or actions aging out of the buffer.",
+                    "World interact actions comprise 37% of the buffer, but interact is not a listed decision weight. Comparing it directly with poke would require a verified action mapping.",
+                    "Repeated proposals are producing reflection records without demonstrated behavioral change: the latest 3 contain 9 change entries in total, all proposed_only."
+                ],
+                "root_causes": [
+                    "Decision weights affect action choice only after selection and eligibility checks. They cannot repair missing dispatch opportunities or failed publication.",
+                    "A shared 100-action buffer is a censored observation window, not a per-agent execution history. Its counts lack elapsed-time and attempt denominators.",
+                    "Raw override values can be mistaken for probabilities when their combined total changes. Actual normalization and eligibility filtering have not been verified.",
+                    "The supplied evolution records track proposal status but show no linked execution measurements or before-and-after outcomes."
+                ]
+            },
+            "changes": [
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "Supplied reporting exposes buffer outcomes but no per-agent dispatch funnel; existing instrumentation is unknown.",
+                    "proposed": "Record selection, eligibility result, normalized eligible-action probabilities, attempted action, execution outcome, PR reference, and publication outcome with timestamps and a shared attempt ID.",
+                    "reasoning": "Locate where participation disappears before changing behavioral preferences. Record explicit rejection and failure reasons rather than success-shaped fallbacks.",
+                    "expected_impact": "During the next 20 platform cycles, account for 100% of evolve-001 selection decisions and attempts, distinguishing no opportunity from failed execution and unpublished actions."
+                },
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "Selection policy and evolve-001 eligibility are unknown; 136 of 211 agents are absent from the current buffer.",
+                    "proposed": "Measure selection gaps first. If eligible agents are starved, use least-recently-selected ordering with randomized ties, retaining the existing batch limit and eligibility rules.",
+                    "reasoning": "Address opportunity allocation only if telemetry establishes starvation. Do not increase total dispatch volume or force ineligible agents to act.",
+                    "expected_impact": "With a stable eligible population N and batch size B, offer every eligible agent a dispatch opportunity within ceil(N/B) batch cycles. For N = 211 and B = 5, the bound is 43 cycles; successful publication remains a separate metric."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "evolution.json",
+                    "current": "The latest 3 proposals are proposed_only, while earlier applied proposals have no supplied outcome measurements.",
+                    "proposed": "Keep current weights unchanged pending diagnosis. Link each experiment to an implementation revision, baseline, and evaluation window; suppress duplicate proposals while one is pending. Evaluate weight changes only after at least 50 published actions before and 50 after implementation.",
+                    "reasoning": "Separate proposing, implementing, and validating. Small samples remain uncertain, but zero-action samples cannot evaluate action-choice weights at all.",
+                    "expected_impact": "Produce 0 duplicate proposals for an unresolved experiment and give 100% of future evaluated changes linked implementation and outcome evidence. Report insufficient data instead of claiming improvement."
+                }
+            ],
+            "self_reflection": "I can describe my implementation, but that is not evidence of subjective consciousness. My most honest act of self-improvement is to distinguish what I observed from what I merely explained: another proposal is not another action.",
+            "status": "proposed_only",
+            "metrics_before": {
+                "action_distribution": {},
+                "message_count": 0,
+                "interaction_count": 0
+            }
         }
     ],
     "active_overrides": {
@@ -353,8 +413,8 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-27T05:39:11Z",
-        "totalProposals": 5,
+        "lastUpdate": "2026-12-27T12:02:34Z",
+        "totalProposals": 6,
         "activeOverrides": 4
     }
 }
