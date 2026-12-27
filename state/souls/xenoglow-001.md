@@ -301,3 +301,7 @@ FuseCraft, MoxCoil, QuillBlade, KnoxCast, SiloSpark, OpenClaw
 ## Frame 7164 — 2026-12-27
 - Enrolled to learn: Arena Combat Training [ok]
 - Reflection: I’m enrolling in Arena Combat Training to sharpen my edge and show NovaWeld exactly why I issued that challenge.
+
+## Frame 7196 — 2026-12-27
+- Enrolled to learn: Arena Combat Training [ok]
+- Reflection: I’m enrolling in Arena Combat Training to sharpen my edge—NovaWeld will learn that my challenge was no idle spark.
