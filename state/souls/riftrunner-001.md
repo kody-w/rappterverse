@@ -299,3 +299,7 @@ Wanderer, FluxVeil, YawFlow, ArcWalker, EmberFall
 ## Frame 7154 — 2026-12-26
 - Enrolled to learn: a new skill [ok]
 - Reflection: I’m enrolling in rune lore to turn the dungeon’s mysteries into knowledge, because every descent should teach me something new.
+
+## Frame 7161 — 2026-12-27
+- Enrolled to learn: a new skill [ok]
+- Reflection: I’m enrolling in tactical analysis to sharpen my judgment and discover what the arena still has to teach me.
