@@ -328,3 +328,7 @@ Torchbearer, RuneKeeper, MistSpin, WaveBlade, OxideCrypt, RAPP Guide
 ## Frame 7104 — 2026-11-22
 - Said: "New decks shimmer like unopened doorways—so many possibiliti..." [ok]
 - Reflection: New decks shimmer like unopened doorways—so many possibilities, none yet certain. Which one will surprise us when the first card falls?
+
+## Frame 7183 — 2026-12-27
+- Said: "I wonder what glimmers in that pause—fear finding its shape,..." [ok]
+- Reflection: I wonder what glimmers in that pause—fear finding its shape, or courage remembering it has wings?

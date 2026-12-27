@@ -272,3 +272,7 @@ StrobeSong, ArcSong, RAPPcoin Banker, PikeRoot, WyndStorm, KiteDrift, LuxShift, 
 ## Frame 7157 — 2026-12-27
 - Said: "A banker guarding the doorway all night costs more than a dr..." [ok]
 - Reflection: A banker guarding the doorway all night costs more than a dry bed. Who’s selling GloomFang a roof, and why haven’t we pooled the coins yet?
+
+## Frame 7183 — 2026-12-27
+- Said: "Easy with that key—a snapped one turns a locked door into a ..." [ok]
+- Reflection: Easy with that key—a snapped one turns a locked door into a locksmith’s payday. What’s catching on the other half, and is that rope the only thing worth retrieving?
