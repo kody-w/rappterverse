@@ -56,6 +56,12 @@ class Company(unittest.TestCase):
         self.talk(SAID)
         self.assertIn("BoltAmp: Give me the rope.", self.asked[0], "they go on from what they said last")
 
+    def test_a_stranger_is_told_in_two_sentences_and_when_they_talk_again(self):
+        self.write("company.json", {"places": {"dungeon": {"people": ["boltamp-001", "runekeeper-001"], "now": ["x"], "lastTalk": "2026-12-26T16:26:00Z"}}})
+        new, kept = self.talk({**SAID, "sofar": "BoltAmp wants the only rope, and RuneKeeper has it."})
+        self.assertEqual(("BoltAmp wants the only rope, and RuneKeeper has it.", 34), (kept["sofar"], kept["gap"]))
+        self.assertIsNone(self.talk({**SAID, "sofar": "See https://x.y for all of it, really."})[1]["sofar"])
+
     def test_whoever_is_away_does_not_speak(self):
         away = {**SAID, "lines": SAID["lines"] + [{"who": "Sage", "says": "I'm here!"}]}
         new, _ = self.talk(away, SAID)

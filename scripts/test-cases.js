@@ -243,6 +243,8 @@ try {
         && w.run('Arrival.openDeed({deed:{id:"x\\"y",ask:"a",choices:["a","b"],scenes:[[{who:"Bo",says:"Mine."}],[{who:"Bo",says:"Yours."}]],until:"2026-12-27T10:46:00Z"}},' + at + ')') === null && w.run('Arrival.openDeed({})') === null
         && w.run('Arrival.openDeed({deed:Object.assign(' + deed + ',{scenes:null})},' + at + ')') === null,
         'A question is open until the morning, and only a proper one is shown');
+    var place = '{lastTalk:"2026-12-27T10:00:00Z",gap:30}', when = function(t){ return w.run('Arrival.nextTalk(' + place + ',Date.parse("2026-12-27T' + t + ':00Z"))'); };
+    ok(/^They talk again at about /.test(when('10:05')) && when('10:29') === 'They will talk again any minute.' && when('14:00') === '' && w.run('Arrival.nextTalk({})') === '', 'Whoever has heard them is told when they talk again');
     var url = w.run('Arrival.deedUrl(' + deed + ',2)');
     var body = decodeURIComponent(url.split('&body=')[1]);
     ok(url.indexOf('https://github.com/kody-w/rappterverse/issues/new?title=') === 0 && JSON.parse(body.split('```json')[1].split('```')[0]).choice === 2 && body.indexOf('**Yours**') > 0,
