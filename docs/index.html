@@ -15569,7 +15569,7 @@ const Arrival = {
         line('div', 'near-when', kept ? 'That is how it went, because you said so. Look in tomorrow and they will tell you what came of it.' : `What they really do shows ${when}.`, card);
         const row = line('div', 'near-others', '', card);
         if (!kept) d.choices.forEach((c, i) => { if (i + 1 !== mine) button(`Or: ${c}`, row, () => choose(i + 1)); });
-        if (Object.keys(all).some(id => id.slice(-10) < d.id.slice(-10))) {
+        if (!d.ahead && Object.keys(all).some(id => id.slice(-10) < d.id.slice(-10))) {      // what was written ahead (scripts/stock.py) no vote can change
             button('Make it count', row, () => window.open(this.deedUrl(d, mine), '_blank', 'noopener'));
             line('span', '', 'What most visitors send is what happens for everybody. It opens GitHub with everything filled in, and your GitHub name will be public.', row);
         }
