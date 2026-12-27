@@ -306,6 +306,8 @@ const Arrival = {
             const place = (await (await fetch(`${RAW}/state/company.json?_=${Date.now()}`, { cache: 'no-store' })).json()).places[worldId];
             if (!place) return;
             if (GameState.currentWorld === worldId) { this._place = place; this._shown = ''; }
+            // The chat holds the last hundred lines of the whole world. Where a talk has dropped out of it, the place itself still knows it.
+            if (GameState.currentWorld === worldId && GameState.mode === 'world' && !this.talk.length && !this.lastTalk(worldId).length && (place.talk || []).length > 2) this.listen(place.talk);
             const before = store[worldId], { now, news } = this.newToYou(place, before && before.lines);
             localStorage.setItem('rappterverse-seen', JSON.stringify({ ...store, [worldId]: { lines: now, at: Date.now() } }));
             const told = JSON.parse(localStorage.getItem('rappterverse-told') || '{}') || {}, came = this.cameOf(place, this.chosen(), told);
