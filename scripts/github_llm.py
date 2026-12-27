@@ -424,8 +424,8 @@ def generate(
 
     # Budget gate only applies to paid backends
     if not _check_budget():
-        print("  [LLM] Daily budget exceeded — returning dry-run fallback")
-        return _dry_run_fallback(system, user)
+        # A test's placeholder is no answer: on 27 December 2026 six visitors' worth of chat read "This is a placeholder comment".
+        raise RuntimeError(f"All LLM backends failed: {'; '.join(errors)}; daily budget exceeded")
 
     # Backend 2: GitHub Models
     if GITHUB_TOKEN:
