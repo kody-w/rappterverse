@@ -193,7 +193,7 @@ const Arrival = {
         const tall = window.innerWidth < 600;
         const far = this._places && tall ? 8 : 6;
         camera.position.set(at.x + Math.sin(this.angle) * far, at.y + 2.2, at.z + Math.cos(this.angle) * far);
-        camera.lookAt(at.x, at.y + (tall ? (this._story ? 3.4 : 1.6) : 1), at.z);
+        camera.lookAt(at.x, at.y + (tall ? (this._story || this._asking ? 3.4 : 1.6) : 1), at.z);
         return true;
     },
 
@@ -243,7 +243,7 @@ const Arrival = {
         const over = !talking || this.step === talking.length - 1;
         const others = talking ? [] : words.filter(m => m.author.id !== id).slice(0, 3);
         const when = said ? DataManager.ago(Date.now() - Date.parse(said.timestamp)) : '';
-        const now = JSON.stringify([id, said && said.id, when, this._story, thing && thing.id, others.map(m => m.id), door && door.name]);
+        const now = JSON.stringify([id, said && said.id, when, this._story, thing && thing.id, others.map(m => m.id), door && door.name, over && !this._story && this._place && this._place.deed && this._place.deed.id]);
         if (now === this._shown) return;
         this._shown = now;
         const line = (tag, cls, text, to) => {
@@ -259,6 +259,10 @@ const Arrival = {
         if (said) line('div', 'near-words', '\u201c' + said.content + '\u201d', box);
         if (thing) line('div', 'near-words', thing.description || '', box);
         if (this._story) line('div', 'near-story', this._story, box);
+        // First they are heard, then you are asked
+        this._asking = !thing && over && !this._story && !!this.openDeed(this._place);
+        box.classList.toggle('near-scene', this._asking && !!this.chosen()[this._place.deed.id]);
+        if (this._asking) this._renderDeed(line, box);
         const row = line('div', 'near-others', others.length ? 'Go to' : '', box);
         const press = (text, does) => {
             const button = line('button', 'near-go', text, row);
@@ -301,12 +305,88 @@ const Arrival = {
         try {
             const place = (await (await fetch(`${RAW}/state/company.json?_=${Date.now()}`, { cache: 'no-store' })).json()).places[worldId];
             if (!place) return;
+            if (GameState.currentWorld === worldId) { this._place = place; this._shown = ''; }
             const before = store[worldId], { now, news } = this.newToYou(place, before && before.lines);
             localStorage.setItem('rappterverse-seen', JSON.stringify({ ...store, [worldId]: { lines: now, at: Date.now() } }));
+            const told = JSON.parse(localStorage.getItem('rappterverse-told') || '{}') || {}, came = this.cameOf(place, this.chosen(), told);
+            if (came && GameState.currentWorld === worldId && GameState.mode === 'world') {
+                localStorage.setItem('rappterverse-told', JSON.stringify({ ...told, [came.id]: true }));
+                this._story = came.text;
+                this.render();
+                return;
+            }
             if (!news.length || GameState.currentWorld !== worldId || GameState.mode !== 'world' || this._story) return;
             this._story = `You were here ${DataManager.ago(Date.now() - before.at)}. Since then:\n` + news.slice(-4).map(n => '\u2022 ' + n).join('\n');
             this.render();
         } catch(e) { /* without it you simply come in */ }
+    },
+
+    // ── One question in every place, for whoever is here to settle by tomorrow morning (scripts/deeds.py) ──
+
+    // The answers this visitor gave, kept in their browser: {question id: answer number}
+    chosen(add) {
+        let mine = {};
+        try { mine = JSON.parse(localStorage.getItem('rappterverse-deeds') || '{}') || {}; } catch(e) { /* nothing kept */ }
+        if (add) {
+            mine = { ...mine, ...add };
+            try { localStorage.setItem('rappterverse-deeds', JSON.stringify(mine)); } catch(e) { /* it still counts on GitHub */ }
+        }
+        return mine;
+    },
+
+    // Only what the page can show and GitHub can carry; anything else is no question.
+    openDeed(place, now = Date.now()) {
+        const d = place && place.deed;
+        const good = d && /^[a-z]+-\d{4}-\d{2}-\d{2}$/.test(d.id) && typeof d.ask === 'string' && Array.isArray(d.choices) && d.choices.length > 1 && Array.isArray(d.scenes) && d.scenes.length === d.choices.length && Date.parse(d.until) > now;
+        return good ? d : null;
+    },
+
+    // An issue in the visitor's own name, already written: they read it and press Submit. The page itself holds no key.
+    deedUrl(deed, choice) {
+        const text = `I say: **${deed.choices[choice - 1]}**\n\n${deed.to} asked: ${deed.ask}\n\nPress the green button to send it. Until the next morning you can edit the number below, or close this to take it back.\n\n`
+            + '```json\n' + JSON.stringify({ action: 'deed', deed: deed.id, choice }) + '\n```\n';
+        return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`[deed] ${deed.id}: ${deed.choices[choice - 1]}`)}&body=${encodeURIComponent(text)}`;
+    },
+
+    // What came of a question this visitor answered, once: the reason they looked in again.
+    cameOf(place, mine, told = {}) {
+        const d = ((place && place.deeds) || []).filter(x => mine[x.id] && x.came && !told[x.id]).pop();
+        if (!d) return null;
+        const yours = mine[d.id] === d.chosen;
+        const how = !d.chosen ? 'In the end they settled it themselves.' : yours ? 'And so it was done.' : `But it went the other way: ${d.choices[d.chosen - 1]}.`;
+        return { id: d.id, text: `${d.to} had asked you: ${d.ask}\nYou said: ${d.choices[mine[d.id] - 1]}. ${how}\n${d.came}` };
+    },
+
+    // You say what you would do, and it is played out at once: how it would go. What they really do shows in the morning.
+    // Blind readers: coming back 39 to 50 of 100 this way; 39 to 22 when they only had to wait for it, 41 to 30 when it asked for an account at once.
+    // So sending it with GitHub, which makes it count, is offered to whoever has answered on an earlier day.
+    _renderDeed(line, box) {
+        const d = this.openDeed(this._place);
+        if (!d) return;
+        const all = this.chosen(), mine = all[d.id], when = new Date(d.until).toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' });
+        const card = line('div', 'near-deed', '', box);
+        const button = (text, row, does) => {
+            const b = line('button', 'near-go', text, row);
+            b.type = 'button';
+            b.addEventListener('click', () => { b.blur(); does(); });
+        };
+        const choose = n => { this.chosen({ [d.id]: n }); this._shown = ''; this.render(); box.scrollTop = 0; };
+        if (!d.choices[mine - 1]) {
+            line('b', '', `${d.to} asks you: `, card);
+            line('span', '', d.ask, card);
+            const row = line('div', 'near-others', '', card);
+            d.choices.forEach((c, i) => button(c, row, () => choose(i + 1)));
+            return;
+        }
+        line('b', '', `If it goes your way: ${d.choices[mine - 1]}`, card);
+        d.scenes[mine - 1].forEach(x => { const p = line('div', 'near-line', '', card); line('b', '', `${x.who}: `, p); line('span', '', x.says, p); });
+        line('div', 'near-when', `What they really do shows ${when}.`, card);
+        const row = line('div', 'near-others', '', card);
+        d.choices.forEach((c, i) => { if (i + 1 !== mine) button(`Or: ${c}`, row, () => choose(i + 1)); });
+        if (Object.keys(all).some(id => id.slice(-10) < d.id.slice(-10))) {
+            button('Make it count', row, () => window.open(this.deedUrl(d, mine), '_blank', 'noopener'));
+            line('span', '', 'What most visitors send is what really happens. It opens GitHub with everything filled in, and your GitHub name will be public.', row);
+        }
     },
 
     // For whoever comes in the middle: what is true here just now, as the world itself keeps it.
@@ -338,6 +418,8 @@ const Arrival = {
         this.held = false;
         this._shown = '';
         this._story = '';
+        this._place = null;
+        this._asking = false;
         this.talk = [];
         this._places = null;
     }

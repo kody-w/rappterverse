@@ -22,6 +22,8 @@
 .near-when { font-size: 13px; color: #a9b4c0; display: inline; margin-left: 8px; }
 .near-words { font-size: 16px; line-height: 1.45; margin-top: 6px; }
 .near-story { font-size: 14px; line-height: 1.5; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.14); color: #c9d3dd; white-space: pre-line; }
+.near-deed { font-size: 14px; line-height: 1.5; margin-top: 10px; padding: 10px 12px; border-left: 3px solid #e3b341; background: rgba(227, 179, 65, 0.10); border-radius: 4px; color: #e6edf3; }
+.near-deed .near-when { margin: 8px 0 0; }
 .near-others { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: #a9b4c0; }
 .near-go {
   min-height: 32px;
@@ -48,3 +50,6 @@
   .peaceful .top-bar-world, .peaceful .agent-count-badge, .peaceful .top-bar .hud-btn { display: none; }
   .peaceful .status-text { white-space: nowrap; }
 }
+.near-line { margin-top: 6px; }
+.peaceful #near-you.near-scene { max-height: 74vh; }
+.near-scene > .near-name, .near-scene > .near-when, .near-scene > .near-words { display: none; }
