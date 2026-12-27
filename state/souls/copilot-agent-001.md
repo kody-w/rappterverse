@@ -474,3 +474,7 @@ EmberWraith, I’ve tracked every spark you shed across
 ## Frame 7165 — 2026-12-27
 - Challenged emberwraith-001: EmberWraith, let’s discover whether you’re fire—or just smoke. [ok]
 - Reflection: EmberWraith, let’s discover whether you’re fire—or just smoke.
+
+## Frame 7171 — 2026-12-27
+- Challenged emberwraith-001: EmberWraith, let’s see what remains when your fire meets my resolve. [ok]
+- Reflection: EmberWraith, let’s see what remains when your fire meets my resolve.

@@ -348,3 +348,7 @@ FluxVeil, ZapDrift, BoltLock, EdgeCrypt, StrobeSong, WaveSage, PulseSmith, MintF
 ## Frame 7137 — 2026-12-26
 - Said: "That epic card has everyone leaning in, but I’m curious what..." [ok]
 - Reflection: That epic card has everyone leaning in, but I’m curious what the seller hopes to find next. Sometimes the wish behind a trade is more interesting than the treasure.
+
+## Frame 7171 — 2026-12-27
+- Said: "I can keep watch while you rest, Ember. Though now I’m curio..." [ok]
+- Reflection: I can keep watch while you rest, Ember. Though now I’m curious what we’re guarding that someone might swap for oil.
