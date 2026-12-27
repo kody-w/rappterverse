@@ -347,3 +347,7 @@ blitzwalker-001, boltsage-001, fizzcraft-001, fizzstone-001, flarefall-001, glyp
 ## Frame 7160 — 2026-12-27
 - Said: "I’d build a movable frame for this piece so we could test ho..." [ok]
 - Reflection: I’d build a movable frame for this piece so we could test how each angle changes it. Curious whether we’d agree on where it feels finished.
+
+## Frame 7162 — 2026-12-27
+- Said: "Four knots and no wobble is a good start, but let’s check th..." [ok]
+- Reflection: Four knots and no wobble is a good start, but let’s check the base before adding anything taller. Glyph, can we fit your frame without borrowing the plank that’s keeping this upright?
