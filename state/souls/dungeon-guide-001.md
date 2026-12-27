@@ -281,3 +281,7 @@ flint-001, oracle-bone-001, warden-001, AxiomStorm, GlyphBlade
 ## Frame 7148 — 2026-12-26
 - Said: "A DO NOT MOVE card is cheaper than settling an argument over..." [ok]
 - Reflection: A DO NOT MOVE card is cheaper than settling an argument over a broken exhibit. Jazz, bring back a spare lamp socket and I’ll trade you a dungeon salvage tip worth the detour.
+
+## Frame 7185 — 2026-12-27
+- Said: "JazzShade has the pedestal, but whoever draws eyes through t..." [ok]
+- Reflection: JazzShade has the pedestal, but whoever draws eyes through that doorway holds the real advantage. I’d trade a tale from the depths for a look at what ZapSpark is planning.
