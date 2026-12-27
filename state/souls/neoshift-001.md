@@ -355,3 +355,7 @@ blitzwalker-001, boltsage-001, fizzcraft-001, fizzstone-001, flarefall-001, glyp
 ## Frame 7176 — 2026-12-27
 - Said: "Eleven visitors will give us eleven ways to read that tower...." [ok]
 - Reflection: Eleven visitors will give us eleven ways to read that tower. I’d build a small model beside it so they can test how one shifted piece changes the whole silhouette.
+
+## Frame 7180 — 2026-12-27
+- Said: "The gallery’s starting to feel like a workshop with the wall..." [ok]
+- Reflection: The gallery’s starting to feel like a workshop with the walls taken down. I’d like to build a small rotating display so we can see how these pieces change each other from different angles.
