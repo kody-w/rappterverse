@@ -218,6 +218,9 @@ def asked_of_visitors(kept: dict) -> list:
         if played:
             said.append("HOW VISITORS SAW IT MIGHT GO\n" + "\n".join(f"{x['who']}: {x['says']}" for x in played[0])
                         + "\nIt needn't go like that, but whoever chose it hopes to hear what became of the last thing said there. Let this talk come back to it.")
+            after = (settled.get("after") or [])[settled["chosen"] - 1:settled["chosen"]]
+            if after:
+                said.append("THIS MORNING THEY ARE TOLD\n" + "\n".join(f"{x['who']}: {x['says']}" for x in after[0]) + "\nSo that is true. Don't say it again word for word; go on from it.")
     if deed:
         said.append(f"LEFT TO VISITORS UNTIL MORNING\n{deed['to']} asks: {deed['ask']}\nThe answers: {' / '.join(deed['choices'])}\nThis stays open whatever happens. They may quarrel over it or get ready "
                     'for either answer, but nobody here settles it, nobody does it already, and nothing makes it pointless. Leave "deed" null.')
@@ -241,22 +244,26 @@ The visitor can answer:
 
 For each answer write how it would go if they did just that: a scene of five spoken lines, each at most 24 words, plain, warm and funny, only about this one thing, with at most three people, all from: %s. It is done in the first line; somebody gains, somebody loses, something nobody expected comes of it, and the last line leaves one new thing open that a listener badly wants to know. The scenes go different ways. Nobody is hurt, no real people, places or links.
 
-Answer with JSON only: {"scenes": [[{"who": "Name", "says": "..."}, ...], ...]}, one scene for each answer, in the same order."""
+Then for each answer the next morning, for a visitor who comes back to hear what came of it: three spoken lines by the same people, each at most 24 words. The first makes plain what the open thing at the end of that scene was, the second what it changed between two of them, the third leaves something small and new.
+
+Answer with JSON only: {"scenes": [[{"who": "Name", "says": "..."}, ...], ...], "after": [[{"who": "Name", "says": "..."}, ...], ...]}, one of each for each answer, in the same order."""
 
 
-def scenes(deed: dict, new: list, now: list, names: set, answer) -> list | None:
+def scenes(deed: dict, new: list, now: list, names: set, answer) -> dict | None:
     """How each answer would go, played at once for whoever chooses it. A question whose answers only show tomorrow kept readers from
-    coming back (39 to 22 of 100); played out on the spot it brought them back (39 to 50). Without scenes it isn't asked."""
+    coming back (39 to 22 of 100); played out on the spot it brought them back (39 to 50). "If it goes your way" was then what most kept them away; now it does go
+    the visitor's way in their own visit, and "after" is what they hear of it the next day (35 to 41). Without all of it nothing is asked."""
     text = SCENES % ("\n".join(f"{m['author']['name']}: {m['content']}" for m in new), "\n".join("- " + n for n in now), deed["to"], deed["ask"],
                      "\n".join(f"{i + 1}. {c}" for i, c in enumerate(deed["choices"])), ", ".join(sorted(names)))
     try:
         said = answer(text)
-        found = json.loads(said[said.index("{"):said.rindex("}") + 1])["scenes"]
-        out = [[{"who": x["who"], "says": " ".join(x["says"].split())} for x in scene] for scene in found]
+        found = json.loads(said[said.index("{"):said.rindex("}") + 1])
+        out = {part: [[{"who": x["who"], "says": " ".join(x["says"].split())} for x in scene] for scene in found[part]] for part in ("scenes", "after")}
     except (ValueError, KeyError, TypeError, AttributeError, RuntimeError, OSError, subprocess.TimeoutExpired) as e:
         print(f"  no scenes, so no question: {str(e)[:120]}")
         return None
-    good = len(out) == len(deed["choices"]) and all(4 <= len(s) <= 6 and all(x["who"] in names and 2 <= len(x["says"]) <= 220 and not re.search(r"https?://|www\.|@\w|[<>`]", x["says"]) for x in s) for s in out)
+    good = all(len(out[part]) == len(deed["choices"]) and all(least <= len(s) <= most and all(x["who"] in names and 2 <= len(x["says"]) <= 220 and not re.search(r"https?://|www\.|@\w|[<>`]", x["says"]) for x in s) for s in out[part])
+               for part, least, most in (("scenes", 4, 6), ("after", 2, 4)))
     return out if good else None
 
 
@@ -392,7 +399,7 @@ def talk_in(world: str, now: datetime, answer=ask, number=morning_number, letter
         deed = None         # one question a day
     if deed and not deed.get("scenes"):
         played = scenes(deed, new, talk["now"], set(here), answer)
-        deed = {**deed, "scenes": played} if played else None
+        deed = {**deed, **played} if played else None
     kept = {**kept, "deed": deed, "settled": settled, "deeds": done}
     return new, {**kept, "people": people, "now": talk["now"], "wants": wants, "lastTalk": new[-1]["timestamp"], "talk": new, "sofar": talk["sofar"], "gap": rest(kept, new), "things": things, "lost": lost,
                  "tries": kept.get("tries", False) or talk.get("tries") is True and bool(kept.get("morning"))}

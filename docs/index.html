@@ -936,6 +936,7 @@ button:focus-visible,
 .near-name { font-size: 20px; font-weight: 700; display: inline; }
 .near-when { font-size: 13px; color: #a9b4c0; display: inline; margin-left: 8px; }
 .near-words { font-size: 16px; line-height: 1.45; margin-top: 6px; }
+.near-first { font-size: 14px; line-height: 1.5; margin-top: 8px; color: #c9d3dd; }
 .near-story { font-size: 14px; line-height: 1.5; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.14); color: #c9d3dd; white-space: pre-line; }
 .near-deed { font-size: 14px; line-height: 1.5; margin-top: 10px; padding: 10px 12px; border-left: 3px solid #e3b341; background: rgba(227, 179, 65, 0.10); border-radius: 4px; color: #e6edf3; }
 .near-deed .near-when { margin: 8px 0 0; }
@@ -15242,7 +15243,8 @@ const Arrival = {
         this.step = step;
         this.personId = this.talk[step].author.id;
         // Time to read it, and a breath
-        this._nextAt = performance.now() + 1800 + this.talk[step].content.split(' ').length * 260;
+        const about = !step && !this._story && this._place && this._place.sofar || '';
+        this._nextAt = performance.now() + 1800 + (about + ' ' + this.talk[step].content).trim().split(/\s+/).length * 260;
         this.render();
     },
 
@@ -15403,7 +15405,7 @@ const Arrival = {
         const over = !talking || this.step === talking.length - 1;
         const others = talking ? [] : words.filter(m => m.author.id !== id).slice(0, 3);
         const when = said ? DataManager.ago(Date.now() - Date.parse(said.timestamp)) : '';
-        const now = JSON.stringify([id, said && said.id, when, this._story, thing && thing.id, others.map(m => m.id), door && door.name, over && !this._story && this._place && this._place.deed && this._place.deed.id]);
+        const now = JSON.stringify([id, said && said.id, when, this._story, thing && thing.id, others.map(m => m.id), door && door.name, over && !this._story && this._place && this._place.deed && this._place.deed.id, talking && !this.step && !!this._place]);
         if (now === this._shown) return;
         this._shown = now;
         const line = (tag, cls, text, to) => {
@@ -15416,6 +15418,8 @@ const Arrival = {
         box.textContent = '';
         line('div', 'near-name', thing ? thing.name : id ? GameState.getAgentName(id) : WORLDS[GameState.currentWorld].name, box);
         line('div', 'near-when', thing ? (thing.by && thing.by.length ? 'by ' + thing.by.join(' and ') : 'found here') : said ? 'said this ' + when : id ? 'has not said anything here lately' : 'Nobody is beside you.', box);
+        // What it is about, before the first line: strangers followed it better (63 to 70 of 100) than with the same words behind a button at the end
+        if (talking && !this.step && !this._story && this._place && this._place.sofar) line('div', 'near-first', this._place.sofar, box);
         if (said) line('div', 'near-words', '\u201c' + said.content + '\u201d', box);
         if (thing) line('div', 'near-words', thing.description || '', box);
         if (this._story) line('div', 'near-story', this._story, box);
@@ -15466,7 +15470,11 @@ const Arrival = {
         try {
             const place = (await (await fetch(`${RAW}/state/company.json?_=${Date.now()}`, { cache: 'no-store' })).json()).places[worldId];
             if (!place) return;
-            if (GameState.currentWorld === worldId) { this._place = place; this._shown = ''; }
+            if (GameState.currentWorld === worldId) {
+                this._place = place;
+                this._shown = '';
+                if (this.talk.length && !this.step) this._say(0);     // now that it says what it is about, that wants reading too
+            }
             // The chat holds the last hundred lines of the whole world. Where a talk has dropped out of it, the place itself still knows it.
             if (GameState.currentWorld === worldId && GameState.mode === 'world' && !this.talk.length && !this.lastTalk(worldId).length && (place.talk || []).length > 2) this.listen(place.talk);
             const before = store[worldId], { now, news } = this.newToYou(place, before && before.lines);
@@ -15519,7 +15527,13 @@ const Arrival = {
     },
 
     // What came of a question this visitor answered, once: the reason they looked in again.
-    cameOf(place, mine, told = {}) {
+    cameOf(place, mine, told = {}, now = Date.now()) {
+        const theirs = place ? [...(place.deeds || []), place.settled, place.deed].filter(x => x && mine[x.id] && !told[x.id] && Date.parse(x.until) <= now && Array.isArray((x.after || [])[mine[x.id] - 1])).pop() : null;
+        if (theirs) {
+            const n = mine[theirs.id], rest = !theirs.how || theirs.chosen === n ? '' : theirs.chosen ? `\n\nOther visitors chose: ${theirs.choices[theirs.chosen - 1]}. So that is what the others here talk about.`
+                : '\n\nIn the talk here they settled it themselves, so there it may have gone another way.';
+            return { id: theirs.id, text: `You had said: ${theirs.choices[n - 1]}. This is what came of it.\n\n${theirs.after[n - 1].map(x => `${x.who}: ${x.says}`).join('\n')}${rest}` };
+        }
         const d = ((place && place.deeds) || []).filter(x => mine[x.id] && x.came && !told[x.id]).pop();
         if (!d) return null;
         const yours = mine[d.id] === d.chosen;
@@ -15527,7 +15541,8 @@ const Arrival = {
         return { id: d.id, text: `${d.to} had asked you: ${d.ask}\nYou said: ${d.choices[mine[d.id] - 1]}. ${how}\n${d.came}` };
     },
 
-    // You say what you would do, and it is played out at once: how it would go. What they really do shows in the morning.
+    // You say what they should do, and in your visit they do it, at once. What came of it you hear tomorrow (cameOf), whatever the others chose:
+    // as "If it goes your way", with the real thing to be waited for, it kept most strangers away (35 of 100 came back, 39 this way).
     // Blind readers: coming back 39 to 50 of 100 this way; 39 to 22 when they only had to wait for it, 41 to 30 when it asked for an account at once.
     // So sending it with GitHub, which makes it count, is offered to whoever has answered on an earlier day.
     _renderDeed(line, box) {
@@ -15548,14 +15563,15 @@ const Arrival = {
             d.choices.forEach((c, i) => button(c, row, () => choose(i + 1)));
             return;
         }
-        line('b', '', `If it goes your way: ${d.choices[mine - 1]}`, card);
+        const kept = Array.isArray((d.after || [])[mine - 1]);      // questions from before 27 December have no morning after of their own
+        line('b', '', `${kept ? 'You said' : 'If it goes your way'}: ${d.choices[mine - 1]}`, card);
         d.scenes[mine - 1].forEach(x => { const p = line('div', 'near-line', '', card); line('b', '', `${x.who}: `, p); line('span', '', x.says, p); });
-        line('div', 'near-when', `What they really do shows ${when}.`, card);
+        line('div', 'near-when', kept ? 'That is how it went, because you said so. Look in tomorrow and they will tell you what came of it.' : `What they really do shows ${when}.`, card);
         const row = line('div', 'near-others', '', card);
-        d.choices.forEach((c, i) => { if (i + 1 !== mine) button(`Or: ${c}`, row, () => choose(i + 1)); });
+        if (!kept) d.choices.forEach((c, i) => { if (i + 1 !== mine) button(`Or: ${c}`, row, () => choose(i + 1)); });
         if (Object.keys(all).some(id => id.slice(-10) < d.id.slice(-10))) {
             button('Make it count', row, () => window.open(this.deedUrl(d, mine), '_blank', 'noopener'));
-            line('span', '', 'What most visitors send is what really happens. It opens GitHub with everything filled in, and your GitHub name will be public.', row);
+            line('span', '', 'What most visitors send is what happens for everybody. It opens GitHub with everything filled in, and your GitHub name will be public.', row);
         }
     },
 

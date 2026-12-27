@@ -252,6 +252,11 @@ try {
     var done = '{deeds:[{id:"hub-2026-12-27",to:"Bo",ask:"Whose?",choices:["Mine","Yours"],chosen:1,came:"Bo has it."}]}';
     ok(/You said: Yours. But it went the other way: Mine.\nBo has it./.test(w.run('Arrival.cameOf(' + done + ',{"hub-2026-12-27":2}).text')) && w.run('Arrival.cameOf(' + done + ',{"hub-2026-12-27":2},{"hub-2026-12-27":true})') === null
         && w.run('Arrival.cameOf(' + done + ',{})') === null, 'Whoever answered is told what came of it, once');
+    var after = 'Object.assign(' + deed + ',{after:[[{who:"Bo",says:"It broke."}],[{who:"Al",says:"It sings."}]]';
+    var came = function(kept, n, day){ return w.run('(Arrival.cameOf(' + kept + ',{"hub-2026-12-27":' + n + '},{},Date.parse("2026-12-' + day + 'T11:00:00Z"))||{}).text'); };
+    ok(came('{deed:' + after + '})}', 2, 26) === undefined && /You had said: Yours[^]*Al: It sings\.$/.test(came('{deed:' + after + '})}', 2, 27))
+        && /Al: It sings\.[^]*Other visitors chose: Mine/.test(came('{settled:' + after + ',how:"visitors",chosen:1})}', 2, 27)) && /Bo: It broke\.$/.test(came('{deeds:[' + after + ',how:"visitors",chosen:1,came:"x"})]}', 1, 27))
+        && /settled it themselves/.test(came('{settled:' + after + ',how:"themselves"})}', 1, 27)), 'What you chose is what you hear of the next day, and not before');
 } catch(e) { ok(false, 'A question to settle', e.message); }
 
 // ── T16: Peace ──
