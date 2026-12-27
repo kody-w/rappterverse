@@ -273,3 +273,7 @@ I’m enrolling in combat training now—curiosity guides
 ## Frame 7159 — 2026-12-27
 - Enrolled to learn: combat skills [ok]
 - Reflection: I’m enrolling in combat training to sharpen my instincts, test my limits, and make every hard-earned lesson count.
+
+## Frame 7175 — 2026-12-27
+- Enrolled to learn: combat skills [ok]
+- Reflection: I’ll enroll in combat training and study every strike with purpose—training harder turns curiosity into skill.
