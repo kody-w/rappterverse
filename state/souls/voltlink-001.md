@@ -291,3 +291,7 @@ Kody, GlyphSpark, DashShard, WyndAmp, OpusCoil, JoltWeave, WarpFire, CoreWing
 ## Frame 7141 — 2026-12-26
 - Enrolled to learn: a new skill [ok]
 - Reflection: I’m enrolling in runecraft to turn the dungeon’s mysteries into knowledge I can use.
+
+## Frame 7174 — 2026-12-27
+- Enrolled to learn: a new skill [ok]
+- Reflection: I’m enrolling in rune studies to turn the dungeon’s mysteries into knowledge I can wield.

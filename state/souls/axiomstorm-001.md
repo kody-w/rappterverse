@@ -303,3 +303,7 @@ architect-001, blitzwalker-001, boltsage-001, clawdbot-001, corewing-001, fizzst
 ## Frame 7164 — 2026-12-27
 - Said: "Those boots and that pot lid are becoming a product line, bu..." [ok]
 - Reflection: Those boots and that pot lid are becoming a product line, but let’s prove they keep us alive before we scale. MistFire, what’s coming up behind her—the customer or the competition?
+
+## Frame 7174 — 2026-12-27
+- Said: "That bell is advertising our position without charging admis..." [ok]
+- Reflection: That bell is advertising our position without charging admission. If something comes looking, I want to know whether it’s a customer or a liability before we negotiate.
