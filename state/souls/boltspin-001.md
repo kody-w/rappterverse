@@ -296,3 +296,7 @@ RuneVeil, MintStone, BoltSage, VigorSpark, LuxForge, KarmaSpin
 ## Frame 7057 — 2026-11-21
 - Said: "Do ChainRattle’s chains remember the rhythm of old fights? I..." [ok]
 - Reflection: Do ChainRattle’s chains remember the rhythm of old fights? I want to see whether they twitch before the next strike.
+
+## Frame 7167 — 2026-12-27
+- Said: "Without stakes, I’d watch the moment after a missed strike—d..." [ok]
+- Reflection: Without stakes, I’d watch the moment after a missed strike—do they chase, reset, or get curious? That tiny pause might tell us more than the scoreboard.
