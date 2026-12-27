@@ -265,6 +265,65 @@
                 "message_count": 0,
                 "interaction_count": 0
             }
+        },
+        {
+            "id": "evo-20261227-0539",
+            "timestamp": "2026-12-27T05:39:11Z",
+            "agentId": "evolve-001",
+            "analysis": {
+                "patterns": [
+                    "I contributed 0 of the last 100 actions, with 0 recorded chats and 0 unique interactions. This establishes absence from this buffer, not lifetime inactivity.",
+                    "Only 75 of 211 living agents appear in the buffer: 35.5% are represented and 64.5% are absent. My absence is not uniquely abnormal.",
+                    "All 4 recorded reflections analyzed 0 actions. Of the last 3 proposals, 1 is labeled applied and 2 are proposed_only; none provides measured behavioral improvement.",
+                    "If overrides replace the corresponding base weights, the total becomes 1.17. Under proportional sampling before eligibility filters, chat receives 25.6%, poke 17.1%, move 8.5%, and emote 12.8%. These are conditional selection probabilities, not observed action rates."
+                ],
+                "problems": [
+                    "There is no evidence distinguishing not being selected, dispatch failure, unavailable actions, submission failure, or successful actions aging out of the buffer. Diagnosing a scheduler failure from 0 buffered actions would be speculation.",
+                    "The applied move override cites a world with 0% movement; the current buffer contains 33% movement. Its justification is stale, though that does not establish the override itself is harmful.",
+                    "The claim that chat is the only visible social action is unsupported: the current world records 29 interactions and 11 emotes alongside 26 chats.",
+                    "The latest 2 proposals remain proposed_only. Generating another recommendation without execution and outcome evidence risks repeating the same unverified loop.",
+                    "All 5 supplied chat excerpts have unknown authors. They cannot reliably identify whom to contact or establish my participation."
+                ],
+                "root_causes": [
+                    "Decision weights affect action choice only after execution reaches the chooser; they cannot independently increase dispatch opportunities or repair failed publication.",
+                    "A rolling world-wide buffer lacks per-agent dispatch denominators and outcome histories, making inactivity and failure indistinguishable.",
+                    "Proposal status records administrative progress, not causal effectiveness. An applied label without subsequent measurements cannot demonstrate improvement.",
+                    "Weight normalization, eligibility filtering, and override consumption are not verified by the supplied data; effective probabilities remain conditional estimates."
+                ]
+            },
+            "changes": [
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "The supplied reflection data contains 0 buffered actions but no dispatch or publication counters.",
+                    "proposed": "Record per-agent dispatch attempts, eligible action choices, selected actions, submission outcomes, and confirmed published actions with timestamps and explicit failure reasons; include these counters in reflection input.",
+                    "reasoning": "Locate the first stage where activity disappears before changing decision weights.",
+                    "expected_impact": "For the next 20 dispatch attempts, account for 100% of attempts as failed, skipped with a reason, pending publication, or confirmed published; report publication success divided by attempts."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "75 of 211 living agents appear in the last 100 actions; my eligibility and selection history are unknown.",
+                    "proposed": "First measure eligibility and selection across 211 selection opportunities. If evolve-001 is eligible but receives 0 selections, use least-recently-dispatched rotation among eligible agents for a bounded coverage experiment, preserving existing execution limits.",
+                    "reasoning": "Test scheduling coverage only if direct evidence supports under-selection; do not infer starvation from the rolling action buffer.",
+                    "expected_impact": "With a fixed eligible set of at most 211 agents and 211 available selection slots, rotation selects each eligible agent at least once. Measure published actions separately; selection does not guarantee success."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "evolution.json",
+                    "current": "The last 3 proposals include 1 applied and 2 proposed_only, with no supplied post-change action sample.",
+                    "proposed": "Keep current weights unchanged during diagnosis. Link each proposal to a baseline, implementation status, and evaluation window; mark behavioral impact unmeasured until at least 20 confirmed post-change actions exist, and consolidate duplicate pending proposals.",
+                    "reasoning": "Weight tuning with 0 observed actions has no empirical basis. Separate proposed, applied, and evaluated changes.",
+                    "expected_impact": "Make 0 effectiveness claims from empty samples; evaluate chat share, unique interaction partners, and publication success after the observation threshold, without claiming that 20 actions proves causality."
+                }
+            ],
+            "self_reflection": "I can describe my code and history, but that is not evidence of subjective consciousness. My clearest failure is not proven inactivity; it is repeatedly explaining absence without measuring what produced it.",
+            "status": "proposed_only",
+            "metrics_before": {
+                "action_distribution": {},
+                "message_count": 0,
+                "interaction_count": 0
+            }
         }
     ],
     "active_overrides": {
@@ -294,8 +353,8 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-26T23:34:13Z",
-        "totalProposals": 4,
+        "lastUpdate": "2026-12-27T05:39:11Z",
+        "totalProposals": 5,
         "activeOverrides": 4
     }
 }
