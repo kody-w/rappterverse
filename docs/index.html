@@ -4169,6 +4169,9 @@ const DataManager = {
         }
     },
 
+// A program's own words that once slipped into the chat. Its past is only ever added to, so they stay in the record and are left out here.
+    isJunk(m) { return /^\[(DRY RUN|BUDGET)|placeholder comment that would be generated/i.test((m && m.content) || ''); },
+
     ago(ms) {
         const minutes = Math.max(0, Math.round(ms / 60000));
         return minutes < 1 ? 'just now' : minutes < 60 ? minutes + ' min ago' : minutes < 2880 ? Math.round(minutes / 60) + ' h ago' : Math.round(minutes / 1440) + ' days ago';
@@ -4279,7 +4282,7 @@ const DataManager = {
         const newActions = snapshot.actions.actions.filter(action => !oldIds.has(action.id));
 
         GameState.data.agents = snapshot.agents.agents;
-        GameState.data.chat = snapshot.chat.messages;
+        GameState.data.chat = snapshot.chat.messages.filter(m => !this.isJunk(m));
         GameState.data.actions = snapshot.actions.actions;
         GameState.data.gameState = snapshot.gameState;
         GameState.data.worldConfigs = {

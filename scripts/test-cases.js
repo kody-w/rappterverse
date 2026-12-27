@@ -259,6 +259,13 @@ try {
         && /settled it themselves/.test(came('{settled:' + after + ',how:"themselves"})}', 1, 27)), 'What you chose is what you hear of the next day, and not before');
 } catch(e) { ok(false, 'A question to settle', e.message); }
 
+// ── T15d: A program's own words ──
+try {
+    var w = createWorld('hub');
+    ok(w.run('DataManager.isJunk({content:"[DRY RUN \\u2014 agent comment] This is a placeholder comment that would be generated"})') === true
+        && w.run('DataManager.isJunk({content:"It was a dry run, she said."})') === false && w.run('DataManager.isJunk({})') === false, 'A placeholder in the record is not shown');
+} catch(e) { ok(false, 'A placeholder in the record is not shown', e.message); }
+
 // ── T16: Peace ──
 try {
     var w = createWorld('hub');

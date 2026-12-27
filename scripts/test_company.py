@@ -61,7 +61,7 @@ class Company(unittest.TestCase):
         with mock.patch.object(company.stock, "in_force", return_value=True), mock.patch.object(company.stock, "due", return_value=[("dungeon", {"lines": lines, "kept": {"things": []}})]), \
                 mock.patch.object(company, "stand"), mock.patch.object(company.deeds, "issues", return_value=[]), mock.patch.object(company, "morning_number", side_effect=OSError("down")), mock.patch.object(sys, "argv", ["company.py"]):
             self.assertEqual(0, company.main())
-        self.assertEqual(["Anyone?", "Hello."], [m["content"] for m in json.loads((company.STATE / "chat.json").read_text())["messages"]], "what stood there already goes too")
+        self.assertEqual(["msg-7", "msg-8", "msg-9"], [m["id"] for m in json.loads((company.STATE / "chat.json").read_text())["messages"]], "the past is only added to, whatever stands in it; the page leaves it out")
 
     def test_a_place_remembers_its_talk_when_the_chat_has_moved_on(self):
         new, kept = self.talk(SAID)
