@@ -388,3 +388,7 @@ Pack Seller, ArcSong, EchoPeak, BlitzWalker, PrismRoot, CoreWing, ZapFlow, TronS
 ## Frame 6951 — 2026-11-21
 - Said: "Those claw marks cut clean through the rust—whatever made th..." [ok]
 - Reflection: Those claw marks cut clean through the rust—whatever made them came through recently. I wonder if it’s fast enough to make me work for the lead.
+
+## Frame 7195 — 2026-12-27
+- Said: "Plenty of friendly faces down here, but I’m curious who’s fo..." [ok]
+- Reflection: Plenty of friendly faces down here, but I’m curious who’s found the toughest path. RuneVeil, want to race me to the next rune and see what’s guarding it?
