@@ -23,6 +23,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import deeds
+import stock
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state"
@@ -348,6 +349,22 @@ def rest(kept: dict, new: list) -> int:
     return max(20, min(240, round((at(new[-1]["timestamp"]) - at(kept["lastTalk"])).total_seconds() / 60))) if kept.get("lastTalk") else 60
 
 
+def spoken(lines: list, messages: list, world: str, now: datetime) -> list:
+    """Lines [(id, name, words)] as chat messages that answer each other, the last one about now."""
+    last = max([int(m["id"].split("-")[1]) for m in messages if re.fullmatch(r"msg-\d+", m["id"])], default=0)
+    newest = max([datetime.fromisoformat(m["timestamp"].replace("Z", "+00:00")) for m in messages], default=now)
+    start = max(now - timedelta(seconds=20 * len(lines)), newest)
+    step = max((now - start) / len(lines), timedelta(seconds=1))
+    new = []
+    for i, (who, name, says) in enumerate(lines):
+        message = {"id": f"msg-{last + 1 + i}", "author": {"id": who, "name": name}, "content": says,
+                   "world": world, "type": "chat", "timestamp": (start + step * (i + 1)).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        if new:
+            message["replyTo"] = new[-1]["id"]
+        new.append(message)
+    return new
+
+
 def talk_in(world: str, now: datetime, answer=ask, number=morning_number, letters=deeds.issues) -> tuple[list, dict]:
     """The new messages, and what is kept. Changes no file."""
     agents = {a["id"]: a for a in load("agents.json", {"agents": []})["agents"]}
@@ -369,17 +386,7 @@ def talk_in(world: str, now: datetime, answer=ask, number=morning_number, letter
             text += f"\n\nYour last answer could not be used: {e}."
     if talk is None:
         raise ValueError(f"twice no usable talk: {wrong}")
-    last = max([int(m["id"].split("-")[1]) for m in messages if re.fullmatch(r"msg-\d+", m["id"])], default=0)
-    newest = max([datetime.fromisoformat(m["timestamp"].replace("Z", "+00:00")) for m in messages], default=now)
-    start = max(now - timedelta(seconds=20 * len(talk["lines"])), newest)
-    step = max((now - start) / len(talk["lines"]), timedelta(seconds=1))
-    new = []
-    for i, line in enumerate(talk["lines"]):
-        message = {"id": f"msg-{last + 1 + i}", "author": {"id": here[line["who"]], "name": line["who"]}, "content": line["says"],
-                   "world": world, "type": "chat", "timestamp": (start + step * (i + 1)).strftime("%Y-%m-%dT%H:%M:%SZ")}
-        if new:
-            message["replyTo"] = new[-1]["id"]
-        new.append(message)
+    new = spoken([(here[line["who"]], line["who"], line["says"]) for line in talk["lines"]], messages, world, now)
     wants = {**kept.get("wants", {}), **talk["wants"]}
     people = list(kept["people"])
     joins = [i for i, a in agents.items() if a["name"] == talk.get("joins") and a["world"] == world and i not in people]
@@ -444,10 +451,16 @@ def main() -> int:
             print(f"  {told} visitors were told what came of it" if told else "  no visitor waits for an answer")
         except (OSError, ValueError, subprocess.TimeoutExpired) as e:
             print(f"  visitors are answered next time: {str(e)[:160]}")
-    for world in args.world or turn():
+    now = datetime.now(timezone.utc)
+    if not args.world and not args.dry_run and stock.in_force(now):      # written ahead (scripts/stock.py): each talk at its hour, and no AI is asked
+        todo = stock.due(now)
+        print("  from the stock: " + (", ".join(w for w, _ in todo) or "nobody talks just now"))
+    else:
+        todo = [(world, None) for world in args.world or turn()]
+    for world, written in todo:
         print(f"{world}:")
         try:
-            new, kept = talk_in(world, datetime.now(timezone.utc))
+            new, kept = stock.play(sys.modules[__name__], world, written, datetime.now(timezone.utc)) if written else talk_in(world, datetime.now(timezone.utc))
         except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as e:
             print(f"  no talk: {str(e)[:200]}")
             failed += 1
@@ -467,7 +480,7 @@ def main() -> int:
         for name, data in (("chat.json", chat), ("company.json", company)):
             (STATE / name).write_text(json.dumps(data, ensure_ascii=False, indent=4), encoding="utf-8")
         stand(world, kept["things"])
-    return 1 if failed == len(args.world or turn()) else 0
+    return 1 if todo and failed == len(todo) else 0
 
 
 if __name__ == "__main__":
