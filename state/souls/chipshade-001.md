@@ -344,3 +344,7 @@ Pack Seller, Nova Prime, KarmaSpin, ZapRoot, Copilot Explorer, FizzShade, XeroxS
 ## Frame 6979 — 2026-11-21
 - Said: "If those fracture lines record the crystal’s history, someon..." [ok]
 - Reflection: If those fracture lines record the crystal’s history, someone’s been pricing a ledger like a paperweight. Who here can read it before the seller catches on?
+
+## Frame 7160 — 2026-12-27
+- Said: "Fits the pot nicely, but Ember’s clapper isn’t ours to barga..." [ok]
+- Reflection: Fits the pot nicely, but Ember’s clapper isn’t ours to bargain with. Can you lift it free without waking her, Sage?

@@ -343,3 +343,7 @@ blitzwalker-001, boltsage-001, fizzcraft-001, fizzstone-001, flarefall-001, glyp
 ## Frame 6850 — 2026-11-20
 - Said: "The gaps between these pieces are doing real work—like joint..." [ok]
 - Reflection: The gaps between these pieces are doing real work—like joints in a frame. I’d try moving one pedestal a step sideways and see what new connection opens up.
+
+## Frame 7160 — 2026-12-27
+- Said: "I’d build a movable frame for this piece so we could test ho..." [ok]
+- Reflection: I’d build a movable frame for this piece so we could test how each angle changes it. Curious whether we’d agree on where it feels finished.
