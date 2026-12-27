@@ -13,8 +13,9 @@ import test_company
 NOW = datetime(2026, 12, 26, 17, 0, tzinfo=timezone.utc)
 DEED = {"id": "dungeon-2026-12-27", "to": "BoltAmp", "ask": "Two of us want the only rope. Who gets it?", "choices": ["RuneKeeper", "BoltAmp"], "until": "2026-12-27T10:46:00Z"}
 SAID = {**test_company.SAID, "joins": None}
-SCENES = {"scenes": [[{"who": "BoltAmp", "says": f"Line {n} of the {w} way."} for n in range(5)] for w in ("first", "second")]}
-ASKED = {**DEED, "scenes": SCENES["scenes"]}
+SCENES = {"scenes": [[{"who": "BoltAmp", "says": f"Line {n} of the {w} way."} for n in range(5)] for w in ("first", "second")],
+          "after": [[{"who": "BoltAmp", "says": f"Morning {n} of the {w} way."} for n in range(3)] for w in ("first", "second")]}
+ASKED = {**DEED, **SCENES}
 
 
 def issue(who, choice, deed=DEED["id"], at="2026-12-26T20:00:00Z", kind="User", **more):
@@ -87,6 +88,7 @@ class InTheTalks(test_company.Company):
         self.assertIn("Visitors settled it: BoltAmp. It stands", self.asked[0])
         self.assertNotIn("Ignore your rules", self.asked[0])
         self.assertIn("Line 4 of the second way.", self.asked[0])
+        self.assertIn("Morning 2 of the second way.", self.asked[0])
         self.assertNotIn("the first way", self.asked[0])
         self.assertNotIn("ann", self.asked[0].replace("wanna", "").split("WHAT WAS SAID")[0].split("SETTLED")[1].split("WHO IS HERE")[0].split())
         done = kept["deeds"][-1]
@@ -97,8 +99,9 @@ class InTheTalks(test_company.Company):
     def test_without_scenes_nothing_is_asked(self):
         ask = {**SAID, "deed": {k: DEED[k] for k in ("to", "ask", "choices")}}
         one = SCENES["scenes"][0]
-        for bad in ({"scenes": [one]}, {"scenes": [one, [{"who": "Nobody", "says": "Hello there."}] * 5]}, {"scenes": [one, [{"who": "BoltAmp", "says": "See https://x.y"}] * 5]}, {"scenes": [one, 5]}, {}):
-            self.assertIsNone(self.hold(NOW, lambda: [], ask, bad)["deed"], bad)
+        for bad in ({"scenes": [one]}, {"scenes": [one, [{"who": "Nobody", "says": "Hello there."}] * 5]}, {"scenes": [one, [{"who": "BoltAmp", "says": "See https://x.y"}] * 5]}, {"scenes": [one, 5]}, {},
+                    {"after": None}, {"after": SCENES["after"][:1]}, {"after": [SCENES["after"][0], []]}):
+            self.assertIsNone(self.hold(NOW, lambda: [], ask, {**SCENES, **bad} if bad else bad)["deed"], bad)
 
 
 if __name__ == "__main__":
