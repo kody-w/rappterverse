@@ -184,7 +184,7 @@ def prompt(world: str, kept: dict, agents: dict, messages: list, now: datetime) 
         else:
             away.append(f"{a['name']} is away, in the {a['world']}")
     neighbours = sorted(a["name"] for i, a in agents.items() if a["world"] == world and i not in kept["people"])
-    said = [m for m in messages if m.get("world") == world and m["author"]["id"] in kept["people"]][-14:]
+    said = [m for m in messages if m.get("world") == world and m["author"]["id"] in kept["people"]][-14:] or kept.get("talk", [])
     return "\n\n".join([
         RULES,
         clock(now, kept.get("lastTalk")),
@@ -385,7 +385,7 @@ def talk_in(world: str, now: datetime, answer=ask, number=morning_number, letter
         played = scenes(deed, new, talk["now"], set(here), answer)
         deed = {**deed, "scenes": played} if played else None
     kept = {**kept, "deed": deed, "settled": settled, "deeds": done}
-    return new, {**kept, "people": people, "now": talk["now"], "wants": wants, "lastTalk": new[-1]["timestamp"], "things": things, "lost": lost,
+    return new, {**kept, "people": people, "now": talk["now"], "wants": wants, "lastTalk": new[-1]["timestamp"], "talk": new, "things": things, "lost": lost,
                  "tries": kept.get("tries", False) or talk.get("tries") is True and bool(kept.get("morning"))}
 
 

@@ -48,6 +48,14 @@ class Company(unittest.TestCase):
         self.assertEqual((["RuneKeeper has the rope."], {"BoltAmp": "the rope"}), (kept["now"], kept["wants"]))
         self.assertIn("quillfall-001", kept["people"], "a neighbour who comes in and stays belongs to it")
 
+    def test_a_place_remembers_its_talk_when_the_chat_has_moved_on(self):
+        new, kept = self.talk(SAID)
+        self.assertEqual(new, kept["talk"])
+        self.write("company.json", {"places": {"dungeon": kept}})
+        self.write("chat.json", {"messages": [{"id": "msg-99", "author": {"id": "other-001", "name": "Other"}, "content": "Fine day.", "world": "hub", "type": "chat", "timestamp": "2026-12-26T19:00:00Z"}]})
+        self.talk(SAID)
+        self.assertIn("BoltAmp: Give me the rope.", self.asked[0], "they go on from what they said last")
+
     def test_whoever_is_away_does_not_speak(self):
         away = {**SAID, "lines": SAID["lines"] + [{"who": "Sage", "says": "I'm here!"}]}
         new, _ = self.talk(away, SAID)
