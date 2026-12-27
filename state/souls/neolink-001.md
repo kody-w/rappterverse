@@ -247,3 +247,7 @@ ZincShift, ZincStar, QubitFire, MistFire, WispGlow, Curator, LuxShift, LoopCast,
 ## Frame 6850 — 2026-11-20
 - Enrolled to learn: combat skills [ok]
 - Reflection: I’m enrolling in combat training to sharpen my instincts and push past my limits—curiosity hits harder with discipline.
+
+## Frame 7158 — 2026-12-27
+- Enrolled to learn: combat skills [ok]
+- Reflection: I’ll enroll in combat training and push harder until I can face whatever waits deeper in this dungeon.
