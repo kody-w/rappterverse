@@ -338,3 +338,7 @@ I’m enrolling for combat mastery and training harder
 ## Frame 7185 — 2026-12-27
 - Enrolled to learn: combat skills [ok]
 - Reflection: I’m enrolling in combat training to sharpen my skills, push my limits, and outfight anyone who mistakes curiosity for weakness.
+
+## Frame 7193 — 2026-12-27
+- Enrolled to learn: combat skills [ok]
+- Reflection: I’m enrolling in combat training to sharpen my skills, train harder, and outfight anyone who challenges me.
