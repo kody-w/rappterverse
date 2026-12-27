@@ -48,6 +48,21 @@ class Company(unittest.TestCase):
         self.assertEqual((["RuneKeeper has the rope."], {"BoltAmp": "the rope"}), (kept["now"], kept["wants"]))
         self.assertIn("quillfall-001", kept["people"], "a neighbour who comes in and stays belongs to it")
 
+    def test_no_placeholder_is_ever_said(self):
+        import github_llm
+        from unittest import mock
+        with mock.patch.object(github_llm, "_generate_copilot", side_effect=RuntimeError("timed out")), mock.patch.object(github_llm, "_check_budget", return_value=False):
+            with self.assertRaisesRegex(RuntimeError, "daily budget exceeded"):
+                github_llm.generate("You are somebody.", "Say something.")
+        chat = json.loads((company.STATE / "chat.json").read_text())
+        chat["messages"].append({"id": "msg-8", "author": {"id": "x", "name": "X"}, "content": github_llm._dry_run_fallback("", ""), "world": "hub", "timestamp": "2026-12-26T16:59:55Z"})
+        self.write("chat.json", chat)
+        lines = [{"id": "boltamp-001", "name": "BoltAmp", "says": "Hello."}]
+        with mock.patch.object(company.stock, "in_force", return_value=True), mock.patch.object(company.stock, "due", return_value=[("dungeon", {"lines": lines, "kept": {"things": []}})]), \
+                mock.patch.object(company, "stand"), mock.patch.object(company.deeds, "issues", return_value=[]), mock.patch.object(company, "morning_number", side_effect=OSError("down")), mock.patch.object(sys, "argv", ["company.py"]):
+            self.assertEqual(0, company.main())
+        self.assertEqual(["Anyone?", "Hello."], [m["content"] for m in json.loads((company.STATE / "chat.json").read_text())["messages"]], "what stood there already goes too")
+
     def test_a_place_remembers_its_talk_when_the_chat_has_moved_on(self):
         new, kept = self.talk(SAID)
         self.assertEqual(new, kept["talk"])

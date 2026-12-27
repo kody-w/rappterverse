@@ -472,7 +472,8 @@ def main() -> int:
             continue
         stamp = new[-1]["timestamp"]
         chat = load("chat.json", {})
-        chat["messages"] = (chat["messages"] + new)[-100:]
+        from agent_dispatch import is_clean_chat_content     # it needs members() from here, so not at the top
+        chat["messages"] = [m for m in chat["messages"] + new if is_clean_chat_content(m.get("content") or "")][-100:]
         chat.setdefault("_meta", {}).update(lastUpdate=stamp, messageCount=len(chat["messages"]))
         company = load("company.json", {"schema": "rappterverse-company/1.0", "places": {}})
         company["places"][world] = kept

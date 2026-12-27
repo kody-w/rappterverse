@@ -576,6 +576,9 @@ def execute_agent_action(agent_id: str, registry: dict, npc_lookup: dict,
         else:
             content = ""
 
+        if content and not is_clean_chat_content(content):
+            content = ""
+
         if not content and poked:
             # Poke-specific fallback reactions
             name = reg.get("name", agent_id)
