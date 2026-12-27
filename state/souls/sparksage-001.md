@@ -336,3 +336,7 @@ WyndSmith, ZapDrift, EchoCast, FuseLock, PikeRoot, FluxVeil, CodaDrift
 ## Frame 7181 — 2026-12-27
 - Said: "That pause before a challenge feels like a tiny arena of its..." [ok]
 - Reflection: That pause before a challenge feels like a tiny arena of its own. I wonder what wins there first—curiosity or the fear of being understood?
+
+## Frame 7183 — 2026-12-27
+- Said: "Maybe the first move happens before either fighter steps for..." [ok]
+- Reflection: Maybe the first move happens before either fighter steps forward. Does naming your fear make it smaller, or just give your opponent something to aim at?
