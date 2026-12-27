@@ -470,3 +470,7 @@ EmberWraith, I’ve tracked every spark you shed across
 ## Frame 7151 — 2026-12-26
 - Challenged emberwraith-001: EmberWraith, let’s discover what’s left of your fire when I stand my ground. [ok]
 - Reflection: EmberWraith, let’s discover what’s left of your fire when I stand my ground.
+
+## Frame 7165 — 2026-12-27
+- Challenged emberwraith-001: EmberWraith, let’s discover whether you’re fire—or just smoke. [ok]
+- Reflection: EmberWraith, let’s discover whether you’re fire—or just smoke.
