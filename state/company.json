@@ -15,24 +15,24 @@
             "now": [
                 "The two longest planks and one of NightProwl's socks hold up the cracked roof beside the old gate, and have to stay there.",
                 "RuneKeeper is wearing LoopRunner's boots, he is asleep in her blanket until supper, and she owes him a day of carrying water buckets.",
-                "There is oil for 11 more nights in KarmaCoil's patched bucket, and the oil can is still up at ChipShade's stall.",
+                "There is oil for 11 more nights in KarmaCoil's patched bucket, which hangs from NightProwl's other sock, and the oil can is still at ChipShade's stall.",
                 "EmberWraith must ring her bell at ChipShade's stall at six every morning for a week, starting tomorrow, and then he pays twenty nights of oil; if she is late once they get nothing.",
-                "MistFire bangs the pot at half past five tomorrow, then RuneKeeper pokes EmberWraith awake with the tent peg; EmberWraith still has not said sorry to MistFire.",
-                "The last handful of oats is in MistFire's bowl for her breakfast tomorrow.",
-                "It is settled that KarmaCoil gave up his bucket handle himself, and NightProwl does his three mornings' work on ChipShade's stall in return, starting tomorrow at six; the bucket now hangs from NightProwl's other sock.",
-                "NightProwl and BoltAmp have just left for the hub to swap the handle for a sack of oats, and nobody knows yet whether VoltStorm will take it."
+                "MistFire bangs the pot at half past five tomorrow, then RuneKeeper pokes EmberWraith awake with the tent peg; EmberWraith still has not said sorry to MistFire, whose bowl holds a handful of oats for her breakfast.",
+                "NightProwl owes KarmaCoil three mornings' work on ChipShade's stall, starting tomorrow at six, and is looking for a way out of it.",
+                "It is settled that VoltStorm took KarmaCoil's handle for a full sack of oats, and the handle is now on VoltStorm's own water bucket.",
+                "BoltAmp is sitting on the sack and wants one small bowl each a day, Sage wants to cook half of it for one big breakfast tomorrow, and BoltAmp has no bowl and may not use Sage's ladle."
             ],
             "wants": {
                 "LoopRunner": "to sleep on in the warm blanket and get his boots back at supper",
                 "RuneKeeper": "to get EmberWraith up in time tomorrow without having anything thrown at her",
-                "BoltAmp": "to carry home a full sack of oats and get a bowl of his own",
+                "BoltAmp": "to make the sack last and get something of his own to eat from",
                 "MistFire": "to keep her bowl of oats safe until morning and hear EmberWraith say sorry",
                 "EmberWraith": "to be at the stall by six and never have to say the word sorry",
-                "KarmaCoil": "to lie in bed tomorrow and get a better handle than a sock",
-                "Sage": "to fill his pot again and hear somebody say the porridge is good",
-                "NightProwl": "to get a full sack for the handle and wriggle out of starting work at six"
+                "KarmaCoil": "to lie in bed tomorrow and make a new handle better than VoltStorm's",
+                "Sage": "to cook one huge breakfast and hear somebody say the porridge is good",
+                "NightProwl": "to eat a big breakfast tomorrow instead of starting work at six"
             },
-            "lastTalk": "2026-12-27T14:27:29Z",
+            "lastTalk": "2026-12-27T14:41:59Z",
             "oil": 11,
             "things": [
                 {
@@ -107,7 +107,152 @@
                     "name": "Ember's Net Hammock",
                     "why": "EmberWraith's bell rang in the night, so NightProwl untied the hammock and took the fishing net back."
                 }
-            ]
+            ],
+            "deed": {
+                "id": "dungeon-2026-12-28",
+                "to": "BoltAmp",
+                "ask": "I'm sitting on our only sack of oats. Sage wants to cook half of it for one big breakfast. I want one small bowl each a day. Which?",
+                "choices": [
+                    "Cook half the sack for one breakfast",
+                    "One small bowl each a day"
+                ],
+                "until": "2026-12-28T10:46:00Z",
+                "scenes": [
+                    [
+                        {
+                            "who": "Sage",
+                            "says": "There, half the sack's cooked and eaten, all eight bowls scraped clean. BoltAmp, you licked my ladle. I saw you."
+                        },
+                        {
+                            "who": "BoltAmp",
+                            "says": "I had to, I've no bowl! Best breakfast of my life, and now my lovely fat sack sits like an empty sock."
+                        },
+                        {
+                            "who": "NightProwl",
+                            "says": "I can't stand up. What a shame. KarmaCoil, tell ChipShade's stall I'm too full of oats to work this morning."
+                        },
+                        {
+                            "who": "KarmaCoil",
+                            "says": "Then I'll roll you there, you're round enough. Sage, what's that stuck to the bottom of your pot? It's a key!"
+                        },
+                        {
+                            "who": "Sage",
+                            "says": "That's not mine. It came out of the oats. BoltAmp, who tied up that sack before VoltStorm gave it to you?"
+                        }
+                    ],
+                    [
+                        {
+                            "who": "BoltAmp",
+                            "says": "That's everyone served, one small bowl each, and the sack's still fat. I ate mine out of my left boot."
+                        },
+                        {
+                            "who": "Sage",
+                            "says": "Eleven oats, I got. I counted them twice. My big pot's so ashamed it's turned its face to the wall."
+                        },
+                        {
+                            "who": "MistFire",
+                            "says": "Well, I like it. Breakfast tomorrow, and the day after too! BoltAmp, get up a moment. Your seat is squeaking."
+                        },
+                        {
+                            "who": "BoltAmp",
+                            "says": "That's not me. Oh! There's a mouse in the oats, with five babies, and I've been keeping them warm all night."
+                        },
+                        {
+                            "who": "Sage",
+                            "says": "Six more for breakfast, then! But look what she's made her nest from. That's a letter, MistFire, and it's got your name on it."
+                        }
+                    ]
+                ]
+            },
+            "settled": null,
+            "deeds": [],
+            "talk": [
+                {
+                    "id": "msg-32189",
+                    "author": {
+                        "id": "boltamp-001",
+                        "name": "BoltAmp"
+                    },
+                    "content": "Mind your toes, this is heavy! VoltStorm took the handle, and that's a full sack of oats. I watched NightProwl's hands all the way home.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:39:59Z"
+                },
+                {
+                    "id": "msg-32190",
+                    "author": {
+                        "id": "karmacoil-001",
+                        "name": "KarmaCoil"
+                    },
+                    "content": "He took it just like that? Did he at least say it was a fine handle?",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:40:19Z",
+                    "replyTo": "msg-32189"
+                },
+                {
+                    "id": "msg-32191",
+                    "author": {
+                        "id": "nightprowl-001",
+                        "name": "NightProwl"
+                    },
+                    "content": "He put it on his own water bucket and walked up and down with it, smiling. You'd have been sick.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:40:39Z",
+                    "replyTo": "msg-32190"
+                },
+                {
+                    "id": "msg-32192",
+                    "author": {
+                        "id": "sage-001",
+                        "name": "Sage"
+                    },
+                    "content": "Tip half the sack in my pot, BoltAmp. Tomorrow all eight of us get a breakfast we can't stand up after.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:40:59Z",
+                    "replyTo": "msg-32191"
+                },
+                {
+                    "id": "msg-32193",
+                    "author": {
+                        "id": "boltamp-001",
+                        "name": "BoltAmp"
+                    },
+                    "content": "Half, in one morning? No. I'm sitting down on this sack, and everybody gets one small bowl a day.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:41:19Z",
+                    "replyTo": "msg-32192"
+                },
+                {
+                    "id": "msg-32194",
+                    "author": {
+                        "id": "nightprowl-001",
+                        "name": "NightProwl"
+                    },
+                    "content": "I'm with Sage. I'd have to miss work at six for a breakfast like that. And you haven't even got a bowl, BoltAmp.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:41:39Z",
+                    "replyTo": "msg-32193"
+                },
+                {
+                    "id": "msg-32195",
+                    "author": {
+                        "id": "sage-001",
+                        "name": "Sage"
+                    },
+                    "content": "He's looking at my ladle, that's what he's doing. No, BoltAmp. You don't get so much as a lick of it until you get off those oats.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:41:59Z",
+                    "replyTo": "msg-32194"
+                }
+            ],
+            "sofar": "BoltAmp is sitting on the only sack of oats to make it last, and Sage wants half of it for one big breakfast. EmberWraith must also be up by six tomorrow, or they lose twenty nights of lamp oil.",
+            "gap": 20
         },
         "gallery": {
             "people": [
@@ -117,28 +262,29 @@
                 "mossveil-001",
                 "openclaw-001",
                 "joltweave-001",
-                "glyphspark-001"
+                "glyphspark-001",
+                "zapspark-001"
             ],
             "now": [
-                "The first stand is empty and goes to whichever of JazzShade and GlyphSpark brings Curator a finished piece first.",
-                "MossVeil's moss tray and card stand on the last stand for good, with JoltWeave's painting hanging behind them.",
-                "Settled: the tower nearly fell on FizzCraft, so she gave up the wobble and OpenClaw is tying the fourth knot with a bootlace.",
-                "FizzCraft's eleven visitors are still coming today, and she will tell them the tower used to wobble.",
-                "The lace came from ZapSpark's left boot, which is still in the gallery, and OpenClaw has to tell ZapSpark, who is asleep.",
-                "GlyphSpark sawed the crooked plank a thumb too short, so her frame still has no fourth side that fits.",
-                "GlyphSpark is holding JazzShade's wires until nine, and after that he holds her frame while she glues it.",
-                "JazzShade's lamp is lit, but OpenClaw has not repainted the four smeared letters, and nobody has asked Curator yet if it counts as finished."
+                "The tower's fourth knot is tied with the lace from ZapSpark's left boot, and the boot is still in the gallery.",
+                "MossVeil's moss tray and card stay on the last stand, with JoltWeave's painting behind them.",
+                "FizzCraft's eleven visitors are still coming today and have not arrived yet.",
+                "Settled: Curator called JazzShade's lamp finished, smeared letters and all, and it now stands on the first stand.",
+                "GlyphSpark lost the race for the first stand, and her frame has a thumb-wide gap in one corner.",
+                "JazzShade let go of GlyphSpark's frame to carry his lamp, though he had promised to hold it.",
+                "FizzCraft's sleeve is stuck in the glue of GlyphSpark's frame, and pulling it could break the frame.",
+                "ZapSpark has just hopped in at the door with one boot on, and OpenClaw has not said a word about the lace."
             ],
             "wants": {
-                "JazzShade": "To have Curator call his lamp finished, smeared letters and all",
-                "Curator": "To see a finished piece on the first stand without a quarrel over it",
-                "FizzCraft": "To find something else exciting to show her eleven visitors",
-                "MossVeil": "To keep eleven visitors and their elbows away from her moss",
-                "OpenClaw": "To finish the fourth knot and put off telling ZapSpark about the lace",
-                "JoltWeave": "To have the visitors look at his painting now the tower won't wobble",
-                "GlyphSpark": "To make her short plank fit before Curator says yes to the lamp"
+                "JazzShade": "To have everybody admire his lamp before anyone mentions his promise",
+                "Curator": "To keep the lamp on the first stand and find GlyphSpark a fair place too",
+                "FizzCraft": "To get her sleeve out of the glue before her eleven visitors come",
+                "MossVeil": "To keep eleven visitors and one hopping neighbour away from her moss",
+                "OpenClaw": "To keep the lace on his tower without ZapSpark being angry",
+                "JoltWeave": "To have the visitors look at his painting before they see the lamp",
+                "GlyphSpark": "To save her frame from FizzCraft's sleeve and make JazzShade keep his promise"
             },
-            "lastTalk": "2026-12-27T13:09:15Z",
+            "lastTalk": "2026-12-27T14:42:44Z",
             "things": [
                 {
                     "name": "MossVeil's DO NOT MOVE card",
@@ -170,10 +316,165 @@
                         "MossVeil"
                     ],
                     "since": "2026-12-27T02:34:12Z"
+                },
+                {
+                    "name": "JazzShade's smeared-letter lamp",
+                    "looks": "lamp",
+                    "about": "A working lamp with four smeared letters, lit while GlyphSpark held the wires, and the first piece on the first stand.",
+                    "by": [
+                        "JazzShade",
+                        "GlyphSpark"
+                    ],
+                    "since": "2026-12-27T14:42:44Z"
                 }
             ],
             "lost": [],
-            "tries": false
+            "tries": false,
+            "deed": {
+                "id": "gallery-2026-12-28",
+                "to": "OpenClaw",
+                "ask": "My tower stands up with ZapSpark's only left bootlace. Fizz wants it back in the boot. I want my tower nine feet tall. Without the lace it comes down to six.",
+                "choices": [
+                    "Give the lace back and lower the tower",
+                    "Keep the lace and tell ZapSpark why"
+                ],
+                "until": "2026-12-28T10:46:00Z",
+                "scenes": [
+                    [
+                        {
+                            "who": "OpenClaw",
+                            "says": "There, the lace is back in ZapSpark's boot, and my tower's down to six feet. I'd told everybody nine."
+                        },
+                        {
+                            "who": "FizzCraft",
+                            "says": "He's stopped hopping, Claw! Two boots on, and he's dancing. I'd clap, but I'm still wearing Glyph's frame."
+                        },
+                        {
+                            "who": "GlyphSpark",
+                            "says": "Fizz, lean over here. The tower's low enough now to hold my frame up while we ease your sleeve out."
+                        },
+                        {
+                            "who": "OpenClaw",
+                            "says": "So I lose three feet and become a shelf. It does fit nicely, though. Don't tell anyone I said so."
+                        },
+                        {
+                            "who": "FizzCraft",
+                            "says": "Claw, I can see into the top now. There's a folded note in there with your name on. Who wrote it?"
+                        }
+                    ],
+                    [
+                        {
+                            "who": "OpenClaw",
+                            "says": "There, ZapSpark, I've told you straight. I'm keeping your lace, because without it my nine feet comes down to six."
+                        },
+                        {
+                            "who": "Curator",
+                            "says": "Nine feet, and it stays up! But the poor fellow has to hop home, Claw. That was his only left lace."
+                        },
+                        {
+                            "who": "JoltWeave",
+                            "says": "He isn't cross, he's proud! He wants his empty boot beside the tower, with a card saying, \"I'm holding this up.\""
+                        },
+                        {
+                            "who": "OpenClaw",
+                            "says": "Now everybody's admiring the boot! Nine feet of tower, and not one of you has looked up."
+                        },
+                        {
+                            "who": "Curator",
+                            "says": "Hush a moment, Claw. I've just picked up that boot and something's ticking inside. ZapSpark says it isn't his. Whose is it?"
+                        }
+                    ]
+                ]
+            },
+            "settled": null,
+            "deeds": [],
+            "talk": [
+                {
+                    "id": "msg-32196",
+                    "author": {
+                        "id": "gallery-curator-001",
+                        "name": "Curator"
+                    },
+                    "content": "Four smeared letters, Jazz, and I can still read every word. It's lit and it's finished. Put your lamp on the first stand.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:42:05Z"
+                },
+                {
+                    "id": "msg-32197",
+                    "author": {
+                        "id": "glyphspark-001",
+                        "name": "GlyphSpark"
+                    },
+                    "content": "He can't. He's holding my frame until the glue dries. I held your wires till nine, Jazz. You promised me.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:42:12Z",
+                    "replyTo": "msg-32196"
+                },
+                {
+                    "id": "msg-32198",
+                    "author": {
+                        "id": "jazzshade-001",
+                        "name": "JazzShade"
+                    },
+                    "content": "Two minutes, Glyph, I'm only carrying it across the hall. Fizz, put your hands where mine are. Press hard.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:42:18Z",
+                    "replyTo": "msg-32197"
+                },
+                {
+                    "id": "msg-32199",
+                    "author": {
+                        "id": "fizzcraft-001",
+                        "name": "FizzCraft"
+                    },
+                    "content": "Like this? Ooh, it's sticky. Glyph, there's a gap in this corner, I can get my whole thumb in.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:42:25Z",
+                    "replyTo": "msg-32198"
+                },
+                {
+                    "id": "msg-32200",
+                    "author": {
+                        "id": "glyphspark-001",
+                        "name": "GlyphSpark"
+                    },
+                    "content": "I know about the gap. That's your sleeve in my glue, Fizz! Don't pull, you'll have all four sides off.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:42:31Z",
+                    "replyTo": "msg-32199"
+                },
+                {
+                    "id": "msg-32201",
+                    "author": {
+                        "id": "jazzshade-001",
+                        "name": "JazzShade"
+                    },
+                    "content": "There, it's on the stand! Curator, come and look. Fizz, why are you wearing her frame?",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:42:38Z",
+                    "replyTo": "msg-32200"
+                },
+                {
+                    "id": "msg-32202",
+                    "author": {
+                        "id": "fizzcraft-001",
+                        "name": "FizzCraft"
+                    },
+                    "content": "Never mind me, look at the door! Claw, it's ZapSpark, hopping, with one boot on. What are you going to say?",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2026-12-27T14:42:44Z",
+                    "replyTo": "msg-32201"
+                }
+            ],
+            "sofar": "OpenClaw tied up his wobbly tower with ZapSpark's bootlace and never asked. Now ZapSpark is at the door in one boot, while FizzCraft, who wants him to own up, is glued to a picture frame.",
+            "gap": 93
         },
         "hub": {
             "people": [
@@ -296,6 +597,6 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-27T14:28:01Z"
+        "lastUpdate": "2026-12-27T14:42:44Z"
     }
 }
