@@ -234,6 +234,24 @@ try {
         'Whoever comes back is told only what is new to them, and a stranger nothing');
 } catch(e) { ok(false, 'Whoever comes back is told only what is new to them', e.message); }
 
+// ── T15c: A question to settle ──
+try {
+    var w = createWorld('hub');
+    var deed = '{id:"hub-2026-12-27",to:"Bo",ask:"One hammer & two of us?",choices:["Mine","Yours"],scenes:[[{who:"Bo",says:"Mine."}],[{who:"Bo",says:"Yours."}]],until:"2026-12-27T10:46:00Z"}';
+    var at = 'Date.parse("2026-12-26T20:00:00Z")';
+    ok(w.run('Arrival.openDeed({deed:' + deed + '},' + at + ').to') === 'Bo' && w.run('Arrival.openDeed({deed:' + deed + '},Date.parse("2026-12-27T11:00:00Z"))') === null
+        && w.run('Arrival.openDeed({deed:{id:"x\\"y",ask:"a",choices:["a","b"],scenes:[[{who:"Bo",says:"Mine."}],[{who:"Bo",says:"Yours."}]],until:"2026-12-27T10:46:00Z"}},' + at + ')') === null && w.run('Arrival.openDeed({})') === null
+        && w.run('Arrival.openDeed({deed:Object.assign(' + deed + ',{scenes:null})},' + at + ')') === null,
+        'A question is open until the morning, and only a proper one is shown');
+    var url = w.run('Arrival.deedUrl(' + deed + ',2)');
+    var body = decodeURIComponent(url.split('&body=')[1]);
+    ok(url.indexOf('https://github.com/kody-w/rappterverse/issues/new?title=') === 0 && JSON.parse(body.split('```json')[1].split('```')[0]).choice === 2 && body.indexOf('**Yours**') > 0,
+        'An answer is an issue in the visitor\'s own name, already written');
+    var done = '{deeds:[{id:"hub-2026-12-27",to:"Bo",ask:"Whose?",choices:["Mine","Yours"],chosen:1,came:"Bo has it."}]}';
+    ok(/You said: Yours. But it went the other way: Mine.\nBo has it./.test(w.run('Arrival.cameOf(' + done + ',{"hub-2026-12-27":2}).text')) && w.run('Arrival.cameOf(' + done + ',{"hub-2026-12-27":2},{"hub-2026-12-27":true})') === null
+        && w.run('Arrival.cameOf(' + done + ',{})') === null, 'Whoever answered is told what came of it, once');
+} catch(e) { ok(false, 'A question to settle', e.message); }
+
 // ── T16: Peace ──
 try {
     var w = createWorld('hub');

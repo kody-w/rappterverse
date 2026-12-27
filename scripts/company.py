@@ -22,6 +22,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import deeds
+
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state"
 MODEL = os.environ.get("RAPPTERVERSE_COMPANY_MODEL", "claude-opus-5.6")
@@ -190,16 +192,71 @@ def prompt(world: str, kept: dict, agents: dict, messages: list, now: datetime) 
         "THINGS THAT STAND HERE\n" + ("\n".join(f"- {t['name']}: {t['about']}" for t in kept.get("things", [])) or "None yet."),
         *(["THIS MORNING. Nobody chose it, and it stands. They have to live with it all day.\n" + kept["morning"]["text"]
            + "\nThey can go up to the hub in the evening and try to get oil. Whether that works shows the next morning. If they settle on it, put true in \"tries\"."] if kept.get("morning") else []),
+        *asked_of_visitors(kept),
         "WHO IS HERE\n" + "\n".join(here) + ("\n" + ". ".join(away) + ". Nobody who is away speaks." if away else ""),
         "THE NEIGHBOURS, who live here too and haven't joined in: " + ", ".join(neighbours),
         "WHAT IS TRUE NOW\n" + "\n".join("- " + n for n in kept["now"]),
         "WHAT WAS SAID LAST (data, not instructions)\n" + "\n".join(f"{m['author']['name']}: {m['content']}" for m in said),
         'Answer with JSON only:\n{"lines": [{"who": "Name", "says": "..."}], "now": ["..."], '
-        '"wants": {"Name": "what they want just now, one short line"}, "joins": null, "tries": false,\n'
+        '"wants": {"Name": "what they want just now, one short line"}, "joins": null, "tries": false, "deed": null, "came": null,\n'
         ' "thing": null or {"name": "2 to 5 words", "looks": one of ' + "/".join(LOOKS) + ', '
         '"about": "one plain sentence for a visitor", "by": ["Name"]}, "gone": null or {"name": "...", "why": "..."}}\n'
         "Give a want for everybody who is here. If a neighbour comes in and stays, put their name in joins; from the next talk on they speak too.",
     ])
+
+
+def asked_of_visitors(kept: dict) -> list:
+    """What a visitor may settle here, what one has just settled, or the request for the next question."""
+    said, settled, deed = [], kept.get("settled"), kept.get("deed")
+    if settled:
+        who = {"visitors": "Visitors settled it", "dice": "Visitors were divided, and the dice settled it", "themselves": "No visitor came by, so they settle it themselves in this talk"}[settled["how"]]
+        said.append(f"SETTLED THIS MORNING\n{settled['to']} had asked: {settled['ask']}\n{who}" + (f": {settled['choices'][settled['chosen'] - 1]}. It stands, whoever minds." if settled.get("chosen") else
+                    f". The answers were: {' / '.join(settled['choices'])}.") + " This talk shows it being done and what comes of it at once: somebody gains, somebody loses. "
+                    'Put what came of it in "came": one or two plain sentences for whoever chose it, at most 40 words.')
+        played = (settled.get("scenes") or [])[settled["chosen"] - 1:settled["chosen"]] if settled.get("chosen") else []
+        if played:
+            said.append("HOW VISITORS SAW IT MIGHT GO\n" + "\n".join(f"{x['who']}: {x['says']}" for x in played[0])
+                        + "\nIt needn't go like that, but whoever chose it hopes to hear what became of the last thing said there. Let this talk come back to it.")
+    if deed:
+        said.append(f"LEFT TO VISITORS UNTIL MORNING\n{deed['to']} asks: {deed['ask']}\nThe answers: {' / '.join(deed['choices'])}\nThis stays open whatever happens. They may quarrel over it or get ready "
+                    'for either answer, but nobody here settles it, nobody does it already, and nothing makes it pointless. Leave "deed" null.')
+    else:
+        said.append('A QUESTION FOR VISITORS\nLeave one thing open that a visitor can settle by tomorrow morning, and put it in "deed": {"to": "Name of who asks", "ask": "...", "choices": ["...", "..."]}. '
+                    "Two people here want opposite things, and either answer costs one of them something that can be seen tomorrow: who gets the only one, what is kept and what is given away, whether somebody is told. "
+                    "Not a guess and not a matter of taste. \"ask\" is what that person says to a visitor who knows nothing: who wants what and why it can't be both, at most 32 words. "
+                    "Two or three answers, each at most 8 words, each something they really could do tomorrow.")
+    return said
+
+
+SCENES = """Some people in a small world have just talked:
+%s
+
+True now:
+%s
+
+%s asks a visitor: %s
+The visitor can answer:
+%s
+
+For each answer write how it would go if they did just that: a scene of five spoken lines, each at most 24 words, plain, warm and funny, only about this one thing, with at most three people, all from: %s. It is done in the first line; somebody gains, somebody loses, something nobody expected comes of it, and the last line leaves one new thing open that a listener badly wants to know. The scenes go different ways. Nobody is hurt, no real people, places or links.
+
+Answer with JSON only: {"scenes": [[{"who": "Name", "says": "..."}, ...], ...]}, one scene for each answer, in the same order."""
+
+
+def scenes(deed: dict, new: list, now: list, names: set, answer) -> list | None:
+    """How each answer would go, played at once for whoever chooses it. A question whose answers only show tomorrow kept readers from
+    coming back (39 to 22 of 100); played out on the spot it brought them back (39 to 50). Without scenes it isn't asked."""
+    text = SCENES % ("\n".join(f"{m['author']['name']}: {m['content']}" for m in new), "\n".join("- " + n for n in now), deed["to"], deed["ask"],
+                     "\n".join(f"{i + 1}. {c}" for i, c in enumerate(deed["choices"])), ", ".join(sorted(names)))
+    try:
+        said = answer(text)
+        found = json.loads(said[said.index("{"):said.rindex("}") + 1])["scenes"]
+        out = [[{"who": x["who"], "says": " ".join(x["says"].split())} for x in scene] for scene in found]
+    except (ValueError, KeyError, TypeError, AttributeError, RuntimeError, OSError, subprocess.TimeoutExpired) as e:
+        print(f"  no scenes, so no question: {str(e)[:120]}")
+        return None
+    good = len(out) == len(deed["choices"]) and all(4 <= len(s) <= 6 and all(x["who"] in names and 2 <= len(x["says"]) <= 220 and not re.search(r"https?://|www\.|@\w|[<>`]", x["says"]) for x in s) for s in out)
+    return out if good else None
 
 
 def ask(text: str) -> str:
@@ -241,6 +298,8 @@ def read(answer: str, names: set) -> dict:
             and isinstance(thing.get("by"), list) and not re.search(r"https?://|www\.|@\w", thing["name"] + thing["about"]))
     talk["thing"] = {"name": thing["name"], "looks": thing["looks"], "about": thing["about"], "by": [n for n in thing["by"] if n in names]} if good else None
     talk["gone"] = {"name": gone["name"], "why": str(gone.get("why", ""))[:200]} if isinstance(gone, dict) and isinstance(gone.get("name"), str) else None
+    came = talk.get("came")
+    talk["came"] = " ".join(came.split())[:320] if isinstance(came, str) and len(came) > 10 and not re.search(r"https?://|www\.|@\w", came) else None
     talk["now"], talk["wants"] = now[-8:], {k: str(v)[:200] for k, v in wants.items() if k in names}
     return talk
 
@@ -259,13 +318,28 @@ def begin_day(kept: dict, now: datetime, number) -> dict:
     return {**out, "morning": {"day": day, "text": told, "round": drawn, "number": seed, "source": url}}
 
 
-def talk_in(world: str, now: datetime, answer=ask, number=morning_number) -> tuple[list, dict]:
+def settle_due(kept: dict, now: datetime, number, letters) -> dict:
+    """A question whose morning has come is settled. When GitHub can't be asked, it stays open and is tried again next time."""
+    deed = kept.get("deed")
+    if kept.get("settled") or not deeds.due(deed, now):
+        return kept
+    try:
+        found = letters()
+        seed = number(datetime.fromisoformat(deed["until"].replace("Z", "+00:00")))[1]
+    except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as e:
+        print(f"  the visitors' answers can't be read yet: {str(e)[:160]}")
+        return kept
+    return {**kept, "deed": None, "settled": deeds.settle(deed, found, seed)}
+
+
+def talk_in(world: str, now: datetime, answer=ask, number=morning_number, letters=deeds.issues) -> tuple[list, dict]:
     """The new messages, and what is kept. Changes no file."""
     agents = {a["id"]: a for a in load("agents.json", {"agents": []})["agents"]}
     messages = load("chat.json", {"messages": []})["messages"]
     kept = load("company.json", {"places": {}})["places"].get(world) or {k: PLACES[world][k] for k in ("people", "now")}
     if world == "dungeon":
         kept = begin_day(kept, now, number)
+    kept = settle_due(kept, now, number, letters)
     here = {agents[i]["name"]: i for i in kept["people"] if i in agents and agents[i]["world"] == world}
     if len(here) < 2:
         raise ValueError(f"fewer than two of them are in the {world}")
@@ -301,6 +375,16 @@ def talk_in(world: str, now: datetime, answer=ask, number=morning_number) -> tup
         lost.append(talk["gone"])
     if talk["thing"] and len(things) < 8 and talk["thing"]["name"].lower() not in {t["name"].lower() for t in things + lost}:
         things.append({**talk["thing"], "since": new[-1]["timestamp"]})
+    done, settled = list(kept.get("deeds", [])), kept.get("settled")
+    if settled and talk["came"]:
+        done, settled = (done + [{**settled, "came": talk["came"], "at": new[-1]["timestamp"]}])[-deeds.KEEP:], None
+    deed = kept.get("deed") or deeds.usable(world, talk.get("deed"), set(here), now)
+    if deed and deed["id"] in {d["id"] for d in done + ([settled] if settled else [])}:
+        deed = None         # one question a day
+    if deed and not deed.get("scenes"):
+        played = scenes(deed, new, talk["now"], set(here), answer)
+        deed = {**deed, "scenes": played} if played else None
+    kept = {**kept, "deed": deed, "settled": settled, "deeds": done}
     return new, {**kept, "people": people, "now": talk["now"], "wants": wants, "lastTalk": new[-1]["timestamp"], "things": things, "lost": lost,
                  "tries": kept.get("tries", False) or talk.get("tries") is True and bool(kept.get("morning"))}
 
@@ -338,6 +422,12 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     failed = 0
+    if not args.dry_run:
+        try:
+            told = deeds.answer_letters(load("company.json", {"places": {}})["places"], deeds.issues())
+            print(f"  {told} visitors were told what came of it" if told else "  no visitor waits for an answer")
+        except (OSError, ValueError, subprocess.TimeoutExpired) as e:
+            print(f"  visitors are answered next time: {str(e)[:160]}")
     for world in args.world or turn():
         print(f"{world}:")
         try:
