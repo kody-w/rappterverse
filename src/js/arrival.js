@@ -263,6 +263,7 @@ const Arrival = {
         this._asking = !thing && over && !this._story && !!this.openDeed(this._place);
         box.classList.toggle('near-scene', this._asking && !!this.chosen()[this._place.deed.id]);
         if (this._asking) this._renderDeed(line, box);
+        if (talking && over && !this._story) line('div', 'near-next', this.nextTalk(this._place), box);
         const row = line('div', 'near-others', others.length ? 'Go to' : '', box);
         const press = (text, does) => {
             const button = line('button', 'near-go', text, row);
@@ -336,6 +337,13 @@ const Arrival = {
         return mine;
     },
 
+    // When they will talk here again, as this place's own rhythm has it. "Nothing tells me when the next bit comes, so I have no reason to come back."
+    nextTalk(place, now = Date.now()) {
+        const due = place && place.gap ? Date.parse(place.lastTalk) + place.gap * 60000 : 0;
+        if (!due || now - due > 3 * 36e5) return '';
+        return due - now < 3 * 60000 ? 'They will talk again any minute.' : `They talk again at about ${new Date(due).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.`;
+    },
+
     // Only what the page can show and GitHub can carry; anything else is no question.
     openDeed(place, now = Date.now()) {
         const d = place && place.deed;
@@ -400,7 +408,9 @@ const Arrival = {
             const res = await fetch(`${RAW}/state/company.json?_=${Date.now()}`, { cache: 'no-store' });
             const place = res.ok && (await res.json()).places[world];
             const lines = this.newToYou(place).now;
-            if (lines.length) text = lines.map(n => '\u2022 ' + n).join('\n');
+            // Eight to ten facts at once were "homework" to strangers: two sentences first, and the facts only where nobody has written those
+            if (place && place.sofar) text = place.sofar;
+            else if (lines.length) text = lines.map(n => '\u2022 ' + n).join('\n');
         } catch(e) { /* the talk can be followed without it */ }
         if (GameState.currentWorld !== world) return;
         this._story = text;
