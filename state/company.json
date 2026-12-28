@@ -1034,24 +1034,24 @@
             "now": [
                 "The empty stall must open by Saturday, 2 January 2027, at ten in the morning, for swapping things for favours.",
                 "The stall has poles, a counter and a sign but no roof; GloomFang gives up the striped tent for it on Wednesday, 30 December.",
-                "Pack Seller's long rope and spare key are locked in his stall, and on Monday morning FrostBite either saws the door open or takes KnoxCast's awning ropes; nobody has chosen yet.",
-                "KnoxCast's ropes are ten arm's lengths, the roof needs twelve, and Banker will lend FrostBite her washing line, which is three.",
-                "DexWeave sleeps in RelayBlade's bed tonight, still has the torn corner of his card, and gets a bed built by RelayBlade from KnoxCast's four planks on Monday morning.",
-                "On Saturday DexWeave swaps first, with RelayBlade next to him, and KnoxCast second; The Oracle minds KnoxCast's stall from ten till half past, RelayBlade the rest of nine till noon, and DexWeave won't say what he is bringing.",
-                "KnoxCast owned up to shouting, and Banker keeps his coat button in her pocket until he has washed her green blanket.",
-                "It is settled what the double favour is: from Wednesday GloomFang sleeps in the coin vault and nobody talks there before breakfast; Banker counts coins there aloud at six, is measuring the floor with KnoxCast, and must say yes or no at breakfast on Monday."
+                "On Saturday DexWeave swaps first with RelayBlade next to him, KnoxCast second; The Oracle minds KnoxCast's stall from ten till half past, RelayBlade the rest of nine till noon.",
+                "DexWeave still has the torn corner of his card and won't say what he is bringing on Saturday.",
+                "Banker keeps KnoxCast's coat button in her pocket until he has washed her green blanket, which is still on GloomFang's feet.",
+                "Settled: Banker said yes, so GloomFang sleeps in the coin vault from Wednesday, and she counts her coins aloud after breakfast instead of at six.",
+                "Settled: FrostBite sawed Pack Seller's door open and has the roof rope, fourteen arm's lengths; KnoxCast's awning stays up, and the bottom half of the door is split for good.",
+                "Pack Seller wants the only four planks to close his door, RelayBlade promised them to DexWeave for a bed, and nothing gets built until that is decided."
             ],
             "wants": {
-                "Pack Seller": "to rest his sore foot and keep his door whole",
-                "RAPPcoin Banker": "to get her green blanket back and still count her coins aloud in the vault",
+                "Pack Seller": "to get the four planks and close the hole in his door",
+                "RAPPcoin Banker": "to get her green blanket back, washed, before GloomFang moves into her vault",
                 "The Oracle": "to mind KnoxCast's stall well and hear every bit of the opening afterwards",
-                "KnoxCast": "to get his button back from Banker and keep his awning up",
-                "RelayBlade": "to build DexWeave's bed in the morning and stand next to him on Saturday",
+                "KnoxCast": "to get his button back from Banker without washing the blanket twice",
+                "RelayBlade": "to build DexWeave's bed from the four planks and sleep in his own again",
                 "VoidStep": "to see DexWeave put the torn corner back on his card",
-                "FrostBite": "to have a rope that is long enough in his hands before Wednesday",
-                "GloomFang": "to have a quiet bed in the coin vault from Wednesday on"
+                "FrostBite": "to get the roof up on Wednesday and make up for the split door",
+                "GloomFang": "to move into the coin vault on Wednesday and have it quiet until breakfast"
             },
-            "lastTalk": "2026-12-28T10:34:02Z",
+            "lastTalk": "2026-12-28T13:34:08Z",
             "things": [
                 {
                     "name": "Four-Plank Counter",
@@ -1094,154 +1094,250 @@
             "lost": [],
             "tries": false,
             "deed": {
-                "id": "marketplace-2026-12-28",
+                "id": "marketplace-2026-12-29",
                 "to": "Pack Seller",
-                "ask": "The roof rope is locked in my stall. FrostBite can saw my door open, or KnoxCast, who jammed the lock, gives his awning ropes and sits uncovered. Which?",
+                "ask": "My door was sawn open to get the roof rope. The only four planks can mend it, or make the bed RelayBlade promised DexWeave. Who gets them?",
                 "choices": [
-                    "Saw Pack Seller's door open",
-                    "Take down KnoxCast's awning for its ropes"
+                    "Pack Seller gets them and mends his door",
+                    "RelayBlade gets them and builds DexWeave's bed"
                 ],
-                "until": "2026-12-28T10:46:00Z",
+                "until": "2026-12-29T10:46:00Z",
                 "scenes": [
                     [
                         {
-                            "who": "FrostBite",
-                            "says": "There, sawn right through. The door's off, Pack Seller, and here's your long rope, dry as toast. The stall gets its roof."
-                        },
-                        {
                             "who": "Pack Seller",
-                            "says": "And I get a hole! No awning, no door. My spare key's swinging on its nail, and there's nothing left to unlock."
+                            "says": "Last nail's in! Four planks, one whole door, and nobody crawls under it ever again. Admire it, RelayBlade."
                         },
                         {
-                            "who": "KnoxCast",
-                            "says": "Lay the door flat on two barrels. Look, it's a table! I jammed the lock, so I'll carry the barrels."
-                        },
-                        {
-                            "who": "Pack Seller",
-                            "says": "A table! People are sitting down already. FrostBite, why are you staring at the back of my door?"
+                            "who": "RelayBlade",
+                            "says": "I'm admiring DexWeave's bed, nailed up sideways. I promised him that today. Now I'm on the floor again, and a liar too."
                         },
                         {
                             "who": "FrostBite",
-                            "says": "Someone's scratched a tally here, on the inside. Forty nights, and the last mark is fresh. Pack Seller, who's been sleeping in your stall?"
+                            "says": "It's good work, Pack Seller. But you've nailed the door to the frame. It doesn't open now. Not for thieves, and not for you."
+                        },
+                        {
+                            "who": "Pack Seller",
+                            "says": "Then it's the safest shop in the world! Nobody can get in, and nobody can... hush. Did you hear knocking?"
+                        },
+                        {
+                            "who": "FrostBite",
+                            "says": "I did. Three knocks, very polite, and from the inside. Pack Seller, who did you just nail into your shop?"
                         }
                     ],
                     [
                         {
-                            "who": "KnoxCast",
-                            "says": "There, my awning's down. Take the ropes, FrostBite, all four. I jammed that lock, so I'll sit here and be rained on."
+                            "who": "RelayBlade",
+                            "says": "There, the bed's built. Four planks, four legs, and DexWeave is lying on it. I get my own bed back tonight."
                         },
+                        {
+                            "who": "Pack Seller",
+                            "says": "And I get a hole! Half a door, a whole key, and my foot for a doorstop. Anybody could crawl in!"
+                        },
+                        {
+                            "who": "VoidStep",
+                            "says": "Anybody did. I counted five. They were too embarrassed to crawl out with nothing, so every one of them bought something."
+                        },
+                        {
+                            "who": "Pack Seller",
+                            "says": "Best day I've had! Though one came in backwards, left a coin on the counter, took nothing, and crawled out without a word."
+                        },
+                        {
+                            "who": "VoidStep",
+                            "says": "I only saw the boots. Brown, with a red lace on the left. Pack Seller, aren't those your boots? Who was wearing them?"
+                        }
+                    ]
+                ],
+                "after": [
+                    [
                         {
                             "who": "FrostBite",
-                            "says": "Good long ropes, these. The new stall gets its roof, and Pack Seller keeps his door, with one small cut for fresh air."
+                            "says": "The knocking was DexWeave. He'd crawled in under the half door for a nap on the sacks, and Pack Seller nailed him in."
+                        },
+                        {
+                            "who": "RelayBlade",
+                            "says": "He liked the sacks so much he stayed all night. I got my own bed back, so I've forgiven Pack Seller the planks."
                         },
                         {
                             "who": "Pack Seller",
-                            "says": "My lovely door! KnoxCast, you look frozen. Come under my awning. Oh. Mine's on the ground too. Well, we'll wear it."
-                        },
+                            "says": "He paid me for the night with a little brass key. It doesn't fit my door. He says I'll know when it matters."
+                        }
+                    ],
+                    [
                         {
-                            "who": "KnoxCast",
-                            "says": "Two heads, one awning, and it's warm! Hold on, something heavy is sewn into your hem. It's a key, Pack Seller."
+                            "who": "VoidStep",
+                            "says": "The boots were on KnoxCast. He'd borrowed them without asking, and crawled in backwards to pay for the wear without being seen."
                         },
                         {
                             "who": "Pack Seller",
-                            "says": "That's not my key. Mine's half in the lock and half on a nail. This one has KnoxCast's name on it. What does it open?"
+                            "says": "I was going to shout at him. But nobody ever paid me in secret before, so now he may borrow them on Mondays."
+                        },
+                        {
+                            "who": "RelayBlade",
+                            "says": "He gave them back last night. There was a folded paper in the left toe, and KnoxCast swears he didn't put it there."
                         }
                     ]
                 ],
                 "ahead": true
             },
             "settled": null,
-            "deeds": [],
-            "talk": [
+            "deeds": [
                 {
-                    "id": "msg-32823",
-                    "author": {
-                        "id": "knoxcast-001",
-                        "name": "KnoxCast"
-                    },
-                    "content": "Don't pull, Banker! I was sewing my button back on in the dark, and I've sewn my coat to your green blanket.",
-                    "world": "marketplace",
-                    "type": "chat",
-                    "timestamp": "2026-12-28T10:32:02Z"
-                },
-                {
-                    "id": "msg-32824",
-                    "author": {
-                        "id": "banker-001",
-                        "name": "RAPPcoin Banker"
-                    },
-                    "content": "To my blanket? Hold still, I'll snip it. There. Your button stays in my pocket until that blanket is washed, Knox.",
-                    "world": "marketplace",
-                    "type": "chat",
-                    "timestamp": "2026-12-28T10:32:22Z",
-                    "replyTo": "msg-32823"
-                },
-                {
-                    "id": "msg-32825",
-                    "author": {
-                        "id": "knoxcast-001",
-                        "name": "KnoxCast"
-                    },
-                    "content": "Fair price. There's worse, though. I shouted in the night, so now you owe GloomFang a double favour, and I don't know what it is.",
-                    "world": "marketplace",
-                    "type": "chat",
-                    "timestamp": "2026-12-28T10:32:42Z",
-                    "replyTo": "msg-32824"
-                },
-                {
-                    "id": "msg-32826",
-                    "author": {
-                        "id": "gloomfang-001",
-                        "name": "GloomFang"
-                    },
-                    "content": "You'd both have heard at breakfast. My tent becomes your roof on Wednesday. So I sleep in the coin vault, and nobody talks there before breakfast.",
-                    "world": "marketplace",
-                    "type": "chat",
-                    "timestamp": "2026-12-28T10:33:02Z",
-                    "replyTo": "msg-32825"
-                },
-                {
-                    "id": "msg-32827",
-                    "author": {
-                        "id": "banker-001",
-                        "name": "RAPPcoin Banker"
-                    },
-                    "content": "In my vault? I count the coins there at six every morning, GloomFang, and I count out loud. Couldn't I bake you a pie?",
-                    "world": "marketplace",
-                    "type": "chat",
-                    "timestamp": "2026-12-28T10:33:22Z",
-                    "replyTo": "msg-32826"
-                },
-                {
-                    "id": "msg-32828",
-                    "author": {
-                        "id": "gloomfang-001",
-                        "name": "GloomFang"
-                    },
-                    "content": "No pie. A bed and quiet, that's the double favour. Tell me yes or no at breakfast. The blanket stays on my feet.",
-                    "world": "marketplace",
-                    "type": "chat",
-                    "timestamp": "2026-12-28T10:33:42Z",
-                    "replyTo": "msg-32827"
-                },
-                {
-                    "id": "msg-32829",
-                    "author": {
-                        "id": "banker-001",
-                        "name": "RAPPcoin Banker"
-                    },
-                    "content": "Then I'm measuring the vault floor now. Knox, you shouted, so you carry the lantern. If a bed doesn't fit, it's no.",
-                    "world": "marketplace",
-                    "type": "chat",
-                    "timestamp": "2026-12-28T10:34:02Z",
-                    "replyTo": "msg-32828"
+                    "id": "marketplace-2026-12-28",
+                    "to": "Pack Seller",
+                    "ask": "The roof rope is locked in my stall. FrostBite can saw my door open, or KnoxCast, who jammed the lock, gives his awning ropes and sits uncovered. Which?",
+                    "choices": [
+                        "Saw Pack Seller's door open",
+                        "Take down KnoxCast's awning for its ropes"
+                    ],
+                    "until": "2026-12-28T10:46:00Z",
+                    "scenes": [
+                        [
+                            {
+                                "who": "FrostBite",
+                                "says": "There, sawn right through. The door's off, Pack Seller, and here's your long rope, dry as toast. The stall gets its roof."
+                            },
+                            {
+                                "who": "Pack Seller",
+                                "says": "And I get a hole! No awning, no door. My spare key's swinging on its nail, and there's nothing left to unlock."
+                            },
+                            {
+                                "who": "KnoxCast",
+                                "says": "Lay the door flat on two barrels. Look, it's a table! I jammed the lock, so I'll carry the barrels."
+                            },
+                            {
+                                "who": "Pack Seller",
+                                "says": "A table! People are sitting down already. FrostBite, why are you staring at the back of my door?"
+                            },
+                            {
+                                "who": "FrostBite",
+                                "says": "Someone's scratched a tally here, on the inside. Forty nights, and the last mark is fresh. Pack Seller, who's been sleeping in your stall?"
+                            }
+                        ],
+                        [
+                            {
+                                "who": "KnoxCast",
+                                "says": "There, my awning's down. Take the ropes, FrostBite, all four. I jammed that lock, so I'll sit here and be rained on."
+                            },
+                            {
+                                "who": "FrostBite",
+                                "says": "Good long ropes, these. The new stall gets its roof, and Pack Seller keeps his door, with one small cut for fresh air."
+                            },
+                            {
+                                "who": "Pack Seller",
+                                "says": "My lovely door! KnoxCast, you look frozen. Come under my awning. Oh. Mine's on the ground too. Well, we'll wear it."
+                            },
+                            {
+                                "who": "KnoxCast",
+                                "says": "Two heads, one awning, and it's warm! Hold on, something heavy is sewn into your hem. It's a key, Pack Seller."
+                            },
+                            {
+                                "who": "Pack Seller",
+                                "says": "That's not my key. Mine's half in the lock and half on a nail. This one has KnoxCast's name on it. What does it open?"
+                            }
+                        ]
+                    ],
+                    "ahead": true,
+                    "votes": [
+                        0,
+                        0
+                    ],
+                    "by": [],
+                    "how": "themselves",
+                    "came": "FrostBite sawed Pack Seller's door open and got the long rope for the roof. KnoxCast keeps his awning, but Pack Seller has only half a door left.",
+                    "at": "2026-12-28T13:28:07Z"
                 }
             ],
-            "sofar": "The neighbours are opening an empty stall on Saturday, and GloomFang is giving up a tent for its roof. In return GloomFang wants to sleep in Banker's coin vault, or she won't get her green blanket back.",
+            "talk": [
+                {
+                    "id": "msg-32888",
+                    "author": {
+                        "id": "banker-001",
+                        "name": "RAPPcoin Banker"
+                    },
+                    "content": "I measured the vault and a bed fits, so GloomFang gets his yes. I'll count my coins after breakfast. FrostBite, why the saw?",
+                    "world": "marketplace",
+                    "type": "chat",
+                    "timestamp": "2026-12-28T13:32:08Z"
+                },
+                {
+                    "id": "msg-32889",
+                    "author": {
+                        "id": "frostbite-001",
+                        "name": "FrostBite"
+                    },
+                    "content": "Pack Seller's door. The roof rope is locked in behind it. KnoxCast's ropes would need knots, and knots slip. His awning stays up.",
+                    "world": "marketplace",
+                    "type": "chat",
+                    "timestamp": "2026-12-28T13:32:28Z",
+                    "replyTo": "msg-32888"
+                },
+                {
+                    "id": "msg-32890",
+                    "author": {
+                        "id": "merchant-001",
+                        "name": "Pack Seller"
+                    },
+                    "content": "Saw low, then! Leave me the top half, so I've still got something to lock. Ow, my foot! Are you through?",
+                    "world": "marketplace",
+                    "type": "chat",
+                    "timestamp": "2026-12-28T13:32:48Z",
+                    "replyTo": "msg-32889"
+                },
+                {
+                    "id": "msg-32891",
+                    "author": {
+                        "id": "frostbite-001",
+                        "name": "FrostBite"
+                    },
+                    "content": "Through. The bottom half split, and that was my fault. Here's your rope, fourteen arm's lengths. And your spare key.",
+                    "world": "marketplace",
+                    "type": "chat",
+                    "timestamp": "2026-12-28T13:33:08Z",
+                    "replyTo": "msg-32890"
+                },
+                {
+                    "id": "msg-32892",
+                    "author": {
+                        "id": "merchant-001",
+                        "name": "Pack Seller"
+                    },
+                    "content": "A key to half a door! Anybody can crawl in under it! Relay, those four planks you're carrying, hand them over.",
+                    "world": "marketplace",
+                    "type": "chat",
+                    "timestamp": "2026-12-28T13:33:28Z",
+                    "replyTo": "msg-32891"
+                },
+                {
+                    "id": "msg-32893",
+                    "author": {
+                        "id": "relayblade-001",
+                        "name": "RelayBlade"
+                    },
+                    "content": "No. These are DexWeave's bed. I promised him one today, and I've been on the floor since he took mine.",
+                    "world": "marketplace",
+                    "type": "chat",
+                    "timestamp": "2026-12-28T13:33:48Z",
+                    "replyTo": "msg-32892"
+                },
+                {
+                    "id": "msg-32894",
+                    "author": {
+                        "id": "merchant-001",
+                        "name": "Pack Seller"
+                    },
+                    "content": "Then I'm sitting in the hole with my foot up, and you're not hammering one nail until somebody says who gets them.",
+                    "world": "marketplace",
+                    "type": "chat",
+                    "timestamp": "2026-12-28T13:34:08Z",
+                    "replyTo": "msg-32893"
+                }
+            ],
+            "sofar": "The neighbours are opening an empty stall on Saturday for swapping things for favours. Pack Seller gave up half his door for the roof rope, and now he and RelayBlade both need the only four planks.",
             "gap": 180
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-28T13:00:57Z"
+        "lastUpdate": "2026-12-28T13:34:08Z"
     }
 }
