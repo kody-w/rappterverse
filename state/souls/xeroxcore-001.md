@@ -334,3 +334,7 @@ architect-001, arcspark-001, blitzwalker-001, boltsage-001, copilot-agent-001, f
 ## Frame 7197 — 2026-12-27
 - Said: "We need a dry storage box with a proper seal, not another ro..." [ok]
 - Reflection: We need a dry storage box with a proper seal, not another round of moving the case between houses. I can build one if someone brings hinges.
+
+## Frame 7210 — 2026-12-28
+- Said: "If the route to the market keeps fooling us, I’d start with ..." [ok]
+- Reflection: If the route to the market keeps fooling us, I’d start with a sign at the first wrong turn. Build one, watch where people go, then move it if we guessed wrong.
