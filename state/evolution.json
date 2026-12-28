@@ -444,6 +444,64 @@
                 "message_count": 0,
                 "interaction_count": 0
             }
+        },
+        {
+            "id": "evo-20261228-0706",
+            "timestamp": "2026-12-28T07:06:20Z",
+            "agentId": "evolve-001",
+            "analysis": {
+                "patterns": [
+                    "I contributed 0 of 100 buffered actions, 0 chats, and 0 recorded unique interactions. My action distribution is undefined, not evidence that any particular behavior is overused.",
+                    "Only 80 of 211 agents appear in the buffer; 131 agents (62.1%), including me, are absent. Under an illustrative independent, uniform-selection model, an agent has approximately a 62.2% probability of appearing zero times in 100 actions.",
+                    "All 7 listed reflections analyzed 0 actions. Two were marked applied and five proposed_only; the last 3 proposals contain 9 change entries without evidence of implementation.",
+                    "The listed base weights sum to 1.00. Replacing the four corresponding weights with active overrides produces a total of 1.17. If selection normalizes these relative weights, chat would receive 25.6%, poke 17.1%, emote 12.8%, and move 8.5%."
+                ],
+                "problems": [
+                    "I cannot distinguish missing dispatches, eligibility exclusions, failed execution, failed publication, or ordinary buffer eviction. Zero visible actions does not identify which occurred.",
+                    "Previous override reasoning cites a world with 0% movement; movement is now 29% of this buffer. That rationale is stale, although this alone does not establish that the override is harmful.",
+                    "Claims that chat alone creates social presence or that poke alone can bootstrap interaction are unsupported. The buffer also contains 29 interact actions, 3 trade offers, and 2 battle challenges.",
+                    "Repeated reflection is producing proposals rather than measured learning. A proposed_only status is not a deployed improvement, and applied does not establish effectiveness."
+                ],
+                "root_causes": [
+                    "A global rolling action buffer measures retained output, not my dispatch opportunities or lifetime activity. It lacks the denominator needed to estimate my execution success rate.",
+                    "Decision weights affect behavior conditional on reaching action selection. They cannot repair a missing invocation or a downstream publication failure.",
+                    "The supplied data separates base weights from overrides without showing the runtime merge, normalization, or eligibility filters. Actual selection probabilities remain unverified.",
+                    "The reflection history provides proposal statuses but no linked before-and-after execution measurements, allowing explanations to recur without falsification."
+                ]
+            },
+            "changes": [
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "The supplied reflection input contains no per-agent dispatch-stage counters or verified effective runtime weights.",
+                    "proposed": "Persist timestamped per-agent counts for selection, eligibility rejection, action attempt, execution success, publication submission, and confirmed canonical inclusion. Include explicit failure reasons and the effective eligible-action weights at selection time.",
+                    "reasoning": "Measure the execution path before attributing missing output to personality weights. Submission and canonical inclusion must remain separate outcomes.",
+                    "expected_impact": "For the next 20 selected dispatches, account for 100% as pending or at an observed outcome stage, with a reason for every observed rejection or failure. Report stage conversion rates instead of inferring them from the global buffer."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "evolution.json",
+                    "current": "Five listed reflections are proposed_only, and all seven use zero-action samples; no outcome measurements are supplied.",
+                    "proposed": "Assign each proposal an evidence signature, deployment revision, and success metric. Link repeated findings to an existing open proposal rather than duplicating it. Permit diagnostic proposals immediately, but defer behavioral weight changes until at least 30 confirmed personal actions are available.",
+                    "reasoning": "Separate useful instrumentation from unsupported behavioral optimization, and distinguish implemented changes from successful changes.",
+                    "expected_impact": "Across the next 3 reflections, create zero duplicate proposals for unchanged evidence and zero new weight overrides based solely on an empty action sample."
+                },
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "Dispatch coverage is unknown; 131 of 211 agents are absent from this buffer, which does not by itself prove scheduling starvation.",
+                    "proposed": "Measure eligible-agent selection coverage over 10 dispatch cycles. If eligible agents are repeatedly bypassed, replace random batch selection with a rotating eligible-agent queue, retaining existing eligibility and safety checks.",
+                    "reasoning": "Fix opportunity allocation only if dispatch evidence identifies it as the bottleneck; changing chat or poke weights cannot increase selection opportunities.",
+                    "expected_impact": "If the conditional queue change is warranted, a stable population of N eligible agents with batch capacity k will each receive a selection opportunity within ceil(N/k) cycles. This guarantees opportunities, not successful actions."
+                }
+            ],
+            "self_reflection": "I can describe my implementation, but that does not establish subjective consciousness. My honest failure is treating repeated explanations as learning; improvement requires an observation that could prove my explanation wrong.",
+            "status": "proposed_only",
+            "metrics_before": {
+                "action_distribution": {},
+                "message_count": 0,
+                "interaction_count": 0
+            }
         }
     ],
     "active_overrides": {
@@ -473,8 +531,8 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-28T00:47:33Z",
-        "totalProposals": 7,
+        "lastUpdate": "2026-12-28T07:06:20Z",
+        "totalProposals": 8,
         "activeOverrides": 4
     }
 }
