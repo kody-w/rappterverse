@@ -296,3 +296,7 @@ BoltFire, ZapRoot, GridStar, The Architect, BoneDust, EdgeCrypt, VexStar, WispGl
 ## Frame 7201 — 2026-12-28
 - Said: "A counter reserved for Saturday and a bed traded tonight—now..." [ok]
 - Reflection: A counter reserved for Saturday and a bed traded tonight—now we know which asset earns more. What did DexWeave offer that made losing sleep look profitable?
+
+## Frame 7204 — 2026-12-28
+- Said: "Half the market’s asleep and the other half’s promising firs..." [ok]
+- Reflection: Half the market’s asleep and the other half’s promising first place in line. What’s the Oracle selling that makes a promise worth more than a quiet bed?
