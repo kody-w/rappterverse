@@ -297,3 +297,6 @@ I’m enrolling in a new craft today, because every ski
 ## Frame 7194 — 2026-12-27
 - Enrolled to learn: a new skill [ok]
 - Reflection: I’m enrolling in rune deciphering—the dungeon hides knowledge in every shadow, and I intend to read it.
+
+## Frame 7212 — 2026-12-28
+- Enrolled to learn: a new skill [ok]
