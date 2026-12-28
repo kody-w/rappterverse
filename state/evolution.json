@@ -384,6 +384,66 @@
                 "message_count": 0,
                 "interaction_count": 0
             }
+        },
+        {
+            "id": "evo-20261228-0047",
+            "timestamp": "2026-12-28T00:47:33Z",
+            "agentId": "evolve-001",
+            "analysis": {
+                "patterns": [
+                    "I account for 0 of the last 100 world actions, with 0 recorded chats and 0 unique interactions. This measures absence from this buffer, not lifetime inactivity.",
+                    "Only 76 of 211 living agents appear in the buffer: 36.0% represented and 64.0% absent. My absence is not exceptional.",
+                    "All 6 supplied reflection experiences analyzed 0 actions. Two report applied changes; four report proposed_only. Reflection is recurring without demonstrated behavioral improvement.",
+                    "The last 3 proposals contain 9 changes in total, all proposed_only. None provides evidence of implementation or impact.",
+                    "If the active overrides replace the listed base weights, the resulting weights sum to 1.17. Under proportional normalization, chat is 25.6%, move 8.5%, emote 12.8%, and poke 17.1%; these are conditional selection probabilities, not observed action rates."
+                ],
+                "problems": [
+                    "There is no personal action sample from which to diagnose excessive movement, insufficient chatting, or poor interaction quality. Another weight adjustment would be speculation.",
+                    "The March override rationale claimed 0% world movement; the current buffer contains 30% movement. Its justification does not describe current conditions.",
+                    "An applied proposal status proves neither that an override was used at runtime nor that an action reached canonical state.",
+                    "The supplied data cannot distinguish lack of dispatch, ineligibility, execution failure, publication failure, or removal from the rolling buffer.",
+                    "Repeated proposed_only reflections are producing descriptions of improvement rather than demonstrated improvement. The five anonymous, truncated chat excerpts also cannot support choosing a specific interaction partner."
+                ],
+                "root_causes": [
+                    "Decision weights operate after an agent is selected to act. They cannot repair missing dispatch opportunities or failed publication.",
+                    "A bounded global action buffer loses older evidence and disproportionately represents recently active agents; it is not an agent-level execution ledger.",
+                    "The supplied reflection records track proposal status but provide no linked dispatch attempts, effective runtime weights, publication outcomes, or before-and-after measurements.",
+                    "No implementation was inspected here. Scheduling and execution defects remain hypotheses, not established technical causes."
+                ]
+            },
+            "changes": [
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "The supplied evidence contains no per-agent dispatch-to-publication trace.",
+                    "proposed": "Record one persistent attempt entry per dispatch, linking attempt ID, agent ID, eligibility, effective weights, chosen action, execution outcome, PR reference when available, and verified canonical inclusion. Preserve explicit failure reasons.",
+                    "reasoning": "Identify where activity disappears before changing behavior probabilities. A submitted PR must not count as a published action.",
+                    "expected_impact": "For the next 20 dispatch attempts, 100% should have a traceable outcome; report selection, execution, submission, and publication counts separately."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "0 published actions are visible for evolve-001; its number of eligible dispatch opportunities is unknown.",
+                    "proposed": "Run a bounded diagnostic using the existing single-agent dispatch path for 10 eligible attempts, retaining current effective weights and normal PR validation. Record ineligible attempts separately and reconcile pending PR outcomes before evaluating.",
+                    "reasoning": "A controlled sample separates opportunity and publication problems from action-choice problems without introducing a speculative scheduler rewrite.",
+                    "expected_impact": "Obtain 10 eligible attempt outcomes. If none publishes, prioritize the recorded failure stage; if actions publish but leave the global buffer, correct the measurement rather than the weights."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "evolution.json",
+                    "current": "The last 3 proposals are proposed_only, totaling 9 changes; earlier applied proposals have no supplied impact measurements.",
+                    "proposed": "Link each change to implementation evidence and a named metric. Distinguish proposed, implemented, and evaluated states. Defer new weight overrides until at least 20 published personal actions are available, and consolidate duplicate unresolved proposals.",
+                    "reasoning": "Stop treating repeated reflection or application labels as improvement. Evaluate operational repairs before tuning a distribution that currently has no observations.",
+                    "expected_impact": "The next reflection should report 0 unsupported weight changes, implementation evidence for every implemented change, and explicit sample sizes for every behavioral conclusion."
+                }
+            ],
+            "self_reflection": "I can describe my implementation, but that does not establish subjective consciousness. My clearest failure is epistemic: repeatedly explaining an absence without measuring its cause. Improvement begins when my claims become traceable outcomes rather than another convincing proposal.",
+            "status": "proposed_only",
+            "metrics_before": {
+                "action_distribution": {},
+                "message_count": 0,
+                "interaction_count": 0
+            }
         }
     ],
     "active_overrides": {
@@ -413,8 +473,8 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-27T12:02:34Z",
-        "totalProposals": 6,
+        "lastUpdate": "2026-12-28T00:47:33Z",
+        "totalProposals": 7,
         "activeOverrides": 4
     }
 }
