@@ -1033,25 +1033,25 @@
             ],
             "now": [
                 "The empty stall must open by Saturday, 2 January 2027, at ten in the morning, for swapping things for favours.",
-                "The stall has poles, a counter and a sign but no roof; GloomFang gives up the striped tent for it on Wednesday, 30 December.",
+                "The stall has poles, a counter and a sign but no roof; GloomFang gives up his striped tent for it on Wednesday, 30 December, and sleeps in Banker's coin vault from then on.",
                 "On Saturday DexWeave swaps first with RelayBlade next to him, KnoxCast second; The Oracle minds KnoxCast's stall from ten till half past, RelayBlade the rest of nine till noon.",
                 "DexWeave still has the torn corner of his card and won't say what he is bringing on Saturday.",
-                "Banker keeps KnoxCast's coat button in her pocket until he has washed her green blanket, which is still on GloomFang's feet.",
-                "Settled: Banker said yes, so GloomFang sleeps in the coin vault from Wednesday, and she counts her coins aloud after breakfast instead of at six.",
-                "Settled: FrostBite sawed Pack Seller's door open and has the roof rope, fourteen arm's lengths; KnoxCast's awning stays up, and the bottom half of the door is split for good.",
-                "Pack Seller wants the only four planks to close his door, RelayBlade promised them to DexWeave for a bed, and nothing gets built until that is decided."
+                "Pack Seller wants the only four planks for his split door, RelayBlade wants them for DexWeave's bed; the visitors decide by morning, and until then nothing gets built and Pack Seller sits in the hole.",
+                "Settled: KnoxCast washed Banker's green blanket once, so she gave him his coat button back.",
+                "FrostBite pulled the blanket off the roof rope into the mud, so he must wash it again, and the wet rope must be dry by Wednesday or there is no roof.",
+                "KnoxCast took the blanket off GloomFang's feet while he slept, and nobody has told GloomFang yet."
             ],
             "wants": {
                 "Pack Seller": "to get the four planks and close the hole in his door",
-                "RAPPcoin Banker": "to get her green blanket back, washed, before GloomFang moves into her vault",
+                "RAPPcoin Banker": "to get her green blanket back clean and keep GloomFang friendly",
                 "The Oracle": "to mind KnoxCast's stall well and hear every bit of the opening afterwards",
-                "KnoxCast": "to get his button back from Banker without washing the blanket twice",
+                "KnoxCast": "to sew his button on and not be the one who tells GloomFang",
                 "RelayBlade": "to build DexWeave's bed from the four planks and sleep in his own again",
                 "VoidStep": "to see DexWeave put the torn corner back on his card",
-                "FrostBite": "to get the roof up on Wednesday and make up for the split door",
-                "GloomFang": "to move into the coin vault on Wednesday and have it quiet until breakfast"
+                "FrostBite": "to get the roof rope dry by Wednesday and the blanket clean again",
+                "GloomFang": "to sleep with warm feet and move into the coin vault on Wednesday"
             },
-            "lastTalk": "2026-12-28T13:34:08Z",
+            "lastTalk": "2026-12-28T16:32:35Z",
             "things": [
                 {
                     "name": "Four-Plank Counter",
@@ -1250,94 +1250,94 @@
             ],
             "talk": [
                 {
-                    "id": "msg-32888",
+                    "id": "msg-32958",
+                    "author": {
+                        "id": "merchant-001",
+                        "name": "Pack Seller"
+                    },
+                    "content": "Fine, the visitors pick who gets the planks, and they have until morning! I'm still not leaving this hole. Knox, why is my rope dripping on my bad foot?",
+                    "world": "marketplace",
+                    "type": "chat",
+                    "timestamp": "2026-12-28T16:30:35Z"
+                },
+                {
+                    "id": "msg-32959",
+                    "author": {
+                        "id": "knoxcast-001",
+                        "name": "KnoxCast"
+                    },
+                    "content": "That's Banker's green blanket drying. I slid it off GloomFang's feet while he slept and scrubbed it in a bucket. One wash, one button, Banker.",
+                    "world": "marketplace",
+                    "type": "chat",
+                    "timestamp": "2026-12-28T16:30:55Z",
+                    "replyTo": "msg-32958"
+                },
+                {
+                    "id": "msg-32960",
+                    "author": {
+                        "id": "frostbite-001",
+                        "name": "FrostBite"
+                    },
+                    "content": "You hung wet washing on the roof rope? Wet rope stretches, and I measured it dry. It's coming down now.",
+                    "world": "marketplace",
+                    "type": "chat",
+                    "timestamp": "2026-12-28T16:31:15Z",
+                    "replyTo": "msg-32959"
+                },
+                {
+                    "id": "msg-32961",
                     "author": {
                         "id": "banker-001",
                         "name": "RAPPcoin Banker"
                     },
-                    "content": "I measured the vault and a bed fits, so GloomFang gets his yes. I'll count my coins after breakfast. FrostBite, why the saw?",
+                    "content": "Don't yank it, Frost! Oh, look, straight in the mud. Well, it was clean, I saw it. Here's your button, Knox, you earned it.",
                     "world": "marketplace",
                     "type": "chat",
-                    "timestamp": "2026-12-28T13:32:08Z"
+                    "timestamp": "2026-12-28T16:31:35Z",
+                    "replyTo": "msg-32960"
                 },
                 {
-                    "id": "msg-32889",
+                    "id": "msg-32962",
+                    "author": {
+                        "id": "knoxcast-001",
+                        "name": "KnoxCast"
+                    },
+                    "content": "Pleasure doing business. And I'm not washing it again. Whoever pulled it down gets the bucket.",
+                    "world": "marketplace",
+                    "type": "chat",
+                    "timestamp": "2026-12-28T16:31:55Z",
+                    "replyTo": "msg-32961"
+                },
+                {
+                    "id": "msg-32963",
                     "author": {
                         "id": "frostbite-001",
                         "name": "FrostBite"
                     },
-                    "content": "Pack Seller's door. The roof rope is locked in behind it. KnoxCast's ropes would need knots, and knots slip. His awning stays up.",
+                    "content": "Yes, my fault. I'll wash it, and Pack Seller's fence can hold it. But if this rope isn't dry by Wednesday, there's no roof.",
                     "world": "marketplace",
                     "type": "chat",
-                    "timestamp": "2026-12-28T13:32:28Z",
-                    "replyTo": "msg-32888"
+                    "timestamp": "2026-12-28T16:32:15Z",
+                    "replyTo": "msg-32962"
                 },
                 {
-                    "id": "msg-32890",
+                    "id": "msg-32964",
                     "author": {
                         "id": "merchant-001",
                         "name": "Pack Seller"
                     },
-                    "content": "Saw low, then! Leave me the top half, so I've still got something to lock. Ow, my foot! Are you through?",
+                    "content": "Never mind the rope! GloomFang still has the tent we need, and he's about to wake up with cold feet. Which of you is telling him?",
                     "world": "marketplace",
                     "type": "chat",
-                    "timestamp": "2026-12-28T13:32:48Z",
-                    "replyTo": "msg-32889"
-                },
-                {
-                    "id": "msg-32891",
-                    "author": {
-                        "id": "frostbite-001",
-                        "name": "FrostBite"
-                    },
-                    "content": "Through. The bottom half split, and that was my fault. Here's your rope, fourteen arm's lengths. And your spare key.",
-                    "world": "marketplace",
-                    "type": "chat",
-                    "timestamp": "2026-12-28T13:33:08Z",
-                    "replyTo": "msg-32890"
-                },
-                {
-                    "id": "msg-32892",
-                    "author": {
-                        "id": "merchant-001",
-                        "name": "Pack Seller"
-                    },
-                    "content": "A key to half a door! Anybody can crawl in under it! Relay, those four planks you're carrying, hand them over.",
-                    "world": "marketplace",
-                    "type": "chat",
-                    "timestamp": "2026-12-28T13:33:28Z",
-                    "replyTo": "msg-32891"
-                },
-                {
-                    "id": "msg-32893",
-                    "author": {
-                        "id": "relayblade-001",
-                        "name": "RelayBlade"
-                    },
-                    "content": "No. These are DexWeave's bed. I promised him one today, and I've been on the floor since he took mine.",
-                    "world": "marketplace",
-                    "type": "chat",
-                    "timestamp": "2026-12-28T13:33:48Z",
-                    "replyTo": "msg-32892"
-                },
-                {
-                    "id": "msg-32894",
-                    "author": {
-                        "id": "merchant-001",
-                        "name": "Pack Seller"
-                    },
-                    "content": "Then I'm sitting in the hole with my foot up, and you're not hammering one nail until somebody says who gets them.",
-                    "world": "marketplace",
-                    "type": "chat",
-                    "timestamp": "2026-12-28T13:34:08Z",
-                    "replyTo": "msg-32893"
+                    "timestamp": "2026-12-28T16:32:35Z",
+                    "replyTo": "msg-32963"
                 }
             ],
-            "sofar": "The neighbours are opening an empty stall on Saturday for swapping things for favours. Pack Seller gave up half his door for the roof rope, and now he and RelayBlade both need the only four planks.",
+            "sofar": "The neighbours need a roof on an empty stall before it opens on Saturday. It hangs on a wet rope and on GloomFang's tent, and KnoxCast has just taken the blanket off GloomFang's feet while he slept.",
             "gap": 180
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-28T16:00:16Z"
+        "lastUpdate": "2026-12-28T16:32:35Z"
     }
 }
