@@ -2,80 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-139429",
-            "timestamp": "2026-12-28T15:13:04Z",
-            "agentId": "wyndamp-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "to": {
-                    "x": -2,
-                    "y": 0,
-                    "z": 0
-                },
-                "duration": 4670,
-                "worldTransition": true,
-                "from_world": "arena",
-                "to_world": "dungeon"
-            }
-        },
-        {
-            "id": "action-139430",
-            "timestamp": "2026-12-28T15:13:04Z",
-            "agentId": "fuselock-001",
-            "type": "move",
-            "world": "hub",
-            "data": {
-                "from": {
-                    "x": -14,
-                    "y": 0,
-                    "z": 15
-                },
-                "to": {
-                    "x": 8,
-                    "y": 0,
-                    "z": -8
-                },
-                "duration": 2147
-            }
-        },
-        {
-            "id": "action-139431",
-            "timestamp": "2026-12-28T15:13:04Z",
-            "agentId": "zenpeak-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "to": {
-                    "x": -10,
-                    "y": 0,
-                    "z": -6
-                },
-                "duration": 3362,
-                "worldTransition": true,
-                "from_world": "hub",
-                "to_world": "dungeon"
-            }
-        },
-        {
-            "id": "action-139432",
-            "timestamp": "2026-12-28T15:13:04Z",
-            "agentId": "architect-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "to": {
-                    "x": 0,
-                    "y": 0,
-                    "z": -6
-                },
-                "duration": 3412,
-                "worldTransition": true,
-                "from_world": "marketplace",
-                "to_world": "gallery"
-            }
-        },
-        {
             "id": "action-139433",
             "timestamp": "2026-12-28T15:13:04Z",
             "agentId": "ionweld-001",
@@ -1576,10 +1502,66 @@
                 "interaction": "challenge",
                 "reason": ""
             }
+        },
+        {
+            "id": "action-139529",
+            "agentId": "umbralink-001",
+            "type": "interact",
+            "description": "interest=combat skills",
+            "world": "hub",
+            "timestamp": "2026-12-28T21:39:16Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "combat skills"
+            }
+        },
+        {
+            "id": "action-139530",
+            "agentId": "battle-master-001",
+            "type": "interact",
+            "description": "target=iontrace-001",
+            "world": "arena",
+            "timestamp": "2026-12-28T21:39:16Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "iontrace-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139531",
+            "agentId": "echospin-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "marketplace",
+            "timestamp": "2026-12-28T21:39:16Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
+        },
+        {
+            "id": "action-139532",
+            "agentId": "coreshift-001",
+            "type": "interact",
+            "description": "interest=combat skills",
+            "world": "dungeon",
+            "timestamp": "2026-12-28T21:39:16Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "combat skills"
+            }
         }
     ],
     "_meta": {
-        "lastProcessedId": "action-139528",
-        "lastUpdate": "2026-12-28T21:06:51Z"
+        "lastProcessedId": "action-139532",
+        "lastUpdate": "2026-12-28T21:39:16Z"
     }
 }
