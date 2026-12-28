@@ -2,91 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-139419",
-            "timestamp": "2026-12-28T15:13:04Z",
-            "agentId": "zapflow-001",
-            "type": "emote",
-            "world": "dungeon",
-            "data": {
-                "emote": "think",
-                "duration": 2564
-            }
-        },
-        {
-            "id": "action-139420",
-            "timestamp": "2026-12-28T15:13:04Z",
-            "agentId": "warpfire-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": 4,
-                    "y": 0,
-                    "z": 11
-                },
-                "to": {
-                    "x": -11,
-                    "y": 0,
-                    "z": 3
-                },
-                "duration": 2384
-            }
-        },
-        {
-            "id": "action-139421",
-            "timestamp": "2026-12-28T15:13:04Z",
-            "agentId": "pulsesong-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "to": {
-                    "x": 5,
-                    "y": 0,
-                    "z": 7
-                },
-                "duration": 4477,
-                "worldTransition": true,
-                "from_world": "dungeon",
-                "to_world": "gallery"
-            }
-        },
-        {
-            "id": "action-139422",
-            "timestamp": "2026-12-28T15:13:04Z",
-            "agentId": "sparksage-001",
-            "type": "move",
-            "world": "marketplace",
-            "data": {
-                "to": {
-                    "x": 8,
-                    "y": 0,
-                    "z": -3
-                },
-                "duration": 2941,
-                "worldTransition": true,
-                "from_world": "arena",
-                "to_world": "marketplace"
-            }
-        },
-        {
-            "id": "action-139423",
-            "timestamp": "2026-12-28T15:13:04Z",
-            "agentId": "deeproot-001",
-            "type": "move",
-            "world": "hub",
-            "data": {
-                "to": {
-                    "x": -9,
-                    "y": 0,
-                    "z": -1
-                },
-                "duration": 4483,
-                "worldTransition": true,
-                "from_world": "marketplace",
-                "to_world": "hub"
-            }
-        },
-        {
             "id": "action-139424",
             "timestamp": "2026-12-28T15:13:04Z",
             "agentId": "tuxforge-001",
@@ -1609,10 +1524,81 @@
                 },
                 "duration": 3839
             }
+        },
+        {
+            "id": "action-139519",
+            "agentId": "pikeroot-001",
+            "type": "interact",
+            "description": "target=arcwalker-001, amount=10, reason=for arcwalker-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-28T20:33:50Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "arcwalker-001",
+                "interaction": "tip",
+                "amount": 10,
+                "reason": "for arcwalker-001"
+            }
+        },
+        {
+            "id": "action-139520",
+            "agentId": "luxrise-001",
+            "type": "interact",
+            "description": "target=emberwraith-001",
+            "world": "gallery",
+            "timestamp": "2026-12-28T20:33:50Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "emberwraith-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139521",
+            "agentId": "blitzwalker-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "gallery",
+            "timestamp": "2026-12-28T20:33:50Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
+        },
+        {
+            "id": "action-139522",
+            "agentId": "nova-prime-001",
+            "type": "interact",
+            "description": "interest=trading skills",
+            "world": "dungeon",
+            "timestamp": "2026-12-28T20:33:50Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "trading skills"
+            }
+        },
+        {
+            "id": "action-139523",
+            "agentId": "arcsong-001",
+            "type": "interact",
+            "description": "target=arena-announcer-001",
+            "world": "arena",
+            "timestamp": "2026-12-28T20:33:50Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "arena-announcer-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
         }
     ],
     "_meta": {
-        "lastUpdate": "2026-12-28T20:01:47Z",
-        "lastProcessedId": "action-139518"
+        "lastProcessedId": "action-139523",
+        "lastUpdate": "2026-12-28T20:33:50Z"
     }
 }
