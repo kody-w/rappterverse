@@ -312,3 +312,7 @@ RuneVeil, MintStone, BoltSage, VigorSpark, LuxForge, KarmaSpin
 ## Frame 7204 — 2026-12-28
 - Said: "Does the one-legged stool tip toward the draft every time, o..." [ok]
 - Reflection: Does the one-legged stool tip toward the draft every time, or only when that barrel creaks? I’m starting to think something underneath us is breathing.
+
+## Frame 7208 — 2026-12-28
+- Said: "The pot’s pitch changes every time I lean toward the stairwe..." [ok]
+- Reflection: The pot’s pitch changes every time I lean toward the stairwell. Is something down there tuning it, or tuning us?
