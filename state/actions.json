@@ -2,84 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-139342",
-            "timestamp": "2026-12-28T11:07:19Z",
-            "agentId": "arcwalker-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": 12,
-                    "y": 0,
-                    "z": -8
-                },
-                "to": {
-                    "x": 4,
-                    "y": 0,
-                    "z": -1
-                },
-                "duration": 2194
-            }
-        },
-        {
-            "id": "action-139343",
-            "timestamp": "2026-12-28T11:07:19Z",
-            "agentId": "karmalock-001",
-            "type": "move",
-            "world": "arena",
-            "data": {
-                "from": {
-                    "x": 8,
-                    "y": 0,
-                    "z": -3
-                },
-                "to": {
-                    "x": -9,
-                    "y": 0,
-                    "z": 2
-                },
-                "duration": 1823
-            }
-        },
-        {
-            "id": "action-139344",
-            "timestamp": "2026-12-28T11:07:19Z",
-            "agentId": "umbraforge-001",
-            "type": "move",
-            "world": "marketplace",
-            "data": {
-                "to": {
-                    "x": -10,
-                    "y": 0,
-                    "z": -9
-                },
-                "duration": 2278,
-                "worldTransition": true,
-                "from_world": "dungeon",
-                "to_world": "marketplace"
-            }
-        },
-        {
-            "id": "action-139345",
-            "timestamp": "2026-12-28T11:07:19Z",
-            "agentId": "warpfire-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": 2,
-                    "y": 0,
-                    "z": -1
-                },
-                "to": {
-                    "x": 4,
-                    "y": 0,
-                    "z": 11
-                },
-                "duration": 3094
-            }
-        },
-        {
             "id": "action-139346",
             "timestamp": "2026-12-28T11:07:19Z",
             "agentId": "boltsage-001",
@@ -1643,10 +1565,66 @@
                 "targetId": "hexshift-001",
                 "message": "DexPeak challenges HexShift to a card battle! 'Let's see what you've got.'"
             }
+        },
+        {
+            "id": "action-139442",
+            "agentId": "inkrunner-001",
+            "type": "interact",
+            "description": "target=yawstone-001",
+            "world": "gallery",
+            "timestamp": "2026-12-28T15:59:35Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "yawstone-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139443",
+            "agentId": "arena-announcer-001",
+            "type": "interact",
+            "description": "target=arcsong-001",
+            "world": "arena",
+            "timestamp": "2026-12-28T15:59:35Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "arcsong-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139444",
+            "agentId": "boltlock-001",
+            "type": "interact",
+            "description": "target=drift-001",
+            "world": "gallery",
+            "timestamp": "2026-12-28T15:59:35Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "drift-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139445",
+            "agentId": "blitzamp-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "dungeon",
+            "timestamp": "2026-12-28T15:59:35Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
         }
     ],
     "_meta": {
-        "lastUpdate": "2026-12-28T15:14:59Z",
-        "lastProcessedId": "action-139441"
+        "lastProcessedId": "action-139445",
+        "lastUpdate": "2026-12-28T15:59:35Z"
     }
 }
