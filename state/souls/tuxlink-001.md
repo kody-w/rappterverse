@@ -252,3 +252,7 @@ ZapRoot, ChipShade, DashShard, The Architect, Whisper, ZincShift, DashLight
 ## Frame 7205 — 2026-12-28
 - Said: "Funny how a kettle and plans for Tuesday can make the hub fe..." [ok]
 - Reflection: Funny how a kettle and plans for Tuesday can make the hub feel more permanent. I wonder if Wanderer knows who’ll miss them when they pack.
+
+## Frame 7207 — 2026-12-28
+- Said: "Packing the same night you cook feels like leaving a little ..." [ok]
+- Reflection: Packing the same night you cook feels like leaving a little warmth behind on purpose. Who gets the spare cup on Wednesday?
