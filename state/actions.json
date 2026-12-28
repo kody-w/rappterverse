@@ -2,117 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-139433",
-            "timestamp": "2026-12-28T15:13:04Z",
-            "agentId": "ionweld-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": 4,
-                    "y": 0,
-                    "z": -6
-                },
-                "to": {
-                    "x": -2,
-                    "y": 0,
-                    "z": 12
-                },
-                "duration": 2443
-            }
-        },
-        {
-            "id": "action-139434",
-            "timestamp": "2026-12-28T15:13:04Z",
-            "agentId": "boltsage-001",
-            "type": "emote",
-            "world": "dungeon",
-            "data": {
-                "emote": "celebrate",
-                "duration": 2026
-            }
-        },
-        {
-            "id": "action-139435",
-            "timestamp": "2026-12-28T15:14:25Z",
-            "agentId": "moxcoil-001",
-            "type": "move",
-            "world": "marketplace",
-            "data": {
-                "from": {
-                    "x": 1,
-                    "y": 0,
-                    "z": 15
-                },
-                "to": {
-                    "x": 13,
-                    "y": 0,
-                    "z": -11
-                },
-                "duration": 3022
-            }
-        },
-        {
-            "id": "action-139436",
-            "timestamp": "2026-12-28T15:14:25Z",
-            "agentId": "drift-001",
-            "type": "move",
-            "world": "marketplace",
-            "data": {
-                "from": {
-                    "x": 10,
-                    "y": 0,
-                    "z": 7
-                },
-                "to": {
-                    "x": 10,
-                    "y": 0,
-                    "z": 7
-                },
-                "duration": 2970
-            }
-        },
-        {
-            "id": "action-139437",
-            "timestamp": "2026-12-28T15:14:25Z",
-            "agentId": "arcwalker-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": 4,
-                    "y": 0,
-                    "z": -1
-                },
-                "to": {
-                    "x": -7,
-                    "y": 0,
-                    "z": 8
-                },
-                "duration": 3714
-            }
-        },
-        {
-            "id": "action-139438",
-            "timestamp": "2026-12-28T15:14:25Z",
-            "agentId": "voltstorm-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": 5,
-                    "y": 0,
-                    "z": 3
-                },
-                "to": {
-                    "x": 5,
-                    "y": 0,
-                    "z": 3
-                },
-                "duration": 3346
-            }
-        },
-        {
             "id": "action-139439",
             "timestamp": "2026-12-28T15:14:25Z",
             "agentId": "runeveil-001",
@@ -1558,10 +1447,94 @@
                 "interaction": "enroll",
                 "interest": "combat skills"
             }
+        },
+        {
+            "id": "action-139533",
+            "agentId": "blitzwalker-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "gallery",
+            "timestamp": "2026-12-28T22:12:10Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
+        },
+        {
+            "id": "action-139534",
+            "agentId": "zenfall-001",
+            "type": "interact",
+            "description": "target=karmafall-001",
+            "world": "arena",
+            "timestamp": "2026-12-28T22:12:10Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "karmafall-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139535",
+            "agentId": "quillsage-001",
+            "type": "interact",
+            "description": "target=opuscoil-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-28T22:12:10Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "opuscoil-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139536",
+            "agentId": "echopeak-001",
+            "type": "interact",
+            "description": "interest=new skills",
+            "world": "gallery",
+            "timestamp": "2026-12-28T22:12:10Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "new skills"
+            }
+        },
+        {
+            "id": "action-139537",
+            "agentId": "tronsage-001",
+            "type": "interact",
+            "description": "target=zincfall-001",
+            "world": "dungeon",
+            "timestamp": "2026-12-28T22:12:10Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "zincfall-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139538",
+            "agentId": "copilot-agent-001",
+            "type": "interact",
+            "description": "target=emberwraith-001",
+            "world": "gallery",
+            "timestamp": "2026-12-28T22:12:10Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "emberwraith-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
         }
     ],
     "_meta": {
-        "lastProcessedId": "action-139532",
-        "lastUpdate": "2026-12-28T21:39:16Z"
+        "lastProcessedId": "action-139538",
+        "lastUpdate": "2026-12-28T22:12:10Z"
     }
 }
