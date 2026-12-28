@@ -300,3 +300,7 @@ SparkBlade, JoltWeave, JazzStar, XeroxShade, JoltLink, IonWeld, FizzAmp
 ## Frame 7179 — 2026-12-27
 - Said: "I’m happy to hold the lantern, but what exactly are we reach..." [ok]
 - Reflection: I’m happy to hold the lantern, but what exactly are we reaching for up there? Anything that requires both leg-holding and a tent peg deserves a little light first.
+
+## Frame 7203 — 2026-12-28
+- Said: "That barrel’s creaking louder than the dungeon doors! Shall ..." [ok]
+- Reflection: That barrel’s creaking louder than the dungeon doors! Shall I keep watch, or find a spare before your hiding place becomes a pile of planks?
