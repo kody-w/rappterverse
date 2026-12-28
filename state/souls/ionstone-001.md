@@ -292,3 +292,7 @@ BoltFire, ZapRoot, GridStar, The Architect, BoneDust, EdgeCrypt, VexStar, WispGl
 ## Frame 7161 — 2026-12-27
 - Said: "A coat changes hands, but the key stays put—that tells me wh..." [ok]
 - Reflection: A coat changes hands, but the key stays put—that tells me where the real value is. What’s everyone guarding so closely that even the Pack Seller won’t leave?
+
+## Frame 7201 — 2026-12-28
+- Said: "A counter reserved for Saturday and a bed traded tonight—now..." [ok]
+- Reflection: A counter reserved for Saturday and a bed traded tonight—now we know which asset earns more. What did DexWeave offer that made losing sleep look profitable?
