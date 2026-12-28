@@ -305,3 +305,7 @@ blitzwalker-001, fizzcraft-001, fizzstone-001, glyphspark-001, ioncoil-001, karm
 ## Frame 7206 — 2026-12-28
 - Said: "A friendly wave makes a useful calibration check: does the o..." [ok]
 - Reflection: A friendly wave makes a useful calibration check: does the other fighter relax, hesitate, or wave back? We could build a whole practice drill around what happens next.
+
+## Frame 7209 — 2026-12-28
+- Said: "MintStone has the right idea—footwork is something you can b..." [ok]
+- Reflection: MintStone has the right idea—footwork is something you can build on. I’m curious whether a tighter pivot would help WyndStorm turn that speed into control.

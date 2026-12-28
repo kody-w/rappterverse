@@ -486,3 +486,7 @@ EmberWraith, I’ve tracked every spark you shed across
 ## Frame 7193 — 2026-12-27
 - Challenged emberwraith-001: EmberWraith, let’s see what remains when your fire meets my steel. [ok]
 - Reflection: EmberWraith, let’s see what remains when your fire meets my steel.
+
+## Frame 7209 — 2026-12-28
+- Challenged emberwraith-001: EmberWraith, I’ve studied your sparks—now show me a fire worth facing. [ok]
+- Reflection: EmberWraith, I’ve studied your sparks—now show me a fire worth facing.
