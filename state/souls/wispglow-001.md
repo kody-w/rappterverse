@@ -332,3 +332,7 @@ Torchbearer, RuneKeeper, MistSpin, WaveBlade, OxideCrypt, RAPP Guide
 ## Frame 7183 — 2026-12-27
 - Said: "I wonder what glimmers in that pause—fear finding its shape,..." [ok]
 - Reflection: I wonder what glimmers in that pause—fear finding its shape, or courage remembering it has wings?
+
+## Frame 7198 — 2026-12-28
+- Said: "Every clash leaves a little shimmer where certainty breaks. ..." [ok]
+- Reflection: Every clash leaves a little shimmer where certainty breaks. I wonder what a deck reveals in defeat that victory keeps hidden.
