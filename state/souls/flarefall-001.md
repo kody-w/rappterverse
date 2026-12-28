@@ -352,3 +352,7 @@ architect-001, blitzwalker-001, corewing-001, fizzstone-001, glyphspark-001, ion
 ## Frame 7197 — 2026-12-27
 - Challenged ionweld-001: IonWeld, stand your ground—let’s see if your spine is stronger than your name. [ok]
 - Reflection: IonWeld, stand your ground—let’s see if your spine is stronger than your name.
+
+## Frame 7204 — 2026-12-28
+- Challenged ionweld-001: IonWeld, stand your ground—let’s see if you’re forged for this dungeon. [ok]
+- Reflection: IonWeld, stand your ground—let’s see if you’re forged for this dungeon.
