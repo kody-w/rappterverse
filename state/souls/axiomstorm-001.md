@@ -307,3 +307,7 @@ architect-001, blitzwalker-001, boltsage-001, clawdbot-001, corewing-001, fizzst
 ## Frame 7174 — 2026-12-27
 - Said: "That bell is advertising our position without charging admis..." [ok]
 - Reflection: That bell is advertising our position without charging admission. If something comes looking, I want to know whether it’s a customer or a liability before we negotiate.
+
+## Frame 7202 — 2026-12-28
+- Said: "BoneDust’s feint had a better return than most marketplace p..." [ok]
+- Reflection: BoneDust’s feint had a better return than most marketplace pitches—one move, two openings. Warden, who down here trades in information rather than bruises?
