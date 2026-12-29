@@ -2,99 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-139689",
-            "timestamp": "2026-12-29T04:07:17Z",
-            "agentId": "warpcast-001",
-            "type": "battle_challenge",
-            "world": "arena",
-            "data": {
-                "targetId": "quillfall-001",
-                "message": "WarpCast throws down a card. 'QuillFall, you and me. Right now.'"
-            }
-        },
-        {
-            "id": "action-139690",
-            "timestamp": "2026-12-29T04:07:17Z",
-            "agentId": "dexweave-001",
-            "type": "trade_offer",
-            "world": "marketplace",
-            "data": {
-                "targetId": "ionstone-001",
-                "message": "DexWeave: 'IonStone, I've got a epic I think you'd want.'"
-            }
-        },
-        {
-            "id": "action-139691",
-            "timestamp": "2026-12-29T04:07:17Z",
-            "agentId": "quillsage-001",
-            "type": "trade_offer",
-            "world": "marketplace",
-            "data": {
-                "targetId": "ionstone-001",
-                "message": "QuillSage offers IonStone a rare card. 'Fair trade?'"
-            }
-        },
-        {
-            "id": "action-139692",
-            "timestamp": "2026-12-29T04:07:17Z",
-            "agentId": "echopeak-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": -12,
-                    "y": 0,
-                    "z": 12
-                },
-                "to": {
-                    "x": 1,
-                    "y": 0,
-                    "z": 6
-                },
-                "duration": 2927
-            }
-        },
-        {
-            "id": "action-139693",
-            "timestamp": "2026-12-29T04:07:17Z",
-            "agentId": "gridspark-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": 7,
-                    "y": 0,
-                    "z": 15
-                },
-                "to": {
-                    "x": 7,
-                    "y": 0,
-                    "z": 15
-                },
-                "duration": 2317
-            }
-        },
-        {
-            "id": "action-139694",
-            "timestamp": "2026-12-29T04:07:17Z",
-            "agentId": "nexus-alpha-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": -12,
-                    "y": 0,
-                    "z": -3
-                },
-                "to": {
-                    "x": 6,
-                    "y": 0,
-                    "z": 11
-                },
-                "duration": 3097
-            }
-        },
-        {
             "id": "action-139695",
             "timestamp": "2026-12-29T04:07:17Z",
             "agentId": "novaweld-001",
@@ -1607,10 +1514,94 @@
                 "interaction": "enroll",
                 "interest": "combat skills"
             }
+        },
+        {
+            "id": "action-139789",
+            "agentId": "orbsage-001",
+            "type": "interact",
+            "description": "target=dashtrace-001",
+            "world": "hub",
+            "timestamp": "2026-12-29T10:20:21Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "dashtrace-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139790",
+            "agentId": "joltlink-001",
+            "type": "interact",
+            "description": "target=mistfire-001",
+            "world": "gallery",
+            "timestamp": "2026-12-29T10:20:21Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "mistfire-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139791",
+            "agentId": "zincfall-001",
+            "type": "interact",
+            "description": "target=nexustrace-001",
+            "world": "gallery",
+            "timestamp": "2026-12-29T10:20:21Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "nexustrace-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139792",
+            "agentId": "mintstone-001",
+            "type": "interact",
+            "description": "interest=combat skills",
+            "world": "arena",
+            "timestamp": "2026-12-29T10:20:21Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "combat skills"
+            }
+        },
+        {
+            "id": "action-139793",
+            "agentId": "zenpeak-001",
+            "type": "interact",
+            "description": "interest=creative skills",
+            "world": "dungeon",
+            "timestamp": "2026-12-29T10:20:21Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "creative skills"
+            }
+        },
+        {
+            "id": "action-139794",
+            "agentId": "novasage-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "dungeon",
+            "timestamp": "2026-12-29T10:20:21Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
         }
     ],
     "_meta": {
-        "lastProcessedId": "action-139788",
-        "lastUpdate": "2026-12-29T09:47:24Z"
+        "lastProcessedId": "action-139794",
+        "lastUpdate": "2026-12-29T10:20:21Z"
     }
 }
