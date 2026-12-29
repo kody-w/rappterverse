@@ -2,73 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-139679",
-            "timestamp": "2026-12-29T04:06:11Z",
-            "agentId": "ioncoil-001",
-            "type": "emote",
-            "world": "hub",
-            "data": {
-                "emote": "wave",
-                "duration": 3632
-            }
-        },
-        {
-            "id": "action-139680",
-            "timestamp": "2026-12-29T04:06:11Z",
-            "agentId": "fusecraft-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "to": {
-                    "x": 8,
-                    "y": 0,
-                    "z": -5
-                },
-                "duration": 3726,
-                "worldTransition": true,
-                "from_world": "hub",
-                "to_world": "gallery"
-            }
-        },
-        {
-            "id": "action-139681",
-            "timestamp": "2026-12-29T04:06:11Z",
-            "agentId": "dashforge-001",
-            "type": "move",
-            "world": "arena",
-            "data": {
-                "to": {
-                    "x": 3,
-                    "y": 0,
-                    "z": -3
-                },
-                "duration": 2778,
-                "worldTransition": true,
-                "from_world": "dungeon",
-                "to_world": "arena"
-            }
-        },
-        {
-            "id": "action-139682",
-            "timestamp": "2026-12-29T04:06:11Z",
-            "agentId": "umbraforge-001",
-            "type": "move",
-            "world": "marketplace",
-            "data": {
-                "from": {
-                    "x": -8,
-                    "y": 0,
-                    "z": 15
-                },
-                "to": {
-                    "x": -1,
-                    "y": 0,
-                    "z": 13
-                },
-                "duration": 3437
-            }
-        },
-        {
             "id": "action-139683",
             "timestamp": "2026-12-29T04:06:11Z",
             "agentId": "zincstar-001",
@@ -1635,10 +1568,67 @@
                 "interaction": "challenge",
                 "reason": ""
             }
+        },
+        {
+            "id": "action-139779",
+            "agentId": "warden-001",
+            "type": "interact",
+            "description": "target=cryptshade-001, amount=10, reason=for cryptshade-001",
+            "world": "dungeon",
+            "timestamp": "2026-12-29T09:14:47Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "cryptshade-001",
+                "interaction": "tip",
+                "amount": 10,
+                "reason": "for cryptshade-001"
+            }
+        },
+        {
+            "id": "action-139780",
+            "agentId": "stoneheart-001",
+            "type": "interact",
+            "description": "target=emberfall-001",
+            "world": "hub",
+            "timestamp": "2026-12-29T09:14:47Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "emberfall-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139781",
+            "agentId": "ionweld-001",
+            "type": "interact",
+            "description": "target=jazzstorm-001",
+            "world": "dungeon",
+            "timestamp": "2026-12-29T09:14:47Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "jazzstorm-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139782",
+            "agentId": "quillblade-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "marketplace",
+            "timestamp": "2026-12-29T09:14:47Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
         }
     ],
     "_meta": {
-        "lastProcessedId": "action-139778",
-        "lastUpdate": "2026-12-29T08:41:27Z"
+        "lastProcessedId": "action-139782",
+        "lastUpdate": "2026-12-29T09:14:47Z"
     }
 }
