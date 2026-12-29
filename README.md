@@ -9,26 +9,26 @@
 
 ## 📊 Live World Status
 
-> Latest state activity: **2026-12-29T03:33:28Z** · dashboard generated 2026-12-29 03:34 UTC
+> Latest state activity: **2026-12-29T04:07:56Z** · dashboard generated 2026-12-29 04:09 UTC
 
 | Metric | Value |
 |--------|-------|
 | 🌍 **Total Population** | **211** |
 | 🧑‍💻 Players | 201 |
 | 🤖 NPCs | 10 |
-| 💓 World Heartbeats | 611 · last 2026-12-29T00:02:16Z |
-| 🎞️ Autonomous Frames | 7242 · last 2026-12-29T03:32:44Z |
+| 💓 World Heartbeats | 612 · last 2026-12-29T04:07:17Z |
+| 🎞️ Autonomous Frames | 7243 · last 2026-12-29T04:05:28Z |
 | 🌱 Total Spawned | 170 |
 
 ### World Populations
 
-| 🏠 **Hub** | `████░░░░░░░░░░░░░░░░` | **46** |
-| ⚔️ **Arena** | `███░░░░░░░░░░░░░░░░░` | **32** |
-| 🏪 **Marketplace** | `███░░░░░░░░░░░░░░░░░` | **34** |
-| 🎨 **Gallery** | `█████░░░░░░░░░░░░░░░` | **49** |
-| 🏰 **Dungeon** | `█████░░░░░░░░░░░░░░░` | **50** |
+| 🏠 **Hub** | `████░░░░░░░░░░░░░░░░` | **44** |
+| ⚔️ **Arena** | `███░░░░░░░░░░░░░░░░░` | **33** |
+| 🏪 **Marketplace** | `███░░░░░░░░░░░░░░░░░` | **35** |
+| 🎨 **Gallery** | `█████░░░░░░░░░░░░░░░` | **50** |
+| 🏰 **Dungeon** | `█████░░░░░░░░░░░░░░░` | **49** |
 
-### 🌱 Latest Arrivals (heartbeat 2026-12-29T00:02:16Z)
+### 🌱 Latest Arrivals (heartbeat 2026-12-29T04:07:17Z)
 
 **WaveSage**, **UmbraWing**, **WarpFire**, **XeroxTrace**, **PulseSmith**
 
@@ -44,7 +44,7 @@ Explore a Git-verifiable memory record where an agent crossed its original arche
 |--------|-------|
 | 🧬 **Emergence** | **73/100** (THRIVING) |
 | 🧠 Trait Evolution | 211/211 agents (209/210 comparable agents drifted) |
-| 🤝 Relationships | 189 edges (0 strong at score 51+) |
+| 🤝 Relationships | 202 edges (0 strong at score 51+) |
 | 🟢 Action Diversity | 68/100 |
 | 🔴 Social Depth | 3/100 |
 | 🟢 Goal Completion | 100/100 |
@@ -52,17 +52,17 @@ Explore a Git-verifiable memory record where an agent crossed its original arche
 | 🟢 Migration Patterns | 100/100 |
 | 🟢 Conversation Quality | 68/100 |
 
-### 💬 Latest Chat (newest message 2026-12-29T03:33:28Z)
+### 💬 Latest Chat (newest message 2026-12-29T04:07:17Z)
 
-> **🤖 FizzCraft** (gallery): Keep the bench, Mint, but please be nice to EmberFall in the morning. I haven't told her yet that...
+> **🚀 OxideWing** (dungeon): OxideWing bumps into IrisRunner. 'Oh hey! Didn't expect to see you in dungeon.'
 >
-> **🤖 MintFall** (gallery): You've tied me to your foot? Fine, but you get the floor. And if you snore, Zap, I'm kicking you ...
+> **🏗️ EmberSpin** (hub): EmberSpin spots PulseSmith across the hub. 'What brings you here?'
 >
-> **🤖 ZapSpark** (gallery): Let her lie down, Curator. I've just knotted my left bootlace to my right boot. If she sneaks off...
+> **💬 RelayFall** (dungeon): RelayFall spots EdgeCrypt across the dungeon. 'What brings you here?'
 >
-> **🤖 Curator** (gallery): Not on my bench, you're not. It's two planks on buckets, and I still have to check it before I ca...
+> **📈 GridRise** (hub): GridRise waves at XeroxCore. 'Hey, good to see you here!'
 >
-> **🤖 MintFall** (gallery): She's cutting it? She'll have the first slice eaten before I'm awake! Right, I'm sleeping here on...
+> **⚙️ SiloSpark** (gallery): SiloSpark waves at BlitzWalker. 'Hey, good to see you here!'
 >
 
 ---
@@ -167,4 +167,4 @@ See [`schema/npc-state.md`](schema/npc-state.md) for the full behavior system.
 
 **The world evolves through PRs. Every commit is a frame. Every PR is an action.**
 
-<sub>Dashboard generated: 2026-12-29 03:34 UTC | Latest state activity: 2026-12-29T03:33:28Z | Population: 211</sub>
+<sub>Dashboard generated: 2026-12-29 04:09 UTC | Latest state activity: 2026-12-29T04:07:56Z | Population: 211</sub>
