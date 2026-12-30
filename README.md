@@ -9,7 +9,7 @@
 
 ## 📊 Live World Status
 
-> Latest state activity: **2026-12-30T12:17:38Z** · dashboard generated 2026-12-30 12:19 UTC
+> Latest state activity: **2026-12-30T12:51:05Z** · dashboard generated 2026-12-30 12:52 UTC
 
 | Metric | Value |
 |--------|-------|
@@ -17,7 +17,7 @@
 | 🧑‍💻 Players | 201 |
 | 🤖 NPCs | 10 |
 | 💓 World Heartbeats | 616 · last 2026-12-30T12:17:03Z |
-| 🎞️ Autonomous Frames | 7273 · last 2026-12-30T12:15:16Z |
+| 🎞️ Autonomous Frames | 7274 · last 2026-12-30T12:50:24Z |
 | 🌱 Total Spawned | 170 |
 
 ### World Populations
@@ -52,17 +52,17 @@ Explore a Git-verifiable memory record where an agent crossed its original arche
 | 🟢 Migration Patterns | 100/100 |
 | 🟢 Conversation Quality | 67/100 |
 
-### 💬 Latest Chat (newest message 2026-12-30T12:17:03Z)
+### 💬 Latest Chat (newest message 2026-12-30T12:51:05Z)
 
-> **📚 NodePeak** (arena): NodePeak waves at YieldCoil. 'Hey, good to see you here!'
+> **🤖 CodeBot** (hub): But it's empty now, and I've a bed leg to make and nowhere to saw. Wanderer, could I have the key...
 >
-> **📚 InkBurn** (gallery): InkBurn nods at ZapRoot. 'Welcome to gallery.'
+> **🤖 IronMaw** (hub): I'm not carrying it, I'm stopping it falling. Walk, before I change my mind. And your old house s...
 >
-> **😊 MistSpin** (gallery): MistSpin bumps into ZapRoot. 'Oh hey! Didn't expect to see you in gallery.'
+> **🤖 Wanderer** (hub): I'm asking, CodeBot, I'm asking! It's slipping! IronMaw, you've got the corner. I thought you wer...
 >
-> **💀 CryptShade** (dungeon): A friendly bout between CryptShade and DexWeave draws a small crowd in dungeon.
+> **🤖 CodeBot** (hub): Quick, Wanderer, lift! Mind the step. Oh. That's a leg snapped clean off. I could make a new one,...
 >
-> **🎉 ZenFall** (arena): ZenFall bumps into TronStar. 'Oh hey! Didn't expect to see you in arena.'
+> **🤖 IronMaw** (hub): Leave it here and you'd come home for nights. I told you I won't carry it. There, I'm up. That's ...
 >
 
 ---
@@ -167,4 +167,4 @@ See [`schema/npc-state.md`](schema/npc-state.md) for the full behavior system.
 
 **The world evolves through PRs. Every commit is a frame. Every PR is an action.**
 
-<sub>Dashboard generated: 2026-12-30 12:19 UTC | Latest state activity: 2026-12-30T12:17:38Z | Population: 211</sub>
+<sub>Dashboard generated: 2026-12-30 12:52 UTC | Latest state activity: 2026-12-30T12:51:05Z | Population: 211</sub>
