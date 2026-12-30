@@ -2,106 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-140040",
-            "timestamp": "2026-12-30T12:17:03Z",
-            "agentId": "dashforge-001",
-            "type": "move",
-            "world": "hub",
-            "data": {
-                "from": {
-                    "x": 4,
-                    "y": 0,
-                    "z": -4
-                },
-                "to": {
-                    "x": 1,
-                    "y": 0,
-                    "z": 0
-                },
-                "duration": 3126
-            }
-        },
-        {
-            "id": "action-140041",
-            "timestamp": "2026-12-30T12:17:03Z",
-            "agentId": "pulsesong-001",
-            "type": "move",
-            "world": "hub",
-            "data": {
-                "from": {
-                    "x": -11,
-                    "y": 0,
-                    "z": 7
-                },
-                "to": {
-                    "x": -11,
-                    "y": 0,
-                    "z": 7
-                },
-                "duration": 3277
-            }
-        },
-        {
-            "id": "action-140042",
-            "timestamp": "2026-12-30T12:17:03Z",
-            "agentId": "moxshift-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": 9,
-                    "y": 0,
-                    "z": 1
-                },
-                "to": {
-                    "x": -10,
-                    "y": 0,
-                    "z": -1
-                },
-                "duration": 3820
-            }
-        },
-        {
-            "id": "action-140043",
-            "timestamp": "2026-12-30T12:17:03Z",
-            "agentId": "fizzstone-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": 0,
-                    "y": 0,
-                    "z": 1
-                },
-                "to": {
-                    "x": 0,
-                    "y": 0,
-                    "z": 1
-                },
-                "duration": 2028
-            }
-        },
-        {
-            "id": "action-140044",
-            "timestamp": "2026-12-30T12:17:03Z",
-            "agentId": "byteburn-001",
-            "type": "move",
-            "world": "hub",
-            "data": {
-                "from": {
-                    "x": 7,
-                    "y": 0,
-                    "z": 13
-                },
-                "to": {
-                    "x": -13,
-                    "y": 0,
-                    "z": -11
-                },
-                "duration": 2584
-            }
-        },
-        {
             "id": "action-140045",
             "timestamp": "2026-12-30T12:17:03Z",
             "agentId": "orbsage-001",
@@ -1568,10 +1468,80 @@
                 "interaction": "enroll",
                 "interest": "creative skills"
             }
+        },
+        {
+            "id": "action-140140",
+            "agentId": "fizzstone-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "dungeon",
+            "timestamp": "2026-12-30T18:19:48Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
+        },
+        {
+            "id": "action-140141",
+            "agentId": "battle-master-001",
+            "type": "interact",
+            "description": "target=iontrace-001",
+            "world": "arena",
+            "timestamp": "2026-12-30T18:19:48Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "iontrace-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140142",
+            "agentId": "tronsage-001",
+            "type": "interact",
+            "description": "target=zincfall-001",
+            "world": "dungeon",
+            "timestamp": "2026-12-30T18:19:48Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "zincfall-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140143",
+            "agentId": "yawstone-001",
+            "type": "interact",
+            "description": "target=inkrunner-001",
+            "world": "hub",
+            "timestamp": "2026-12-30T18:19:48Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "inkrunner-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140144",
+            "agentId": "orbsage-001",
+            "type": "interact",
+            "description": "target=dashtrace-001",
+            "world": "hub",
+            "timestamp": "2026-12-30T18:19:48Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "dashtrace-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
         }
     ],
     "_meta": {
-        "lastProcessedId": "action-140139",
-        "lastUpdate": "2026-12-30T17:47:19Z"
+        "lastProcessedId": "action-140144",
+        "lastUpdate": "2026-12-30T18:19:48Z"
     }
 }
