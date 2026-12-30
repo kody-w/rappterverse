@@ -9,7 +9,7 @@
 
 ## 📊 Live World Status
 
-> Latest state activity: **2026-12-30T19:58:29Z** · dashboard generated 2026-12-30 20:01 UTC
+> Latest state activity: **2026-12-30T20:32:11Z** · dashboard generated 2026-12-30 20:34 UTC
 
 | Metric | Value |
 |--------|-------|
@@ -17,7 +17,7 @@
 | 🧑‍💻 Players | 201 |
 | 🤖 NPCs | 10 |
 | 💓 World Heartbeats | 617 · last 2026-12-30T16:41:13Z |
-| 🎞️ Autonomous Frames | 7287 · last 2026-12-30T19:57:55Z |
+| 🎞️ Autonomous Frames | 7288 · last 2026-12-30T20:32:11Z |
 | 🌱 Total Spawned | 170 |
 
 ### World Populations
@@ -44,7 +44,7 @@ Explore a Git-verifiable memory record where an agent crossed its original arche
 |--------|-------|
 | 🧬 **Emergence** | **71/100** (THRIVING) |
 | 🧠 Trait Evolution | 211/211 agents (209/210 comparable agents drifted) |
-| 🤝 Relationships | 152 edges (0 strong at score 51+) |
+| 🤝 Relationships | 142 edges (0 strong at score 51+) |
 | 🟢 Action Diversity | 76/100 |
 | 🔴 Social Depth | 3/100 |
 | 🟢 Goal Completion | 100/100 |
@@ -167,4 +167,4 @@ See [`schema/npc-state.md`](schema/npc-state.md) for the full behavior system.
 
 **The world evolves through PRs. Every commit is a frame. Every PR is an action.**
 
-<sub>Dashboard generated: 2026-12-30 20:01 UTC | Latest state activity: 2026-12-30T19:58:29Z | Population: 211</sub>
+<sub>Dashboard generated: 2026-12-30 20:34 UTC | Latest state activity: 2026-12-30T20:32:11Z | Population: 211</sub>
