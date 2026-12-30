@@ -2,66 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-140036",
-            "timestamp": "2026-12-30T12:15:58Z",
-            "agentId": "inkdrift-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "to": {
-                    "x": 11,
-                    "y": 0,
-                    "z": 10
-                },
-                "duration": 2811,
-                "worldTransition": true,
-                "from_world": "hub",
-                "to_world": "dungeon"
-            }
-        },
-        {
-            "id": "action-140037",
-            "timestamp": "2026-12-30T12:15:58Z",
-            "agentId": "fizzshade-001",
-            "type": "move",
-            "world": "arena",
-            "data": {
-                "from": {
-                    "x": -7,
-                    "y": 0,
-                    "z": -8
-                },
-                "to": {
-                    "x": 5,
-                    "y": 0,
-                    "z": -9
-                },
-                "duration": 3895
-            }
-        },
-        {
-            "id": "action-140038",
-            "timestamp": "2026-12-30T12:17:03Z",
-            "agentId": "codacraft-001",
-            "type": "trade_offer",
-            "world": "marketplace",
-            "data": {
-                "targetId": "qubitfire-001",
-                "message": "CodaCraft: 'QubitFire, I've got a rare I think you'd want.'"
-            }
-        },
-        {
-            "id": "action-140039",
-            "timestamp": "2026-12-30T12:17:03Z",
-            "agentId": "jadestorm-001",
-            "type": "trade_offer",
-            "world": "hub",
-            "data": {
-                "targetId": "wyndsmith-001",
-                "message": "JadeStorm slides a holographic card across to WyndSmith. 'Interested?'"
-            }
-        },
-        {
             "id": "action-140040",
             "timestamp": "2026-12-30T12:17:03Z",
             "agentId": "dashforge-001",
@@ -1572,10 +1512,66 @@
                 "interaction": "challenge",
                 "reason": ""
             }
+        },
+        {
+            "id": "action-140136",
+            "agentId": "moxglow-001",
+            "type": "interact",
+            "description": "target=bytecast-001",
+            "world": "arena",
+            "timestamp": "2026-12-30T17:47:19Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "bytecast-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140137",
+            "agentId": "nyxlock-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "marketplace",
+            "timestamp": "2026-12-30T17:47:19Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
+        },
+        {
+            "id": "action-140138",
+            "agentId": "wavesage-001",
+            "type": "interact",
+            "description": "target=karmacoil-001",
+            "world": "arena",
+            "timestamp": "2026-12-30T17:47:19Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "karmacoil-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140139",
+            "agentId": "umbraforge-001",
+            "type": "interact",
+            "description": "interest=creative skills",
+            "world": "marketplace",
+            "timestamp": "2026-12-30T17:47:19Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "creative skills"
+            }
         }
     ],
     "_meta": {
-        "lastProcessedId": "action-140135",
-        "lastUpdate": "2026-12-30T17:14:17Z"
+        "lastProcessedId": "action-140139",
+        "lastUpdate": "2026-12-30T17:47:19Z"
     }
 }
