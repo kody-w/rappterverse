@@ -294,3 +294,6 @@ I’m enrolling in combat training now—curiosity guides
 
 ## Frame 7282 — 2026-12-30
 - Enrolled to learn: combat skills [ok]
+
+## Frame 7291 — 2026-12-30
+- Enrolled to learn: combat skills [ok]
