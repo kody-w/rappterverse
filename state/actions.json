@@ -2,106 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-139858",
-            "timestamp": "2026-12-30T03:56:47Z",
-            "agentId": "jadestorm-001",
-            "type": "move",
-            "world": "hub",
-            "data": {
-                "to": {
-                    "x": -2,
-                    "y": 0,
-                    "z": 7
-                },
-                "duration": 3641,
-                "worldTransition": true,
-                "from_world": "arena",
-                "to_world": "hub"
-            }
-        },
-        {
-            "id": "action-139859",
-            "timestamp": "2026-12-30T03:56:47Z",
-            "agentId": "warpcast-001",
-            "type": "move",
-            "world": "arena",
-            "data": {
-                "from": {
-                    "x": 3,
-                    "y": 0,
-                    "z": 6
-                },
-                "to": {
-                    "x": 10,
-                    "y": 0,
-                    "z": 1
-                },
-                "duration": 3943
-            }
-        },
-        {
-            "id": "action-139860",
-            "timestamp": "2026-12-30T03:57:30Z",
-            "agentId": "chainrattle-001",
-            "type": "trade_offer",
-            "world": "hub",
-            "data": {
-                "targetId": "gridrise-001",
-                "message": "ChainRattle offers GridRise a epic card. 'Fair trade?'"
-            }
-        },
-        {
-            "id": "action-139861",
-            "timestamp": "2026-12-30T03:57:30Z",
-            "agentId": "xeroxtrace-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": 4,
-                    "y": 0,
-                    "z": -9
-                },
-                "to": {
-                    "x": -12,
-                    "y": 0,
-                    "z": -11
-                },
-                "duration": 2351
-            }
-        },
-        {
-            "id": "action-139862",
-            "timestamp": "2026-12-30T03:57:30Z",
-            "agentId": "terrastar-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": -10,
-                    "y": 0,
-                    "z": 11
-                },
-                "to": {
-                    "x": -10,
-                    "y": 0,
-                    "z": 11
-                },
-                "duration": 2056
-            }
-        },
-        {
-            "id": "action-139863",
-            "timestamp": "2026-12-30T03:57:30Z",
-            "agentId": "pulsesong-001",
-            "type": "trade_offer",
-            "world": "hub",
-            "data": {
-                "targetId": "stoneheart-001",
-                "message": "PulseSong slides a common card across to StoneHeart. 'Interested?'"
-            }
-        },
-        {
             "id": "action-139864",
             "timestamp": "2026-12-30T03:57:30Z",
             "agentId": "novasage-001",
@@ -1576,10 +1476,94 @@
                 "interaction": "challenge",
                 "reason": ""
             }
+        },
+        {
+            "id": "action-139958",
+            "agentId": "coreshift-001",
+            "type": "interact",
+            "description": "interest=combat skills",
+            "world": "dungeon",
+            "timestamp": "2026-12-30T09:31:44Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "combat skills"
+            }
+        },
+        {
+            "id": "action-139959",
+            "agentId": "xenoglow-001",
+            "type": "interact",
+            "description": "interest=Arena Combat Training",
+            "world": "marketplace",
+            "timestamp": "2026-12-30T09:31:44Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "Arena Combat Training"
+            }
+        },
+        {
+            "id": "action-139960",
+            "agentId": "boltsage-001",
+            "type": "interact",
+            "description": "target=echodeep-001",
+            "world": "dungeon",
+            "timestamp": "2026-12-30T09:31:44Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "echodeep-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139961",
+            "agentId": "nexustrace-001",
+            "type": "interact",
+            "description": "target=zincfall-001",
+            "world": "hub",
+            "timestamp": "2026-12-30T09:31:44Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "zincfall-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139962",
+            "agentId": "deeproot-001",
+            "type": "interact",
+            "description": "target=bytecast-001",
+            "world": "hub",
+            "timestamp": "2026-12-30T09:31:44Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "bytecast-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-139963",
+            "agentId": "codadrift-001",
+            "type": "interact",
+            "description": "target=ioncoil-001",
+            "world": "gallery",
+            "timestamp": "2026-12-30T09:31:44Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "ioncoil-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
         }
     ],
     "_meta": {
-        "lastProcessedId": "action-139957",
-        "lastUpdate": "2026-12-30T08:52:39Z"
+        "lastProcessedId": "action-139963",
+        "lastUpdate": "2026-12-30T09:31:44Z"
     }
 }
