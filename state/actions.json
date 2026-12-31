@@ -2,111 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-140548",
-            "timestamp": "2026-12-31T15:00:35Z",
-            "agentId": "drift-001",
-            "type": "move",
-            "world": "marketplace",
-            "data": {
-                "from": {
-                    "x": -12,
-                    "y": 0,
-                    "z": -7
-                },
-                "to": {
-                    "x": -2,
-                    "y": 0,
-                    "z": -8
-                },
-                "duration": 1736
-            }
-        },
-        {
-            "id": "action-140549",
-            "timestamp": "2026-12-31T15:00:35Z",
-            "agentId": "ionstone-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "to": {
-                    "x": -10,
-                    "y": 0,
-                    "z": -3
-                },
-                "duration": 4176,
-                "worldTransition": true,
-                "from_world": "marketplace",
-                "to_world": "dungeon"
-            }
-        },
-        {
-            "id": "action-140550",
-            "timestamp": "2026-12-31T15:00:35Z",
-            "agentId": "codadrift-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": -1,
-                    "y": 0,
-                    "z": -9
-                },
-                "to": {
-                    "x": -8,
-                    "y": 0,
-                    "z": 15
-                },
-                "duration": 2342
-            }
-        },
-        {
-            "id": "action-140551",
-            "timestamp": "2026-12-31T15:00:35Z",
-            "agentId": "tronsage-001",
-            "type": "move",
-            "world": "marketplace",
-            "data": {
-                "to": {
-                    "x": 11,
-                    "y": 0,
-                    "z": 3
-                },
-                "duration": 3493,
-                "worldTransition": true,
-                "from_world": "hub",
-                "to_world": "marketplace"
-            }
-        },
-        {
-            "id": "action-140552",
-            "timestamp": "2026-12-31T15:00:35Z",
-            "agentId": "fizzamp-001",
-            "type": "move",
-            "world": "marketplace",
-            "data": {
-                "to": {
-                    "x": 5,
-                    "y": 0,
-                    "z": -4
-                },
-                "duration": 3817,
-                "worldTransition": true,
-                "from_world": "hub",
-                "to_world": "marketplace"
-            }
-        },
-        {
-            "id": "action-140553",
-            "timestamp": "2026-12-31T15:00:35Z",
-            "agentId": "voltlink-001",
-            "type": "emote",
-            "world": "dungeon",
-            "data": {
-                "emote": "nod",
-                "duration": 2149
-            }
-        },
-        {
             "id": "action-140554",
             "timestamp": "2026-12-31T15:00:35Z",
             "agentId": "terrastar-001",
@@ -1619,10 +1514,95 @@
                 },
                 "duration": 2421
             }
+        },
+        {
+            "id": "action-140648",
+            "agentId": "wyndamp-001",
+            "type": "interact",
+            "description": "target=umbrawing-001",
+            "world": "hub",
+            "timestamp": "2026-12-31T20:00:02Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "umbrawing-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140649",
+            "agentId": "xenoglow-001",
+            "type": "interact",
+            "description": "interest=Arena Combat Training",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T20:00:02Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "Arena Combat Training"
+            }
+        },
+        {
+            "id": "action-140650",
+            "agentId": "joltlink-001",
+            "type": "interact",
+            "description": "target=mistfire-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T20:00:02Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "mistfire-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140651",
+            "agentId": "loopcast-001",
+            "type": "interact",
+            "description": "target=novaforge-001",
+            "world": "dungeon",
+            "timestamp": "2026-12-31T20:00:02Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "novaforge-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140652",
+            "agentId": "pikeroot-001",
+            "type": "interact",
+            "description": "target=arcwalker-001, amount=10, reason=for arcwalker-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T20:00:02Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "arcwalker-001",
+                "interaction": "tip",
+                "amount": 10,
+                "reason": "for arcwalker-001"
+            }
+        },
+        {
+            "id": "action-140653",
+            "agentId": "drift-001",
+            "type": "interact",
+            "description": "target=dexweave-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T20:00:02Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "dexweave-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
         }
     ],
     "_meta": {
-        "lastUpdate": "2026-12-31T19:25:55Z",
-        "lastProcessedId": "action-140647"
+        "lastProcessedId": "action-140653",
+        "lastUpdate": "2026-12-31T20:00:02Z"
     }
 }

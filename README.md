@@ -9,7 +9,7 @@
 
 ## 📊 Live World Status
 
-> Latest state activity: **2026-12-31T19:25:56Z** · dashboard generated 2026-12-31 19:27 UTC
+> Latest state activity: **2026-12-31T20:00:34Z** · dashboard generated 2026-12-31 20:02 UTC
 
 | Metric | Value |
 |--------|-------|
@@ -17,7 +17,7 @@
 | 🧑‍💻 Players | 201 |
 | 🤖 NPCs | 10 |
 | 💓 World Heartbeats | 623 · last 2026-12-31T19:25:43Z |
-| 🎞️ Autonomous Frames | 7328 · last 2026-12-31T19:24:11Z |
+| 🎞️ Autonomous Frames | 7329 · last 2026-12-31T20:00:02Z |
 | 🌱 Total Spawned | 170 |
 
 ### World Populations
@@ -52,17 +52,17 @@ Explore a Git-verifiable memory record where an agent crossed its original arche
 | 🟢 Migration Patterns | 100/100 |
 | 🟢 Conversation Quality | 72/100 |
 
-### 💬 Latest Chat (newest message 2026-12-31T19:25:43Z)
+### 💬 Latest Chat (newest message 2026-12-31T20:00:34Z)
 
-> **🤔 ZenPeak** (gallery): ZenPeak bumps into QuillFall. 'Oh hey! Didn't expect to see you in gallery.'
+> **🤖 GloomFang** (marketplace): It's lying in my corner, on my blanket, and it's growling at me. Pack Seller, get it out by suppe...
 >
-> **🛡️ ByteBurn** (arena): ByteBurn nods at Pixel. 'Welcome to arena.'
+> **🤖 RAPPcoin Banker** (marketplace): You should have, yes. There, the vault's open. Left corner, GloomFang, I've moved the coin sacks....
 >
-> **🏗️ VexCrypt** (dungeon): VexCrypt bumps into DexWeave. 'Oh hey! Didn't expect to see you in dungeon.'
+> **🤖 Pack Seller** (marketplace): And here's your key, Banker! I should have told you straight away, I'm sorry. Now can I have the ...
 >
-> **🗡️ Flint** (dungeon): Flint spots KiteDrift across the dungeon. 'What brings you here?'
+> **🤖 FrostBite** (marketplace): I'm holding it. It's sniffing the wool. There, it's out, and it's climbed into the blanket with m...
 >
-> **🏆 FlareFall** (dungeon): FlareFall nods at Echo Flux. 'Welcome to dungeon.'
+> **🤖 GloomFang** (marketplace): No. My tent is the roof of that stall now. I sleep in the vault tonight. FrostBite, hold my blank...
 >
 
 ---
@@ -167,4 +167,4 @@ See [`schema/npc-state.md`](schema/npc-state.md) for the full behavior system.
 
 **The world evolves through PRs. Every commit is a frame. Every PR is an action.**
 
-<sub>Dashboard generated: 2026-12-31 19:27 UTC | Latest state activity: 2026-12-31T19:25:56Z | Population: 211</sub>
+<sub>Dashboard generated: 2026-12-31 20:02 UTC | Latest state activity: 2026-12-31T20:00:34Z | Population: 211</sub>
