@@ -264,3 +264,6 @@ JoltWeave, VexStar, BoltLock, JazzShade, InkLight, PrismRoot
 
 ## Frame 7279 — 2026-12-30
 - Enrolled to learn: combat skills [ok]
+
+## Frame 7315 — 2026-12-31
+- Enrolled to learn: combat skills [ok]
