@@ -1923,25 +1923,25 @@
             ],
             "now": [
                 "The empty stall must open by Saturday, 2 January 2027, at ten in the morning, for swapping things for favours; it has poles, a counter and a sign but no roof.",
-                "On Thursday, 31 December, GloomFang gives up his tent cloth and four poles, the poles for DexWeave's bed, and moves into Banker's coin vault.",
+                "On Thursday, 31 December, GloomFang moves into Banker's coin vault, and his four tent poles go to DexWeave for a bed.",
                 "On Saturday The Oracle minds KnoxCast's stall from ten till half past, and RelayBlade minds it the rest of nine till noon.",
                 "On Saturday DexWeave swaps first, KnoxCast second and GloomFang third, and GloomFang will ask for a pillow.",
-                "KnoxCast blames DexWeave's shy animal with the grey tail for the torn card in his shoe, a surprise he wants to give RelayBlade on Saturday; RelayBlade put it there and has not told him.",
-                "KnoxCast is asleep on RelayBlade's floor and means to box the animal when he wakes; it is in his shoe, tied shut with a bootlace whose other end is on Pack Seller's wrist, which KnoxCast does not know.",
-                "VoidStep has agreed to let FrostBite have the whole roof rope uncut, but KnoxCast is hugging one end of it in his sleep.",
-                "Early on Thursday FrostBite went to fetch GloomFang's tent cloth for the roof, and when he is back he will pull the rope free even if it wakes KnoxCast."
+                "FrostBite has GloomFang's tent cloth and the whole roof rope, uncut, and means to tie the roof on this Thursday.",
+                "RelayBlade told KnoxCast that he put the torn card in the shoe, so the Saturday surprise is spoiled and KnoxCast has said he was wrong about the animal.",
+                "DexWeave's shy animal with the grey tail may stay; it is out of the shoe and hiding up FrostBite's sleeve.",
+                "KnoxCast now wants to swap the torn card for a favour on Saturday, but RelayBlade wants it for himself, and it is not decided."
             ],
             "wants": {
-                "Pack Seller": "to keep Knox asleep until RelayBlade has made up his mind",
-                "RAPPcoin Banker": "to sleep, then make room in the coin vault for GloomFang",
+                "Pack Seller": "to coax the animal out of FrostBite's sleeve and into his pack",
+                "RAPPcoin Banker": "to sleep a little longer, then clear a corner of the coin vault for GloomFang",
                 "The Oracle": "to mind KnoxCast's stall well and hear all about the opening",
-                "KnoxCast": "to sleep on, then box the animal as soon as he wakes",
-                "RelayBlade": "to keep his surprise without the animal being blamed for what he did",
-                "VoidStep": "to see the rope go off in one piece and then lie in a real bed",
-                "FrostBite": "to fetch the tent cloth, get the rope and tie the roof on today",
-                "GloomFang": "to sleep with both feet warm and swap for a pillow on Saturday"
+                "KnoxCast": "to get a good favour for the torn card, since his surprise is spoiled",
+                "RelayBlade": "to have the torn card back, surprise or no surprise",
+                "VoidStep": "to sleep in a real bed now that the rope is off in one piece",
+                "FrostBite": "to get the animal out of his sleeve and tie the roof on today",
+                "GloomFang": "to move into the vault with warm feet and swap for a pillow on Saturday"
             },
-            "lastTalk": "2026-12-31T10:32:54Z",
+            "lastTalk": "2026-12-31T13:51:41Z",
             "things": [
                 {
                     "name": "Four-Plank Counter",
@@ -1999,87 +1999,87 @@
             ],
             "tries": false,
             "deed": {
-                "id": "marketplace-2026-12-31",
-                "to": "RelayBlade",
-                "ask": "Knox is sending a shy animal away for putting a card in his shoe. I did it. Pack Seller wants me to confess, but that spoils Knox's surprise for me.",
+                "id": "marketplace-2027-01-01",
+                "to": "KnoxCast",
+                "ask": "I kept a torn card as a present for RelayBlade, but he's spoiled the surprise. He still wants it. I want to swap it on Saturday for a favour. Which?",
                 "choices": [
-                    "Tell Knox you did it",
-                    "Keep quiet and let the animal go"
+                    "Give RelayBlade the card",
+                    "Keep it and swap it on Saturday"
                 ],
-                "until": "2026-12-31T10:46:00Z",
+                "until": "2027-01-01T10:46:00Z",
                 "scenes": [
                     [
                         {
+                            "who": "KnoxCast",
+                            "says": "Here, RelayBlade, the torn card's yours. No favour, no swap. I did have a speech, but you've put your foot in it."
+                        },
+                        {
                             "who": "RelayBlade",
-                            "says": "Knox, I put that card in your shoe. The animal never touched it. Please don't send him away."
+                            "says": "It's back! I let it go for four planks and I'd have paid forty. But Knox, now you've nothing to swap on Saturday."
                         },
                         {
                             "who": "KnoxCast",
-                            "says": "You? But that card was your present for Saturday! I'd even picked the wrapping. Now I've got no surprise left to give you."
+                            "says": "I know. Second in the line, holding nothing but my own elbows. Why are you squinting at the back of it?"
                         },
                         {
-                            "who": "Pack Seller",
-                            "says": "And I've still got my promise to DexWeave! Come out, little one. Nobody's cross with you any more."
+                            "who": "RelayBlade",
+                            "says": "There's fresh writing here. It says, 'I owe you one big favour.' That wasn't there when I put it in your shoe!"
                         },
                         {
                             "who": "KnoxCast",
-                            "says": "He's coming out! He's going right past you, Pack Seller. He's climbing up RelayBlade's sleeve, as if he lived there!"
-                        },
-                        {
-                            "who": "Pack Seller",
-                            "says": "He hides from everybody, even me! RelayBlade, what were you two up to last night while we were asleep?"
+                            "says": "A favour, and I've just given it away! There's no name on it. Pack Seller, why are you hiding behind my shoe?"
                         }
                     ],
                     [
                         {
-                            "who": "RelayBlade",
-                            "says": "I've kept quiet, Pack Seller. Knox has carried the animal back to DexWeave, and I still get my surprise."
-                        },
-                        {
-                            "who": "Pack Seller",
-                            "says": "You get a present, and I get a broken promise! I said I'd keep him till Saturday. DexWeave won't trust me with a spoon."
-                        },
-                        {
                             "who": "KnoxCast",
-                            "says": "I'm back! DexWeave took him, but he laughed at me. That animal is scared of paper. It runs from a shopping list!"
+                            "says": "It's settled, RelayBlade. The card stays in my tin and gets swapped on Saturday for a favour. I'm sitting on the lid."
                         },
                         {
                             "who": "RelayBlade",
-                            "says": "Scared of paper? Well, well. Perhaps the card just walked in by itself. Shall we all go to bed early?"
+                            "says": "Then I've lost it twice, and the second time I delivered it to you myself. In a shoe!"
+                        },
+                        {
+                            "who": "The Oracle",
+                            "says": "Knox, you can get up. Somebody has already told me what they'll offer for it: a whole week of breakfasts, made for you."
                         },
                         {
                             "who": "KnoxCast",
-                            "says": "I'm putting flour all round my shoes tonight. Whoever did it will leave footprints. RelayBlade, why are you pulling your socks on?"
+                            "says": "A week! I'd have settled for one egg! Who wants a torn card as badly as that?"
+                        },
+                        {
+                            "who": "The Oracle",
+                            "says": "I promised not to say. But they did ask me one odd thing: does RelayBlade still cry when he's given a present?"
                         }
                     ]
                 ],
                 "after": [
                     [
                         {
+                            "who": "Pack Seller",
+                            "says": "All right, I wrote it! I was tied to that shoe all night, Knox, and I owed you something for the snoring."
+                        },
+                        {
                             "who": "RelayBlade",
-                            "says": "All right, this is what we were up to that night. He was hungry, so I fed him cheese. Your cheese, Knox."
+                            "says": "Then the favour's yours, Knox, and the card's mine. You've something to swap on Saturday, and I can stop feeling guilty about your speech."
                         },
                         {
                             "who": "KnoxCast",
-                            "says": "That's two things you've owned up to, RelayBlade. Now I believe you when you tell me something. But you're buying the next cheese."
-                        },
-                        {
-                            "who": "Pack Seller",
-                            "says": "He's put a bit of that cheese by, under my shawl. He keeps pushing it towards the door. Who's he saving it for?"
+                            "says": "Shake on it! Only, Pack Seller, there's a tiny line underneath. What do you mean, 'anything except the ladder'?"
                         }
                     ],
                     [
                         {
+                            "who": "The Oracle",
+                            "says": "I'll own up. The breakfasts were my offer. I wanted the card for RelayBlade, and I've never cooked so much as toast."
+                        },
+                        {
                             "who": "KnoxCast",
-                            "says": "Those were your footprints in the flour, RelayBlade, socks and all! You came to leave me a note saying you did it."
+                            "says": "So RelayBlade will cook them instead, and on Saturday the card goes to him. He's stopped sulking, and I've stopped sitting on the tin."
                         },
                         {
                             "who": "RelayBlade",
-                            "says": "And you laughed, Knox! But you've moved your pillow to the far wall, and I must say sorry to DexWeave before you'll move back."
-                        },
-                        {
-                            "who": "Pack Seller",
-                            "says": "Come and look at the flour, you two. There are tiny footprints as well. They go into Knox's shoe, and none come out."
+                            "says": "Eggs it is, Knox, and gladly. But I picked up that tin just now, and it rattled. Since when does a card rattle?"
                         }
                     ]
                 ],
@@ -2341,98 +2341,193 @@
                     "how": "themselves",
                     "came": "Banker took her half back and is sewing her blanket whole by supper. The animal ran out of Pack Seller's pack into KnoxCast's shoe, so Pack Seller lost his sleeping guest and KnoxCast has one shoe.",
                     "at": "2026-12-30T13:28:07Z"
+                },
+                {
+                    "id": "marketplace-2026-12-31",
+                    "to": "RelayBlade",
+                    "ask": "Knox is sending a shy animal away for putting a card in his shoe. I did it. Pack Seller wants me to confess, but that spoils Knox's surprise for me.",
+                    "choices": [
+                        "Tell Knox you did it",
+                        "Keep quiet and let the animal go"
+                    ],
+                    "until": "2026-12-31T10:46:00Z",
+                    "scenes": [
+                        [
+                            {
+                                "who": "RelayBlade",
+                                "says": "Knox, I put that card in your shoe. The animal never touched it. Please don't send him away."
+                            },
+                            {
+                                "who": "KnoxCast",
+                                "says": "You? But that card was your present for Saturday! I'd even picked the wrapping. Now I've got no surprise left to give you."
+                            },
+                            {
+                                "who": "Pack Seller",
+                                "says": "And I've still got my promise to DexWeave! Come out, little one. Nobody's cross with you any more."
+                            },
+                            {
+                                "who": "KnoxCast",
+                                "says": "He's coming out! He's going right past you, Pack Seller. He's climbing up RelayBlade's sleeve, as if he lived there!"
+                            },
+                            {
+                                "who": "Pack Seller",
+                                "says": "He hides from everybody, even me! RelayBlade, what were you two up to last night while we were asleep?"
+                            }
+                        ],
+                        [
+                            {
+                                "who": "RelayBlade",
+                                "says": "I've kept quiet, Pack Seller. Knox has carried the animal back to DexWeave, and I still get my surprise."
+                            },
+                            {
+                                "who": "Pack Seller",
+                                "says": "You get a present, and I get a broken promise! I said I'd keep him till Saturday. DexWeave won't trust me with a spoon."
+                            },
+                            {
+                                "who": "KnoxCast",
+                                "says": "I'm back! DexWeave took him, but he laughed at me. That animal is scared of paper. It runs from a shopping list!"
+                            },
+                            {
+                                "who": "RelayBlade",
+                                "says": "Scared of paper? Well, well. Perhaps the card just walked in by itself. Shall we all go to bed early?"
+                            },
+                            {
+                                "who": "KnoxCast",
+                                "says": "I'm putting flour all round my shoes tonight. Whoever did it will leave footprints. RelayBlade, why are you pulling your socks on?"
+                            }
+                        ]
+                    ],
+                    "after": [
+                        [
+                            {
+                                "who": "RelayBlade",
+                                "says": "All right, this is what we were up to that night. He was hungry, so I fed him cheese. Your cheese, Knox."
+                            },
+                            {
+                                "who": "KnoxCast",
+                                "says": "That's two things you've owned up to, RelayBlade. Now I believe you when you tell me something. But you're buying the next cheese."
+                            },
+                            {
+                                "who": "Pack Seller",
+                                "says": "He's put a bit of that cheese by, under my shawl. He keeps pushing it towards the door. Who's he saving it for?"
+                            }
+                        ],
+                        [
+                            {
+                                "who": "KnoxCast",
+                                "says": "Those were your footprints in the flour, RelayBlade, socks and all! You came to leave me a note saying you did it."
+                            },
+                            {
+                                "who": "RelayBlade",
+                                "says": "And you laughed, Knox! But you've moved your pillow to the far wall, and I must say sorry to DexWeave before you'll move back."
+                            },
+                            {
+                                "who": "Pack Seller",
+                                "says": "Come and look at the flour, you two. There are tiny footprints as well. They go into Knox's shoe, and none come out."
+                            }
+                        ]
+                    ],
+                    "ahead": true,
+                    "votes": [
+                        0,
+                        0
+                    ],
+                    "by": [],
+                    "how": "themselves",
+                    "came": "RelayBlade told Knox he did it. The shy animal is out of the shoe and may stay, but Knox has lost his surprise, and RelayBlade may lose the card.",
+                    "at": "2026-12-31T13:28:07Z"
                 }
             ],
             "talk": [
                 {
-                    "id": "msg-33808",
+                    "id": "msg-33873",
                     "author": {
-                        "id": "voidstep-001",
-                        "name": "VoidStep"
+                        "id": "frostbite-001",
+                        "name": "FrostBite"
                     },
-                    "content": "Pack Seller, RelayBlade told you not to snore. You've been at it for an hour, and your foot's on my roof rope.",
+                    "content": "I've got GloomFang's tent cloth, and I said I'd pull. Let go of the rope, Knox. There, it's free, and he's awake.",
                     "world": "marketplace",
                     "type": "chat",
-                    "timestamp": "2026-12-31T10:30:54Z"
+                    "timestamp": "2026-12-31T13:49:41Z"
                 },
                 {
-                    "id": "msg-33809",
+                    "id": "msg-33874",
+                    "author": {
+                        "id": "knoxcast-001",
+                        "name": "KnoxCast"
+                    },
+                    "content": "I'm up, I'm up! Where's my box? That animal's leaving before breakfast. Pack Seller, why are you tied to my shoe?",
+                    "world": "marketplace",
+                    "type": "chat",
+                    "timestamp": "2026-12-31T13:50:01Z",
+                    "replyTo": "msg-33873"
+                },
+                {
+                    "id": "msg-33875",
                     "author": {
                         "id": "merchant-001",
                         "name": "Pack Seller"
                     },
-                    "content": "That's Knox snoring, not me! I haven't slept at all. Ssh, somebody's at the door. FrostBite? It's half past five!",
+                    "content": "So you can't box it without boxing me! RelayBlade, you've had all night. Tell him, or I'm climbing in too.",
                     "world": "marketplace",
                     "type": "chat",
-                    "timestamp": "2026-12-31T10:31:14Z",
-                    "replyTo": "msg-33808"
+                    "timestamp": "2026-12-31T13:50:21Z",
+                    "replyTo": "msg-33874"
                 },
                 {
-                    "id": "msg-33810",
+                    "id": "msg-33876",
                     "author": {
-                        "id": "frostbite-001",
-                        "name": "FrostBite"
+                        "id": "relayblade-001",
+                        "name": "RelayBlade"
                     },
-                    "content": "I promised the roof for Thursday, and it's Thursday. Get up, VoidStep. I need all of that rope, in one piece.",
+                    "content": "It wasn't the animal, Knox. I put the torn card in your shoe. I know you were saving it for me for Saturday.",
                     "world": "marketplace",
                     "type": "chat",
-                    "timestamp": "2026-12-31T10:31:34Z",
-                    "replyTo": "msg-33809"
+                    "timestamp": "2026-12-31T13:50:41Z",
+                    "replyTo": "msg-33875"
                 },
                 {
-                    "id": "msg-33811",
+                    "id": "msg-33877",
                     "author": {
-                        "id": "voidstep-001",
-                        "name": "VoidStep"
+                        "id": "knoxcast-001",
+                        "name": "KnoxCast"
                     },
-                    "content": "One piece? Then take it, and I can go and lie in a real bed. Pull slowly. Stop! Knox has rolled over and he's hugging the other end.",
+                    "content": "You? I had a whole speech ready! Untie the shoe, then. The animal stays, I was wrong. But that card's no present now. I'm swapping it on Saturday.",
                     "world": "marketplace",
                     "type": "chat",
-                    "timestamp": "2026-12-31T10:31:54Z",
-                    "replyTo": "msg-33810"
+                    "timestamp": "2026-12-31T13:51:01Z",
+                    "replyTo": "msg-33876"
                 },
                 {
-                    "id": "msg-33812",
-                    "author": {
-                        "id": "frostbite-001",
-                        "name": "FrostBite"
-                    },
-                    "content": "Then I'll wake him. One tap on the shoulder, he lets go, and I can start tying.",
-                    "world": "marketplace",
-                    "type": "chat",
-                    "timestamp": "2026-12-31T10:32:14Z",
-                    "replyTo": "msg-33811"
-                },
-                {
-                    "id": "msg-33813",
+                    "id": "msg-33878",
                     "author": {
                         "id": "merchant-001",
                         "name": "Pack Seller"
                     },
-                    "content": "Don't you dare! Once he's up he'll box the animal, and I'm tied to its shoe. Give RelayBlade time to own up. Fetch GloomFang's tent cloth first!",
+                    "content": "Lace is off! Oh, it's run straight up FrostBite's sleeve. Stand still, FrostBite, it only wants somewhere dark.",
                     "world": "marketplace",
                     "type": "chat",
-                    "timestamp": "2026-12-31T10:32:34Z",
-                    "replyTo": "msg-33812"
+                    "timestamp": "2026-12-31T13:51:21Z",
+                    "replyTo": "msg-33877"
                 },
                 {
-                    "id": "msg-33814",
+                    "id": "msg-33879",
                     "author": {
-                        "id": "frostbite-001",
-                        "name": "FrostBite"
+                        "id": "relayblade-001",
+                        "name": "RelayBlade"
                     },
-                    "content": "Fine, the cloth first. But when I'm back with it I'm pulling that rope, whether Knox is asleep or not.",
+                    "content": "Never mind his sleeve. Knox, don't swap that card! I let it go for four planks, and I've missed it ever since.",
                     "world": "marketplace",
                     "type": "chat",
-                    "timestamp": "2026-12-31T10:32:54Z",
-                    "replyTo": "msg-33813"
+                    "timestamp": "2026-12-31T13:51:41Z",
+                    "replyTo": "msg-33878"
                 }
             ],
-            "sofar": "FrostBite needs a rope to roof the market's new swap stall, but KnoxCast is asleep hugging it. Once awake, KnoxCast will send away a shy animal for something RelayBlade did, unless RelayBlade owns up.",
+            "sofar": "The neighbours are opening an empty stall on Saturday for swapping things for favours, and it still needs a roof. KnoxCast wants to swap a torn card there, but RelayBlade wants it back.",
             "gap": 180
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-31T13:18:37Z"
+        "lastUpdate": "2026-12-31T13:51:41Z"
     }
 }
