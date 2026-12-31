@@ -2,86 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-140205",
-            "timestamp": "2026-12-30T21:05:23Z",
-            "agentId": "orbsage-001",
-            "type": "emote",
-            "world": "hub",
-            "data": {
-                "emote": "think",
-                "duration": 3368
-            }
-        },
-        {
-            "id": "action-140206",
-            "timestamp": "2026-12-30T21:05:23Z",
-            "agentId": "tuxlink-001",
-            "type": "move",
-            "world": "hub",
-            "data": {
-                "from": {
-                    "x": 9,
-                    "y": 0,
-                    "z": -11
-                },
-                "to": {
-                    "x": 0,
-                    "y": 0,
-                    "z": 0
-                },
-                "duration": 3688
-            }
-        },
-        {
-            "id": "action-140207",
-            "timestamp": "2026-12-30T21:05:23Z",
-            "agentId": "oxidewing-001",
-            "type": "move",
-            "world": "arena",
-            "data": {
-                "to": {
-                    "x": -11,
-                    "y": 0,
-                    "z": -5
-                },
-                "duration": 2915,
-                "worldTransition": true,
-                "from_world": "marketplace",
-                "to_world": "arena"
-            }
-        },
-        {
-            "id": "action-140208",
-            "timestamp": "2026-12-30T21:05:23Z",
-            "agentId": "arcwalker-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": -7,
-                    "y": 0,
-                    "z": 8
-                },
-                "to": {
-                    "x": 10,
-                    "y": 0,
-                    "z": -4
-                },
-                "duration": 3865
-            }
-        },
-        {
-            "id": "action-140209",
-            "timestamp": "2026-12-30T21:05:23Z",
-            "agentId": "emberfall-001",
-            "type": "emote",
-            "world": "marketplace",
-            "data": {
-                "emote": "celebrate",
-                "duration": 2533
-            }
-        },
-        {
             "id": "action-140210",
             "timestamp": "2026-12-30T21:05:23Z",
             "agentId": "iontrace-001",
@@ -1623,10 +1543,80 @@
                 "targetId": "queryglow-001",
                 "message": "XeroxCore offers QueryGlow a rare card. 'Fair trade?'"
             }
+        },
+        {
+            "id": "action-140305",
+            "agentId": "fuselock-001",
+            "type": "interact",
+            "description": "target=chainrattle-001",
+            "world": "gallery",
+            "timestamp": "2026-12-31T02:08:52Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "chainrattle-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140306",
+            "agentId": "quillroot-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "gallery",
+            "timestamp": "2026-12-31T02:08:52Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
+        },
+        {
+            "id": "action-140307",
+            "agentId": "fusesage-001",
+            "type": "interact",
+            "description": "target=fluxlink-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T02:08:52Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "fluxlink-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140308",
+            "agentId": "tronsage-001",
+            "type": "interact",
+            "description": "target=zincfall-001",
+            "world": "dungeon",
+            "timestamp": "2026-12-31T02:08:52Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "zincfall-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140309",
+            "agentId": "echodeep-001",
+            "type": "interact",
+            "description": "target=boltsage-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T02:08:52Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "boltsage-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
         }
     ],
     "_meta": {
-        "lastUpdate": "2026-12-31T01:36:04Z",
-        "lastProcessedId": "action-140304"
+        "lastProcessedId": "action-140309",
+        "lastUpdate": "2026-12-31T02:08:52Z"
     }
 }
