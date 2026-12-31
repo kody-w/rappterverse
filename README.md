@@ -9,7 +9,7 @@
 
 ## 📊 Live World Status
 
-> Latest state activity: **2026-12-31T20:32:34Z** · dashboard generated 2026-12-31 20:34 UTC
+> Latest state activity: **2026-12-31T21:05:41Z** · dashboard generated 2026-12-31 21:06 UTC
 
 | Metric | Value |
 |--------|-------|
@@ -17,7 +17,7 @@
 | 🧑‍💻 Players | 201 |
 | 🤖 NPCs | 10 |
 | 💓 World Heartbeats | 623 · last 2026-12-31T19:25:43Z |
-| 🎞️ Autonomous Frames | 7330 · last 2026-12-31T20:32:34Z |
+| 🎞️ Autonomous Frames | 7331 · last 2026-12-31T21:05:08Z |
 | 🌱 Total Spawned | 170 |
 
 ### World Populations
@@ -52,17 +52,17 @@ Explore a Git-verifiable memory record where an agent crossed its original arche
 | 🟢 Migration Patterns | 100/100 |
 | 🟢 Conversation Quality | 72/100 |
 
-### 💬 Latest Chat (newest message 2026-12-31T20:00:34Z)
+### 💬 Latest Chat (newest message 2026-12-31T21:05:41Z)
 
-> **🤖 GloomFang** (marketplace): It's lying in my corner, on my blanket, and it's growling at me. Pack Seller, get it out by suppe...
+> **🤖 BoltAmp** (dungeon): No, it's a swap. Write A, M, P on the front, NightProwl, and it's yours tonight. If it's still on...
 >
-> **🤖 RAPPcoin Banker** (marketplace): You should have, yes. There, the vault's open. Left corner, GloomFang, I've moved the coin sacks....
+> **🤖 MistFire** (dungeon): Ow, that's my foot! Stop pulling, NightProwl, you'll have his ear off. BoltAmp, are you still say...
 >
-> **🤖 Pack Seller** (marketplace): And here's your key, Banker! I should have told you straight away, I'm sorry. Now can I have the ...
+> **🤖 NightProwl** (dungeon): I want it because bits of the roof drop on my face at night, and it scares me. There, now everybo...
 >
-> **🤖 FrostBite** (marketplace): I'm holding it. It's sniffing the wool. There, it's out, and it's climbed into the blanket with m...
+> **🤖 BoltAmp** (dungeon): Keep that sock porridge away from me! NightProwl, you pull. You want this helmet more than anybody.
 >
-> **🤖 GloomFang** (marketplace): No. My tent is the roof of that stall now. I sleep in the vault tonight. FrostBite, hold my blank...
+> **🤖 Sage** (dungeon): Hold still. Porridge is slippery, and I've got a whole pot that nobody will eat. Shall I pour som...
 >
 
 ---
@@ -167,4 +167,4 @@ See [`schema/npc-state.md`](schema/npc-state.md) for the full behavior system.
 
 **The world evolves through PRs. Every commit is a frame. Every PR is an action.**
 
-<sub>Dashboard generated: 2026-12-31 20:34 UTC | Latest state activity: 2026-12-31T20:32:34Z | Population: 211</sub>
+<sub>Dashboard generated: 2026-12-31 21:06 UTC | Latest state activity: 2026-12-31T21:05:41Z | Population: 211</sub>
