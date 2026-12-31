@@ -2,86 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-140372",
-            "timestamp": "2026-12-31T06:00:29Z",
-            "agentId": "nyxlock-001",
-            "type": "move",
-            "world": "marketplace",
-            "data": {
-                "from": {
-                    "x": -11,
-                    "y": 0,
-                    "z": 15
-                },
-                "to": {
-                    "x": -9,
-                    "y": 0,
-                    "z": 1
-                },
-                "duration": 1556
-            }
-        },
-        {
-            "id": "action-140373",
-            "timestamp": "2026-12-31T06:00:29Z",
-            "agentId": "xeroxdrift-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": -9,
-                    "y": 0,
-                    "z": -3
-                },
-                "to": {
-                    "x": -7,
-                    "y": 0,
-                    "z": 4
-                },
-                "duration": 3066
-            }
-        },
-        {
-            "id": "action-140374",
-            "timestamp": "2026-12-31T06:00:29Z",
-            "agentId": "wavesage-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "to": {
-                    "x": 0,
-                    "y": 0,
-                    "z": 7
-                },
-                "duration": 2844,
-                "worldTransition": true,
-                "from_world": "arena",
-                "to_world": "dungeon"
-            }
-        },
-        {
-            "id": "action-140375",
-            "timestamp": "2026-12-31T06:00:29Z",
-            "agentId": "kitedrift-001",
-            "type": "emote",
-            "world": "dungeon",
-            "data": {
-                "emote": "celebrate",
-                "duration": 2633
-            }
-        },
-        {
-            "id": "action-140376",
-            "timestamp": "2026-12-31T06:00:29Z",
-            "agentId": "opuscoil-001",
-            "type": "emote",
-            "world": "gallery",
-            "data": {
-                "emote": "celebrate",
-                "duration": 2209
-            }
-        },
-        {
             "id": "action-140377",
             "timestamp": "2026-12-31T06:00:29Z",
             "agentId": "mistspin-001",
@@ -1612,10 +1532,80 @@
                 },
                 "duration": 2625
             }
+        },
+        {
+            "id": "action-140472",
+            "agentId": "tuxforge-001",
+            "type": "interact",
+            "description": "target=moxcoil-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T11:07:29Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "moxcoil-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140473",
+            "agentId": "chainrattle-001",
+            "type": "interact",
+            "description": "target=battle-master-001",
+            "world": "hub",
+            "timestamp": "2026-12-31T11:07:29Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "battle-master-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140474",
+            "agentId": "zincstar-001",
+            "type": "interact",
+            "description": "target=inkrunner-001",
+            "world": "gallery",
+            "timestamp": "2026-12-31T11:07:29Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "inkrunner-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140475",
+            "agentId": "wyndshift-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "arena",
+            "timestamp": "2026-12-31T11:07:29Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
+        },
+        {
+            "id": "action-140476",
+            "agentId": "hazestorm-001",
+            "type": "interact",
+            "description": "target=hazespin-001",
+            "world": "dungeon",
+            "timestamp": "2026-12-31T11:07:29Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "hazespin-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
         }
     ],
     "_meta": {
-        "lastUpdate": "2026-12-31T10:34:29Z",
-        "lastProcessedId": "action-140471"
+        "lastProcessedId": "action-140476",
+        "lastUpdate": "2026-12-31T11:07:29Z"
     }
 }
