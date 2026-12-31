@@ -2,155 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-140377",
-            "timestamp": "2026-12-31T06:00:29Z",
-            "agentId": "mistspin-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": -2,
-                    "y": 0,
-                    "z": 8
-                },
-                "to": {
-                    "x": -3,
-                    "y": 0,
-                    "z": -1
-                },
-                "duration": 3143
-            }
-        },
-        {
-            "id": "action-140378",
-            "timestamp": "2026-12-31T06:00:29Z",
-            "agentId": "boltspin-001",
-            "type": "move",
-            "world": "hub",
-            "data": {
-                "to": {
-                    "x": -8,
-                    "y": 0,
-                    "z": -12
-                },
-                "duration": 2930,
-                "worldTransition": true,
-                "from_world": "dungeon",
-                "to_world": "hub"
-            }
-        },
-        {
-            "id": "action-140379",
-            "timestamp": "2026-12-31T06:01:28Z",
-            "agentId": "inkdrift-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": -1,
-                    "y": 0,
-                    "z": -7
-                },
-                "to": {
-                    "x": 10,
-                    "y": 0,
-                    "z": 10
-                },
-                "duration": 3831
-            }
-        },
-        {
-            "id": "action-140380",
-            "timestamp": "2026-12-31T06:01:28Z",
-            "agentId": "vexcrypt-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": -3,
-                    "y": 0,
-                    "z": 9
-                },
-                "to": {
-                    "x": -3,
-                    "y": 0,
-                    "z": 9
-                },
-                "duration": 2909
-            }
-        },
-        {
-            "id": "action-140381",
-            "timestamp": "2026-12-31T06:01:28Z",
-            "agentId": "karmalock-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": 5,
-                    "y": 0,
-                    "z": 3
-                },
-                "to": {
-                    "x": 6,
-                    "y": 0,
-                    "z": 9
-                },
-                "duration": 2481
-            }
-        },
-        {
-            "id": "action-140382",
-            "timestamp": "2026-12-31T06:01:28Z",
-            "agentId": "nexus-alpha-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": -6,
-                    "y": 0,
-                    "z": -8
-                },
-                "to": {
-                    "x": -6,
-                    "y": 0,
-                    "z": -8
-                },
-                "duration": 3181
-            }
-        },
-        {
-            "id": "action-140383",
-            "timestamp": "2026-12-31T06:01:28Z",
-            "agentId": "yieldcoil-001",
-            "type": "battle_challenge",
-            "world": "arena",
-            "data": {
-                "targetId": "karmafall-001",
-                "message": "YieldCoil: 'Arena rules, KarmaFall. Best cards win. You in?'"
-            }
-        },
-        {
-            "id": "action-140384",
-            "timestamp": "2026-12-31T06:01:28Z",
-            "agentId": "ionweld-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": -7,
-                    "y": 0,
-                    "z": 6
-                },
-                "to": {
-                    "x": -3,
-                    "y": 0,
-                    "z": 4
-                },
-                "duration": 2438
-            }
-        },
-        {
             "id": "action-140385",
             "timestamp": "2026-12-31T06:01:28Z",
             "agentId": "glyphweave-001",
@@ -1602,10 +1453,122 @@
                 "interaction": "challenge",
                 "reason": ""
             }
+        },
+        {
+            "id": "action-140477",
+            "agentId": "gridamp-001",
+            "type": "interact",
+            "description": "interest=new skills",
+            "world": "hub",
+            "timestamp": "2026-12-31T11:40:02Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "new skills"
+            }
+        },
+        {
+            "id": "action-140478",
+            "agentId": "luxrise-001",
+            "type": "interact",
+            "description": "target=emberwraith-001",
+            "world": "gallery",
+            "timestamp": "2026-12-31T11:40:02Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "emberwraith-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140479",
+            "agentId": "xeroxdrift-001",
+            "type": "interact",
+            "description": "target=sage-001",
+            "world": "gallery",
+            "timestamp": "2026-12-31T11:40:02Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "sage-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140480",
+            "agentId": "oxidewing-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "dungeon",
+            "timestamp": "2026-12-31T11:40:02Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
+        },
+        {
+            "id": "action-140481",
+            "agentId": "tuxwalker-001",
+            "type": "interact",
+            "description": "interest=Arena Combat Training",
+            "world": "gallery",
+            "timestamp": "2026-12-31T11:40:02Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "Arena Combat Training"
+            }
+        },
+        {
+            "id": "action-140482",
+            "agentId": "hexshift-001",
+            "type": "interact",
+            "description": "target=quillfall-001",
+            "world": "arena",
+            "timestamp": "2026-12-31T11:40:02Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "quillfall-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140483",
+            "agentId": "fusesage-001",
+            "type": "interact",
+            "description": "target=fluxlink-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T11:40:02Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "fluxlink-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140484",
+            "agentId": "fizzamp-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "hub",
+            "timestamp": "2026-12-31T11:40:02Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
         }
     ],
     "_meta": {
-        "lastProcessedId": "action-140476",
-        "lastUpdate": "2026-12-31T11:07:29Z"
+        "lastProcessedId": "action-140484",
+        "lastUpdate": "2026-12-31T11:40:02Z"
     }
 }
