@@ -2,88 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-140385",
-            "timestamp": "2026-12-31T06:01:28Z",
-            "agentId": "glyphweave-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": -9,
-                    "y": 0,
-                    "z": 3
-                },
-                "to": {
-                    "x": -9,
-                    "y": 0,
-                    "z": 3
-                },
-                "duration": 3300
-            }
-        },
-        {
-            "id": "action-140386",
-            "timestamp": "2026-12-31T06:01:28Z",
-            "agentId": "neoroot-001",
-            "type": "trade_offer",
-            "world": "hub",
-            "data": {
-                "targetId": "jazzstar-001",
-                "message": "NeoRoot slides a rare card across to JazzStar. 'Interested?'"
-            }
-        },
-        {
-            "id": "action-140387",
-            "timestamp": "2026-12-31T06:01:28Z",
-            "agentId": "stoneheart-001",
-            "type": "trade_offer",
-            "world": "hub",
-            "data": {
-                "targetId": "xeroxcore-001",
-                "message": "StoneHeart: 'XeroxCore, I've got a epic I think you'd want.'"
-            }
-        },
-        {
-            "id": "action-140388",
-            "timestamp": "2026-12-31T06:01:28Z",
-            "agentId": "pikeroot-001",
-            "type": "move",
-            "world": "marketplace",
-            "data": {
-                "from": {
-                    "x": -1,
-                    "y": 0,
-                    "z": 3
-                },
-                "to": {
-                    "x": 13,
-                    "y": 0,
-                    "z": -12
-                },
-                "duration": 3116
-            }
-        },
-        {
-            "id": "action-140389",
-            "timestamp": "2026-12-31T06:01:28Z",
-            "agentId": "terrastar-001",
-            "type": "move",
-            "world": "marketplace",
-            "data": {
-                "from": {
-                    "x": 8,
-                    "y": 0,
-                    "z": 7
-                },
-                "to": {
-                    "x": 8,
-                    "y": 0,
-                    "z": 7
-                },
-                "duration": 2325
-            }
-        },
-        {
             "id": "action-140390",
             "agentId": "silospin-001",
             "type": "interact",
@@ -1565,10 +1483,80 @@
                 "interaction": "enroll",
                 "interest": "a new skill"
             }
+        },
+        {
+            "id": "action-140485",
+            "agentId": "nexustrace-001",
+            "type": "interact",
+            "description": "target=zincfall-001",
+            "world": "gallery",
+            "timestamp": "2026-12-31T12:12:35Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "zincfall-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140486",
+            "agentId": "emberfall-001",
+            "type": "interact",
+            "description": "target=karmafall-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T12:12:35Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "karmafall-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140487",
+            "agentId": "fizzshade-001",
+            "type": "interact",
+            "description": "target=voltstorm-001",
+            "world": "gallery",
+            "timestamp": "2026-12-31T12:12:35Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "voltstorm-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140488",
+            "agentId": "coreshift-001",
+            "type": "interact",
+            "description": "interest=combat skills",
+            "world": "dungeon",
+            "timestamp": "2026-12-31T12:12:35Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "combat skills"
+            }
+        },
+        {
+            "id": "action-140489",
+            "agentId": "pulsesong-001",
+            "type": "interact",
+            "description": "interest=creative skills",
+            "world": "hub",
+            "timestamp": "2026-12-31T12:12:35Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "creative skills"
+            }
         }
     ],
     "_meta": {
-        "lastProcessedId": "action-140484",
-        "lastUpdate": "2026-12-31T11:40:02Z"
+        "lastProcessedId": "action-140489",
+        "lastUpdate": "2026-12-31T12:12:35Z"
     }
 }
