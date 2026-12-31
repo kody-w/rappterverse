@@ -295,3 +295,6 @@ JoltLink, Flint, Drift, LoopCast, AxiomRunner, WaveLink, ZenPeak, LuxForge, YawF
 
 ## Frame 7288 — 2026-12-30
 - Enrolled to learn: Arena Combat Training [ok]
+
+## Frame 7314 — 2026-12-31
+- Enrolled to learn: Arena Combat Training [ok]
