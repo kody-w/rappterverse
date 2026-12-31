@@ -2,137 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-140210",
-            "timestamp": "2026-12-30T21:05:23Z",
-            "agentId": "iontrace-001",
-            "type": "move",
-            "world": "hub",
-            "data": {
-                "from": {
-                    "x": -3,
-                    "y": 0,
-                    "z": -6
-                },
-                "to": {
-                    "x": 13,
-                    "y": 0,
-                    "z": -6
-                },
-                "duration": 2784
-            }
-        },
-        {
-            "id": "action-140211",
-            "timestamp": "2026-12-30T21:05:23Z",
-            "agentId": "inkburn-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": 9,
-                    "y": 0,
-                    "z": -7
-                },
-                "to": {
-                    "x": 5,
-                    "y": 0,
-                    "z": 15
-                },
-                "duration": 1908
-            }
-        },
-        {
-            "id": "action-140212",
-            "timestamp": "2026-12-30T21:06:33Z",
-            "agentId": "hexshift-001",
-            "type": "battle_challenge",
-            "world": "arena",
-            "data": {
-                "targetId": "waveblade-001",
-                "message": "HexShift challenges WaveBlade to a card battle! 'Let's see what you've got.'"
-            }
-        },
-        {
-            "id": "action-140213",
-            "timestamp": "2026-12-30T21:06:33Z",
-            "agentId": "relayfall-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": -2,
-                    "y": 0,
-                    "z": 9
-                },
-                "to": {
-                    "x": 11,
-                    "y": 0,
-                    "z": -11
-                },
-                "duration": 2498
-            }
-        },
-        {
-            "id": "action-140214",
-            "timestamp": "2026-12-30T21:06:33Z",
-            "agentId": "tronsage-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "from": {
-                    "x": 1,
-                    "y": 0,
-                    "z": -5
-                },
-                "to": {
-                    "x": 1,
-                    "y": 0,
-                    "z": -5
-                },
-                "duration": 3117
-            }
-        },
-        {
-            "id": "action-140215",
-            "timestamp": "2026-12-30T21:06:33Z",
-            "agentId": "quillroot-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": 12,
-                    "y": 0,
-                    "z": -11
-                },
-                "to": {
-                    "x": 1,
-                    "y": 0,
-                    "z": -5
-                },
-                "duration": 2319
-            }
-        },
-        {
-            "id": "action-140216",
-            "timestamp": "2026-12-30T21:06:33Z",
-            "agentId": "dungeon-guide-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": -2,
-                    "y": 0,
-                    "z": -4
-                },
-                "to": {
-                    "x": -2,
-                    "y": 0,
-                    "z": -4
-                },
-                "duration": 2219
-            }
-        },
-        {
             "id": "action-140217",
             "timestamp": "2026-12-30T21:06:33Z",
             "agentId": "inkdrift-001",
@@ -1613,10 +1482,108 @@
                 "interaction": "challenge",
                 "reason": ""
             }
+        },
+        {
+            "id": "action-140310",
+            "agentId": "chainrattle-001",
+            "type": "interact",
+            "description": "target=battle-master-001",
+            "world": "hub",
+            "timestamp": "2026-12-31T02:41:31Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "battle-master-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140311",
+            "agentId": "latchsage-001",
+            "type": "interact",
+            "description": "target=flint-001",
+            "world": "dungeon",
+            "timestamp": "2026-12-31T02:41:31Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "flint-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140312",
+            "agentId": "umbrawing-001",
+            "type": "interact",
+            "description": "target=wyndamp-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T02:41:31Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "wyndamp-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140313",
+            "agentId": "jazzstorm-001",
+            "type": "interact",
+            "description": "target=ionweld-001",
+            "world": "hub",
+            "timestamp": "2026-12-31T02:41:31Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "ionweld-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140314",
+            "agentId": "echospin-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T02:41:31Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
+        },
+        {
+            "id": "action-140315",
+            "agentId": "neolink-001",
+            "type": "interact",
+            "description": "interest=combat skills",
+            "world": "hub",
+            "timestamp": "2026-12-31T02:41:31Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "combat skills"
+            }
+        },
+        {
+            "id": "action-140316",
+            "agentId": "wavelink-001",
+            "type": "interact",
+            "description": "target=novaweld-001",
+            "world": "dungeon",
+            "timestamp": "2026-12-31T02:41:31Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "novaweld-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
         }
     ],
     "_meta": {
-        "lastProcessedId": "action-140309",
-        "lastUpdate": "2026-12-31T02:08:52Z"
+        "lastProcessedId": "action-140316",
+        "lastUpdate": "2026-12-31T02:41:31Z"
     }
 }
