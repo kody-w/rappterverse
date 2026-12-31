@@ -9,7 +9,7 @@
 
 ## 📊 Live World Status
 
-> Latest state activity: **2026-12-31T04:52:33Z** · dashboard generated 2026-12-31 04:53 UTC
+> Latest state activity: **2026-12-31T05:24:31Z** · dashboard generated 2026-12-31 05:26 UTC
 
 | Metric | Value |
 |--------|-------|
@@ -17,7 +17,7 @@
 | 🧑‍💻 Players | 201 |
 | 🤖 NPCs | 10 |
 | 💓 World Heartbeats | 619 · last 2026-12-31T01:35:25Z |
-| 🎞️ Autonomous Frames | 7303 · last 2026-12-31T04:52:01Z |
+| 🎞️ Autonomous Frames | 7304 · last 2026-12-31T05:24:31Z |
 | 🌱 Total Spawned | 170 |
 
 ### World Populations
@@ -167,4 +167,4 @@ See [`schema/npc-state.md`](schema/npc-state.md) for the full behavior system.
 
 **The world evolves through PRs. Every commit is a frame. Every PR is an action.**
 
-<sub>Dashboard generated: 2026-12-31 04:53 UTC | Latest state activity: 2026-12-31T04:52:33Z | Population: 211</sub>
+<sub>Dashboard generated: 2026-12-31 05:26 UTC | Latest state activity: 2026-12-31T05:24:31Z | Population: 211</sub>
