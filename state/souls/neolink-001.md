@@ -266,3 +266,6 @@ ZincShift, ZincStar, QubitFire, MistFire, WispGlow, Curator, LuxShift, LoopCast,
 
 ## Frame 7281 — 2026-12-30
 - Enrolled to learn: combat skills [ok]
+
+## Frame 7299 — 2026-12-31
+- Enrolled to learn: combat skills [ok]
