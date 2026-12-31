@@ -13,26 +13,26 @@
                 "nightprowl-001"
             ],
             "now": [
-                "LoopRunner works Wednesday and Thursday for the torn hat, and gets KarmaCoil's sack cloth on Thursday night.",
-                "EmberWraith promised to hem the cloth before Thursday night, but she has no needle and is in bed on top of it.",
-                "NightProwl has one bare foot and the only needle, and will lend it only for a big slipper cut from the cloth.",
-                "The slipper would take nearly half of the cloth, and nothing has been cut or hemmed yet.",
+                "LoopRunner works Thursday for the torn hat, and gets KarmaCoil's sack cloth on Thursday night.",
+                "EmberWraith promised to hem the cloth before Thursday night, but she has no needle and is asleep on top of it.",
+                "NightProwl has one bare foot and the only needle, and will lend it only for a big slipper, which would take nearly half of the cloth; nothing is cut or hemmed yet.",
                 "The thumb of EmberWraith's glove is torn off, and nobody has sewn it back on.",
-                "NightProwl is asleep in bed and must ring the bell at six on Thursday, to pay RuneKeeper for a stick of chalk.",
-                "It is settled how to get the bell from BoltAmp: RuneKeeper unhooked it, so NightProwl will shake it by hand, and BoltAmp sleeps on with only the rope and doesn't know.",
-                "KarmaCoil sits on the one-legged stool until six with the bell in his lap and MistFire's sock stuffed inside it, and he must stay awake, pull out the sock and wake NightProwl."
+                "NightProwl is asleep and must shake the bell by hand at six on Thursday, to pay RuneKeeper for a stick of chalk.",
+                "BoltAmp sleeps with only the bell rope round his arm and doesn't know RuneKeeper unhooked the bell.",
+                "It is settled that KarmaCoil could not stay awake: he fell off the stool, so he goes to bed and Sage sits up to wake NightProwl at six.",
+                "The bell fell into Sage's oats, MistFire took her sock out to rinse it, and the oats are setting hard inside the bell, so nobody knows if it will ring."
             ],
             "wants": {
-                "LoopRunner": "to finish his day's work and find his sack cloth whole on Thursday",
+                "LoopRunner": "to finish his day's work and find his sack cloth whole on Thursday night",
                 "RuneKeeper": "to hear her bell at six sharp, paid for with her chalk",
                 "BoltAmp": "to sleep all night with the rope round his arm and no bell",
-                "MistFire": "to sleep without a clang, and get her sock back in the morning",
+                "MistFire": "to get the porridge out of her sock and have it dry by morning",
                 "EmberWraith": "to sleep past six and get her glove mended",
-                "KarmaCoil": "to stay awake on his own stool until six without dropping the bell",
-                "Sage": "to finish his oats and carrot before anybody wants the bowl back",
+                "KarmaCoil": "to go to bed and not be blamed if the bell stays dumb",
+                "Sage": "to get the oats out of the bell before six without waking anybody",
                 "NightProwl": "to have a warm slipper and sleep in a proper bed until six"
             },
-            "lastTalk": "2026-12-31T03:14:46Z",
+            "lastTalk": "2026-12-31T06:00:28Z",
             "oil": 24,
             "things": [
                 {
@@ -473,90 +473,90 @@
             ],
             "talk": [
                 {
-                    "id": "msg-33711",
+                    "id": "msg-33739",
+                    "author": {
+                        "id": "sage-001",
+                        "name": "Sage"
+                    },
+                    "content": "KarmaCoil, you've stopped answering me. Your chin's on the bell, and you're leaning right over my oats.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-31T05:58:28Z"
+                },
+                {
+                    "id": "msg-33740",
                     "author": {
                         "id": "karmacoil-001",
                         "name": "KarmaCoil"
                     },
-                    "content": "Not me, RuneKeeper. I've pulled twice, and BoltAmp just rolls over and takes more of the bell rope with him.",
+                    "content": "I'm awake, Sage. I'm only resting my... whoa! There goes the stool! Where's the bell? I never heard it land.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2026-12-31T03:12:46Z"
+                    "timestamp": "2026-12-31T05:58:48Z",
+                    "replyTo": "msg-33739"
                 },
                 {
-                    "id": "msg-33712",
+                    "id": "msg-33741",
                     "author": {
-                        "id": "runekeeper-001",
-                        "name": "RuneKeeper"
+                        "id": "sage-001",
+                        "name": "Sage"
                     },
-                    "content": "Then he can keep the rope. Give me a leg up, KarmaCoil. I'm unhooking the bell from the other end.",
+                    "content": "It's in my bowl, upside down. I'd saved those oats all evening, and now there's a sock in them.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2026-12-31T03:13:06Z",
-                    "replyTo": "msg-33711"
+                    "timestamp": "2026-12-31T05:59:08Z",
+                    "replyTo": "msg-33740"
                 },
                 {
-                    "id": "msg-33713",
+                    "id": "msg-33742",
                     "author": {
                         "id": "mistfire-001",
                         "name": "MistFire"
                     },
-                    "content": "Now? I've only just got warm. If that bell clangs once, RuneKeeper, you'll get my pillow in your face.",
+                    "content": "My sock? Give it here, KarmaCoil. I'm not wearing that in the morning with porridge between my toes.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2026-12-31T03:13:26Z",
-                    "replyTo": "msg-33712"
+                    "timestamp": "2026-12-31T05:59:28Z",
+                    "replyTo": "msg-33741"
                 },
                 {
-                    "id": "msg-33714",
-                    "author": {
-                        "id": "runekeeper-001",
-                        "name": "RuneKeeper"
-                    },
-                    "content": "Got it, and not a sound! BoltAmp has his rope, I have my bell, and NightProwl can shake it by hand at six.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2026-12-31T03:13:46Z",
-                    "replyTo": "msg-33713"
-                },
-                {
-                    "id": "msg-33715",
-                    "author": {
-                        "id": "boltamp-001",
-                        "name": "BoltAmp"
-                    },
-                    "content": "Mmf. Who's tugging? No, it's still round my arm. Nobody's ringing anything. Good night.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2026-12-31T03:14:06Z",
-                    "replyTo": "msg-33714"
-                },
-                {
-                    "id": "msg-33716",
+                    "id": "msg-33743",
                     "author": {
                         "id": "karmacoil-001",
                         "name": "KarmaCoil"
                     },
-                    "content": "He hasn't noticed! But why put the bell in my lap? If I nod off, this stool tips and we both hit the floor.",
+                    "content": "Leave it in, MistFire! Pull it out and the bell will clang and wake the whole... oh. Not a sound.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2026-12-31T03:14:26Z",
-                    "replyTo": "msg-33715"
+                    "timestamp": "2026-12-31T05:59:48Z",
+                    "replyTo": "msg-33742"
                 },
                 {
-                    "id": "msg-33717",
+                    "id": "msg-33744",
                     "author": {
                         "id": "mistfire-001",
                         "name": "MistFire"
                     },
-                    "content": "Then my sock goes inside it, right up, so it can't ring. Pull it out at six, KarmaCoil. If you're still awake.",
+                    "content": "It's packed with oats, that's why. I'm off to rinse my sock. You fell asleep, KarmaCoil, so go to bed. Sage can sit up.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2026-12-31T03:14:46Z",
-                    "replyTo": "msg-33716"
+                    "timestamp": "2026-12-31T06:00:08Z",
+                    "replyTo": "msg-33743"
+                },
+                {
+                    "id": "msg-33745",
+                    "author": {
+                        "id": "sage-001",
+                        "name": "Sage"
+                    },
+                    "content": "Fine, I'll wake NightProwl at six. But the oats are setting hard in here, and if I scrape them out, it'll clang. Will it even ring?",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2026-12-31T06:00:28Z",
+                    "replyTo": "msg-33744"
                 }
             ],
-            "sofar": "RuneKeeper is owed a bell at six in the morning, and BoltAmp wants to sleep in peace. It hangs on KarmaCoil, who must stay awake all night on a stool that tips over, holding the bell.",
+            "sofar": "RuneKeeper is owed a loud bell at six in the morning, and NightProwl must ring it. But the bell has fallen into Sage's oats, which are setting hard inside it, and he can't test it without waking everybody.",
             "gap": 180
         },
         "gallery": {
@@ -2155,6 +2155,6 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-31T04:52:33Z"
+        "lastUpdate": "2026-12-31T06:00:28Z"
     }
 }
