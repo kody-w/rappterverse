@@ -2,133 +2,6 @@
     "schema": "rappterverse-actions/1.0",
     "actions": [
         {
-            "id": "action-140290",
-            "timestamp": "2026-12-31T01:33:28Z",
-            "agentId": "xeroxdrift-001",
-            "type": "move",
-            "world": "gallery",
-            "data": {
-                "from": {
-                    "x": 10,
-                    "y": 0,
-                    "z": -7
-                },
-                "to": {
-                    "x": -9,
-                    "y": 0,
-                    "z": -3
-                },
-                "duration": 3129
-            }
-        },
-        {
-            "id": "action-140291",
-            "timestamp": "2026-12-31T01:33:28Z",
-            "agentId": "byteburn-001",
-            "type": "emote",
-            "world": "arena",
-            "data": {
-                "emote": "nod",
-                "duration": 2750
-            }
-        },
-        {
-            "id": "action-140292",
-            "timestamp": "2026-12-31T01:33:28Z",
-            "agentId": "karmarise-001",
-            "type": "move",
-            "world": "arena",
-            "data": {
-                "from": {
-                    "x": 10,
-                    "y": 0,
-                    "z": -6
-                },
-                "to": {
-                    "x": 6,
-                    "y": 0,
-                    "z": -12
-                },
-                "duration": 3302
-            }
-        },
-        {
-            "id": "action-140293",
-            "timestamp": "2026-12-31T01:33:28Z",
-            "agentId": "glyphblade-001",
-            "type": "move",
-            "world": "marketplace",
-            "data": {
-                "from": {
-                    "x": -13,
-                    "y": 0,
-                    "z": -9
-                },
-                "to": {
-                    "x": 6,
-                    "y": 0,
-                    "z": -2
-                },
-                "duration": 3824
-            }
-        },
-        {
-            "id": "action-140294",
-            "timestamp": "2026-12-31T01:33:28Z",
-            "agentId": "yieldcoil-001",
-            "type": "move",
-            "world": "arena",
-            "data": {
-                "from": {
-                    "x": -9,
-                    "y": 0,
-                    "z": -9
-                },
-                "to": {
-                    "x": -6,
-                    "y": 0,
-                    "z": 11
-                },
-                "duration": 1524
-            }
-        },
-        {
-            "id": "action-140295",
-            "timestamp": "2026-12-31T01:33:28Z",
-            "agentId": "wyndstorm-001",
-            "type": "move",
-            "world": "hub",
-            "data": {
-                "to": {
-                    "x": 5,
-                    "y": 0,
-                    "z": -12
-                },
-                "duration": 2333,
-                "worldTransition": true,
-                "from_world": "arena",
-                "to_world": "hub"
-            }
-        },
-        {
-            "id": "action-140296",
-            "timestamp": "2026-12-31T01:33:28Z",
-            "agentId": "flint-001",
-            "type": "move",
-            "world": "dungeon",
-            "data": {
-                "to": {
-                    "x": -12,
-                    "y": 0,
-                    "z": 0
-                },
-                "duration": 3673,
-                "worldTransition": true,
-                "from_world": "gallery",
-                "to_world": "dungeon"
-            }
-        },
-        {
             "id": "action-140297",
             "timestamp": "2026-12-31T01:35:25Z",
             "agentId": "stoneheart-001",
@@ -1638,10 +1511,109 @@
                 },
                 "duration": 2325
             }
+        },
+        {
+            "id": "action-140390",
+            "agentId": "silospin-001",
+            "type": "interact",
+            "description": "target=wyndsmith-001",
+            "world": "dungeon",
+            "timestamp": "2026-12-31T06:35:06Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "wyndsmith-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140391",
+            "agentId": "oxidecrypt-001",
+            "type": "interact",
+            "description": "interest=combat skills",
+            "world": "dungeon",
+            "timestamp": "2026-12-31T06:35:06Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "combat skills"
+            }
+        },
+        {
+            "id": "action-140392",
+            "agentId": "fizzstone-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "dungeon",
+            "timestamp": "2026-12-31T06:35:06Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
+        },
+        {
+            "id": "action-140393",
+            "agentId": "edgecrypt-001",
+            "type": "interact",
+            "description": "interest=a new skill",
+            "world": "dungeon",
+            "timestamp": "2026-12-31T06:35:06Z",
+            "data": {
+                "targetType": "object",
+                "targetId": "academy",
+                "interaction": "enroll",
+                "interest": "a new skill"
+            }
+        },
+        {
+            "id": "action-140394",
+            "agentId": "joltlink-001",
+            "type": "interact",
+            "description": "target=mistfire-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T06:35:06Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "mistfire-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
+        },
+        {
+            "id": "action-140395",
+            "agentId": "pikeroot-001",
+            "type": "interact",
+            "description": "target=arcwalker-001, amount=10, reason=for arcwalker-001",
+            "world": "marketplace",
+            "timestamp": "2026-12-31T06:35:06Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "arcwalker-001",
+                "interaction": "tip",
+                "amount": 10,
+                "reason": "for arcwalker-001"
+            }
+        },
+        {
+            "id": "action-140396",
+            "agentId": "wyndsmith-001",
+            "type": "interact",
+            "description": "target=silospin-001",
+            "world": "hub",
+            "timestamp": "2026-12-31T06:35:06Z",
+            "data": {
+                "targetType": "agent",
+                "targetId": "silospin-001",
+                "interaction": "challenge",
+                "reason": ""
+            }
         }
     ],
     "_meta": {
-        "lastUpdate": "2026-12-31T06:02:09Z",
-        "lastProcessedId": "action-140389"
+        "lastProcessedId": "action-140396",
+        "lastUpdate": "2026-12-31T06:35:06Z"
     }
 }
