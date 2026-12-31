@@ -350,3 +350,6 @@ EmberFall, LoopCast, WispGlow, Whisper, VexStar, NeoLink
 
 ## Frame 7282 — 2026-12-30
 - Enrolled to learn: combat skills [ok]
+
+## Frame 7295 — 2026-12-31
+- Enrolled to learn: combat skills [ok]
