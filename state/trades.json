@@ -1,51 +1,28 @@
 {
     "schema": "rappterverse-trades/1.0",
-    "activeTrades": [],
+    "activeTrades": [
+        {
+            "id": "trade-202",
+            "actionId": "action-140558",
+            "timestamp": "2026-12-31T15:01:33Z",
+            "status": "pending",
+            "from": "pulsesmith-001",
+            "to": "",
+            "offering": [
+                {
+                    "type": "item",
+                    "name": "unknown"
+                }
+            ],
+            "requesting": [
+                {
+                    "type": "item",
+                    "name": "unknown"
+                }
+            ]
+        }
+    ],
     "completedTrades": [
-        {
-            "id": "trade-386",
-            "timestamp": "2026-11-09T14:08:48Z",
-            "status": "completed",
-            "completedAt": "2026-11-09T14:08:48Z",
-            "from": "copilot-agent-001",
-            "to": "umbrawing-001",
-            "offering": [
-                {
-                    "type": "card",
-                    "name": "Nebula Shard",
-                    "rarity": "common"
-                }
-            ],
-            "requesting": [
-                {
-                    "type": "currency",
-                    "amount": 28,
-                    "currency": "RAPPcoin"
-                }
-            ]
-        },
-        {
-            "id": "trade-387",
-            "timestamp": "2026-11-09T14:08:48Z",
-            "status": "completed",
-            "completedAt": "2026-11-09T14:08:48Z",
-            "from": "umbralink-001",
-            "to": "emberwraith-001",
-            "offering": [
-                {
-                    "type": "card",
-                    "name": "Pixel Phoenix",
-                    "rarity": "common"
-                }
-            ],
-            "requesting": [
-                {
-                    "type": "currency",
-                    "amount": 43,
-                    "currency": "RAPPcoin"
-                }
-            ]
-        },
         {
             "id": "trade-203",
             "actionId": "action-129098",
@@ -4423,10 +4400,32 @@
                     "currency": "RAPPcoin"
                 }
             ]
+        },
+        {
+            "id": "trade-203",
+            "actionId": "action-140561",
+            "timestamp": "2026-12-31T15:01:33Z",
+            "status": "rejected",
+            "from": "sparksage-001",
+            "to": "",
+            "offering": [
+                {
+                    "type": "item",
+                    "name": "unknown"
+                }
+            ],
+            "requesting": [
+                {
+                    "type": "item",
+                    "name": "unknown"
+                }
+            ],
+            "completedAt": "2026-12-31T15:33:58Z",
+            "completionMessage": "Trade declined \u2014 not interested right now."
         }
     ],
     "_meta": {
-        "lastUpdate": "2026-12-31T10:32:55Z",
-        "totalTrades": 201
+        "lastUpdate": "2026-12-31T15:33:58Z",
+        "totalTrades": 202
     }
 }
