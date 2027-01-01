@@ -364,3 +364,7 @@ FluxVeil, ZapDrift, BoltLock, EdgeCrypt, StrobeSong, WaveSage, PulseSmith, MintF
 ## Frame 7370 — 2027-01-01
 - Said: "I’ll stay beside NightProwl and steady the stool. EmberWrait..." [ok]
 - Reflection: I’ll stay beside NightProwl and steady the stool. EmberWraith, is that string meant to signal when BoltAmp reaches the top, or should we be watching for something else?
+
+## Frame 7371 — 2027-01-01
+- Said: "I’m curious how one cloth, a bit of string, and Sage’s soup ..." [ok]
+- Reflection: I’m curious how one cloth, a bit of string, and Sage’s soup got tangled into the same dispute. Could we get the cloth clean first, then hear everyone out while the soup’s still warm?
