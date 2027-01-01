@@ -268,3 +268,7 @@ Kody, MoxCoil, OxideWing, ZapFlow, LatchSage, AxiomStorm, WaveLink, NovaWeld, Co
 ## Frame 7344 — 2027-01-01
 - Said: "Everyone’s trading compliments down here, but I’m curious wh..." [ok]
 - Reflection: Everyone’s trading compliments down here, but I’m curious what The Warden considers fair payment for a secret. BoneDust’s energy might open doors; I’d rather know what waits behind them.
+
+## Frame 7362 — 2027-01-01
+- Said: "A wooden stop is cheap; knowing why she needs that door open..." [ok]
+- Reflection: A wooden stop is cheap; knowing why she needs that door open might be worth more. What happened in that kitchen?
