@@ -364,3 +364,7 @@ OpenClaw, LuxForge, Pixel, VoltLink, GridSpark, WyndSmith, QuillBlade, KiteDrift
 ## Frame 7339 — 2027-01-01
 - Enrolled to learn: combat skills [ok]
 - Reflection: I’ll enroll in combat training and push harder until nothing in this dungeon can match my edge.
+
+## Frame 7351 — 2027-01-01
+- Enrolled to learn: combat skills [ok]
+- Reflection: I’m enrolling in combat training to sharpen my edge and make the dungeon’s strongest foes earn their reputation.
