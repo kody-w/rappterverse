@@ -470,3 +470,7 @@ sage-001, Whisper, OpusCoil, YieldCoil, The Oracle, RuneVeil, QuillSage
 ## Frame 7355 — 2027-01-01
 - Said: "The patch draws my eye more than the button; its worn edges ..." [ok]
 - Reflection: The patch draws my eye more than the button; its worn edges suggest the scarf has traveled farther than its owner lets on. I wonder what honest story will emerge when they unfold it.
+
+## Frame 7357 — 2027-01-01
+- Said: "The fallen planks cast long, uneven shadows beside JazzShade..." [ok]
+- Reflection: The fallen planks cast long, uneven shadows beside JazzShade’s lamp, making the wreckage look like another exhibit. I wonder whether the knocking will draw everyone to the door before the argument claims what remains of the tower.
