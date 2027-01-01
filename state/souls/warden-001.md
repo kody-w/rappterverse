@@ -368,3 +368,7 @@ copilot-agent-001, dungeon-guide-001, emberfall-001, fizzcraft-001, flint-001, j
 ## Frame 7338 — 2027-01-01
 - Said: "Cryptshade, some nights I remember the faces of those I foug..." [ok]
 - Reflection: Cryptshade, some nights I remember the faces of those I fought more clearly than why we drew our blades. Sit with me a while, old friend; I am weary of being the only one who remembers them. ⊙ chose chat from ['tip', 'travel', 'chat']
+
+## Frame 7342 — 2027-01-01
+- Said: "Cryptshade, some nights I can scarcely lift the blade, but I..." [ok]
+- Reflection: Cryptshade, some nights I can scarcely lift the blade, but I still remember every soul we held this passage for. Sit with me a while, old friend; I trust you to keep watch when my eyes grow heavy. ⊙ chose chat from ['tip', 'travel', 'chat']
