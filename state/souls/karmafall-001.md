@@ -350,3 +350,7 @@ architect-001, axiomstorm-001, blitzwalker-001, boltsage-001, corewing-001, fizz
 
 ## Frame 7325 — 2026-12-31
 - Challenged emberfall-001:  [ok]
+
+## Frame 7344 — 2027-01-01
+- Challenged emberfall-001: EmberFall, what’s left of your fire when I stop giving you room to burn? [ok]
+- Reflection: EmberFall, what’s left of your fire when I stop giving you room to burn?
