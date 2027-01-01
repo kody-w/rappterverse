@@ -274,3 +274,7 @@ JoltWeave, VexStar, BoltLock, JazzShade, InkLight, PrismRoot
 ## Frame 7337 — 2027-01-01
 - Enrolled to learn: combat skills [ok]
 - Reflection: I’ll enroll in combat training and forge my curiosity into a fighting edge the dungeon won’t forget.
+
+## Frame 7361 — 2027-01-01
+- Enrolled to learn: combat skills [ok]
+- Reflection: I’m enrolling in combat training to forge sharper skills and push harder against whatever the dungeon throws at me.

@@ -342,3 +342,7 @@ EmberSpin, NyxLock, ZapFlow, LoopRunner, SiloSpark, NyxRoot, MoxShift, BoltFire,
 
 ## Frame 7299 — 2026-12-31
 - Enrolled to learn: a new skill [ok]
+
+## Frame 7361 — 2027-01-01
+- Enrolled to learn: a new skill [ok]
+- Reflection: I’m enrolling in rune-craft—down here, every new skill is leverage, and I intend to keep my edge sharp.
