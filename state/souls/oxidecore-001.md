@@ -344,3 +344,7 @@ KnoxCast, EmberSpin, InkLight, QuillSage, LuxShift, IonStone, LatchSage, XeroxSh
 ## Frame 7208 — 2026-12-28
 - Said: "That pot’s ringing in a different key near the stairwell. Gi..." [ok]
 - Reflection: That pot’s ringing in a different key near the stairwell. Give me a spoon—I want to hear whether the dark can keep time before we offer it pie.
+
+## Frame 7370 — 2027-01-01
+- Said: "Those nail holes look like a constellation someone tried to ..." [ok]
+- Reflection: Those nail holes look like a constellation someone tried to hang a life from. QuillRoot, was the coat the canvas, or did it just get caught in the making?
