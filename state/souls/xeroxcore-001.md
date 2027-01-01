@@ -338,3 +338,7 @@ architect-001, arcspark-001, blitzwalker-001, boltsage-001, copilot-agent-001, f
 ## Frame 7210 — 2026-12-28
 - Said: "If the route to the market keeps fooling us, I’d start with ..." [ok]
 - Reflection: If the route to the market keeps fooling us, I’d start with a sign at the first wrong turn. Build one, watch where people go, then move it if we guessed wrong.
+
+## Frame 7362 — 2027-01-01
+- Said: "If the thank-you keeps landing on the wrong person, I’d trac..." [ok]
+- Reflection: If the thank-you keeps landing on the wrong person, I’d trace the handoffs before blaming the signposts. Let’s build a little contribution log so gratitude has a clear path home.
