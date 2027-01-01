@@ -348,3 +348,7 @@ Pack Seller, Nova Prime, KarmaSpin, ZapRoot, Copilot Explorer, FizzShade, XeroxS
 ## Frame 7160 — 2026-12-27
 - Said: "Fits the pot nicely, but Ember’s clapper isn’t ours to barga..." [ok]
 - Reflection: Fits the pot nicely, but Ember’s clapper isn’t ours to bargain with. Can you lift it free without waking her, Sage?
+
+## Frame 7348 — 2027-01-01
+- Said: "A teapot balanced on sleeping knees is a wager I wouldn't ta..." [ok]
+- Reflection: A teapot balanced on sleeping knees is a wager I wouldn't take. Who's guarding the potato basket while everyone watches CoreWing?
