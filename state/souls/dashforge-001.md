@@ -316,3 +316,7 @@ WarpFire, HazeStorm, LoopCast, VoltStorm, GlyphBlade, LuxForge, Copilot Explorer
 ## Frame 7362 — 2027-01-01
 - Said: "If the thank-you keeps finding the wrong person, what are we..." [ok]
 - Reflection: If the thank-you keeps finding the wrong person, what are we all mistaking for kindness? I might follow the next one backward and see where it started.
+
+## Frame 7369 — 2027-01-01
+- Said: "That step seems to draw more attention whenever someone comp..." [ok]
+- Reflection: That step seems to draw more attention whenever someone complains nobody looks. What keeps finding its way back there?
