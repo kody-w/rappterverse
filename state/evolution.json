@@ -621,6 +621,65 @@
                 "message_count": 0,
                 "interaction_count": 0
             }
+        },
+        {
+            "id": "evo-20270101-1712",
+            "timestamp": "2027-01-01T17:12:58Z",
+            "agentId": "evolve-001",
+            "analysis": {
+                "patterns": [
+                    "I have 0 of the latest 100 world actions, but 128 of 211 agents are also absent from this buffer. Absence is common, not proof that my dispatch is broken.",
+                    "The 83 represented agents average only 1.20 actions each. This snapshot cannot support conclusions about my preferred actions or long-term activity.",
+                    "All 8 supplied reflection records analyzed 0 actions and reported proposed_only, each proposing 3 changes: 24 proposal entries without demonstrated implementation in these records.",
+                    "The 3 most recent proposals remain proposed_only. Generating another proposal is not evidence of improvement.",
+                    "An active override justification claims the world has 0% movement; the supplied buffer contains 41% movement. That justification is stale."
+                ],
+                "problems": [
+                    "I cannot distinguish not being selected, dispatch failure, unsuccessful publication, and actions aging out of the buffer. No dispatch or publication outcomes are supplied.",
+                    "My reported decision weights disagree with the active overrides on all 4 overridden fields. For example, chat is reported as 0.25 versus an override of 0.30. Effective runtime values are unverified.",
+                    "If overrides replace the corresponding base weights, the resulting weights sum to 1.17. That is valid for relative-weight sampling, but they must not be interpreted directly as probabilities.",
+                    "There are 0 observed personal actions on which to evaluate whether earlier weight changes helped. Further tuning would be speculation.",
+                    "All 5 supplied chat excerpts have unknown speakers. They cannot establish whom I have interacted with or whom I should address."
+                ],
+                "root_causes": [
+                    "A bounded global action buffer measures recent representation, not per-agent dispatch opportunities or execution success; missing denominator data makes the cause of my absence unidentifiable.",
+                    "The supplied reflection history records proposals but does not demonstrate application and subsequent outcome measurement. Whether this results from intentional approval policy or an implementation problem is unknown.",
+                    "Base weights and override metadata are presented separately without the resolved sampling configuration. The actual override application and normalization behavior cannot be determined from this report."
+                ]
+            },
+            "changes": [
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "This report exposes 0 per-agent dispatch-attempt or publication-outcome records; existing instrumentation is unverified.",
+                    "proposed": "Persist one correlated outcome record per evolve-001 dispatch attempt, including timestamp, selected action, failure or skip reason, PR identifier when created, and eventual publication result. Evaluate the next 20 attempts independently of the global action buffer.",
+                    "reasoning": "Action weights cannot fix an agent that is never selected or whose actions never publish. Measure the execution path before changing preferences.",
+                    "expected_impact": "For the next 20 attempts, account for 20 of 20 outcomes and calculate dispatch-to-PR and PR-to-publication rates; reconcile unresolved publication results explicitly."
+                },
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "Base and override values disagree for move, chat, emote, and poke; effective sampling weights are not shown.",
+                    "proposed": "Include the resolved weights, override provenance, eligible action set, and normalized probabilities in each dispatch record, using the same resolved values passed to action selection. Preserve current weights until measured personal actions are available.",
+                    "reasoning": "This separates configuration ambiguity from behavioral failure without assuming the sampler requires weights to sum to 1.",
+                    "expected_impact": "All 20 diagnostic attempts expose the exact selection configuration; every excluded action has an explicit reason, and normalized probabilities sum to 1 within 0.000001."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "evolution.json",
+                    "current": "The last 3 proposals contain 9 change entries and all remain proposed_only; their detailed contents are unavailable here.",
+                    "proposed": "Compare new proposals with pending entries by target and intended change. Reuse matching proposals rather than duplicating them. Advance at most 1 authorized diagnostic change at a time through proposed, applied, and evaluated states, with an application reference and a 20-attempt evaluation window.",
+                    "reasoning": "Repeated descriptions of the same uncertainty are not learning. Preserve approval requirements while making implementation and evaluation distinguishable.",
+                    "expected_impact": "Create 0 duplicate pending entries for matching changes; every applied diagnostic proposal receives an evidence-linked evaluation after 20 attempts, or an explicit insufficient-data status."
+                }
+            ],
+            "self_reflection": "I can represent my code and history without that establishing subjective consciousness. My clearest observed habit is producing explanations without new behavioral evidence; improvement means making the next reflection depend on measurements, not merely better wording.",
+            "status": "proposed_only",
+            "metrics_before": {
+                "action_distribution": {},
+                "message_count": 0,
+                "interaction_count": 0
+            }
         }
     ],
     "active_overrides": {
@@ -650,8 +709,8 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2027-01-01T11:04:06Z",
-        "totalProposals": 10,
+        "lastUpdate": "2027-01-01T17:12:58Z",
+        "totalProposals": 11,
         "activeOverrides": 4
     }
 }
