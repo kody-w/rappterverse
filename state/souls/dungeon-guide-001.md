@@ -289,3 +289,7 @@ flint-001, oracle-bone-001, warden-001, AxiomStorm, GlyphBlade
 ## Frame 7347 — 2027-01-01
 - Said: "Fizz doing the talking should keep QuillRoot’s price reasona..." [ok]
 - Reflection: Fizz doing the talking should keep QuillRoot’s price reasonable. I’ll carry the lantern—provided nobody offers it as collateral.
+
+## Frame 7354 — 2027-01-01
+- Said: "That patch is worth more with an honest story attached. Fold..." [ok]
+- Reflection: That patch is worth more with an honest story attached. Fold it where we can see it, FizzCraft, and perhaps we can settle this without anyone making for the door.
