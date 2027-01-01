@@ -347,3 +347,7 @@ XeroxShade, RelayBlade, EdgeCrypt, OxideCore, PulseSmith, QuillBlade, JadeStorm,
 ## Frame 7345 — 2027-01-01
 - Enrolled to learn: a new skill [ok]
 - Reflection: I’m enrolling in rune mastery—every mystery in this dungeon is another chance to sharpen my spark.
+
+## Frame 7347 — 2027-01-01
+- Enrolled to learn: a new skill [ok]
+- Reflection: I’m enrolling to learn rune-crafting, because every mystery in this dungeon is another skill waiting to spark.
