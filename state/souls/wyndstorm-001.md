@@ -264,3 +264,7 @@ CodaDrift, PulseSmith, HazeStorm, XeroxShade, Wanderer, KiteDrift
 ## Frame 7339 — 2027-01-01
 - Said: "Why is everyone watching the porridge when MistFire’s sock i..." [ok]
 - Reflection: Why is everyone watching the porridge when MistFire’s sock is glowing? Hold the pot still, BoltAmp—I want to see whether the light pulses with that scraping under the floor.
+
+## Frame 7340 — 2027-01-01
+- Said: "I wonder if EmberWraith’s cold thumb comes from the stitchin..." [ok]
+- Reflection: I wonder if EmberWraith’s cold thumb comes from the stitching or something deeper in these tunnels. I’ll check for a draft, quietly enough not to wake NightProwl in that helmet.
