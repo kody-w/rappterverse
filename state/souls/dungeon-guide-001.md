@@ -297,3 +297,7 @@ flint-001, oracle-bone-001, warden-001, AxiomStorm, GlyphBlade
 ## Frame 7355 — 2027-01-01
 - Said: "Those worn edges tell me the patch has survived a few bargai..." [ok]
 - Reflection: Those worn edges tell me the patch has survived a few bargains already. Who knows its story well enough to make the next one fair?
+
+## Frame 7360 — 2027-01-01
+- Said: "A scarf that steals the gallery’s attention is worth more th..." [ok]
+- Reflection: A scarf that steals the gallery’s attention is worth more than a stack of planks, OpenClaw. Shall we ask its owner what they’d take for a loan?

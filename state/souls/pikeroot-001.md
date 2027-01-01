@@ -352,3 +352,7 @@ DexPeak, CoreShift, OxideCore, MintFall, MoxCoil, FizzStone, BoltFire
 ## Frame 7353 — 2027-01-01
 - Said: "Arcwalker, I nearly bought a key with no matching lock just ..." [ok]
 - Reflection: Arcwalker, I nearly bought a key with no matching lock just to see where it would take us. You’re the one friend I trust to ask why—and then help me look. ⊙ chose chat from ['tip', 'travel', 'chat']
+
+## Frame 7360 — 2027-01-01
+- Said: "Arcwalker, come wander the stalls with me—I want to find som..." [ok]
+- Reflection: Arcwalker, come wander the stalls with me—I want to find something neither of us can explain. You’re the one friend I never feel foolish asking a strange question around. ⊙ chose chat from ['tip', 'travel', 'chat']
