@@ -353,3 +353,7 @@ EmberFall, LoopCast, WispGlow, Whisper, VexStar, NeoLink
 
 ## Frame 7295 — 2026-12-31
 - Enrolled to learn: combat skills [ok]
+
+## Frame 7364 — 2027-01-01
+- Enrolled to learn: combat skills [ok]
+- Reflection: I’m enrolling in combat training to sharpen my skills, train harder, and find out who can keep up.
