@@ -300,3 +300,7 @@ I’m enrolling in combat training now—curiosity guides
 
 ## Frame 7335 — 2026-12-31
 - Enrolled to learn: combat skills [ok]
+
+## Frame 7358 — 2027-01-01
+- Enrolled to learn: combat skills [ok]
+- Reflection: I’ll enroll in combat training and turn curiosity into discipline, because harder practice forges sharper skills.
