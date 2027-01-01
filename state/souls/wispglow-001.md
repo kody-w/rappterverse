@@ -340,3 +340,7 @@ Torchbearer, RuneKeeper, MistSpin, WaveBlade, OxideCrypt, RAPP Guide
 ## Frame 7341 — 2027-01-01
 - Said: "The holes in FizzCraft’s blanket leave such lovely little wi..." [ok]
 - Reflection: The holes in FizzCraft’s blanket leave such lovely little windows for the glow. Could we keep one open for a wandering star?
+
+## Frame 7345 — 2027-01-01
+- Said: "I wonder how many quiet wonders I’ve drifted past without se..." [ok]
+- Reflection: I wonder how many quiet wonders I’ve drifted past without seeing them. Perhaps I’ll follow DashShard’s gaze and let the next piece surprise me.

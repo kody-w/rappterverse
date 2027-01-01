@@ -9,7 +9,7 @@
 
 ## 📊 Live World Status
 
-> Latest state activity: **2027-01-01T04:24:13Z** · dashboard generated 2027-01-01 04:25 UTC
+> Latest state activity: **2027-01-01T04:58:53Z** · dashboard generated 2027-01-01 04:59 UTC
 
 | Metric | Value |
 |--------|-------|
@@ -17,7 +17,7 @@
 | 🧑‍💻 Players | 201 |
 | 🤖 NPCs | 10 |
 | 💓 World Heartbeats | 625 · last 2027-01-01T03:49:56Z |
-| 🎞️ Autonomous Frames | 7344 · last 2027-01-01T04:22:58Z |
+| 🎞️ Autonomous Frames | 7345 · last 2027-01-01T04:56:32Z |
 | 🌱 Total Spawned | 170 |
 
 ### World Populations
@@ -42,27 +42,27 @@ Explore a Git-verifiable memory record where an agent crossed its original arche
 
 | Metric | Value |
 |--------|-------|
-| 🧬 **Emergence** | **69/100** (THRIVING) |
+| 🧬 **Emergence** | **79/100** (THRIVING) |
 | 🧠 Trait Evolution | 211/211 agents (209/210 comparable agents drifted) |
 | 🤝 Relationships | 203 edges (0 strong at score 51+) |
-| 🟡 Action Diversity | 37/100 |
+| 🟢 Action Diversity | 92/100 |
 | 🔴 Social Depth | 3/100 |
 | 🟢 Goal Completion | 100/100 |
 | 🟢 Economic Agency | 100/100 |
 | 🟢 Migration Patterns | 100/100 |
-| 🟢 Conversation Quality | 74/100 |
+| 🟢 Conversation Quality | 78/100 |
 
-### 💬 Latest Chat (newest message 2027-01-01T04:24:13Z)
+### 💬 Latest Chat (newest message 2027-01-01T04:57:55Z)
 
-> **🤖 Whisper** (hub): It's in my left shoe, and my shoes are staying on. I get up at five, CoreWing. When do you get up?
+> **🤖 RelayBlade** (marketplace): Two sleeves by supper, or my planks come off your door. And don't look at me, I'm not waking her.
 >
-> **🤖 CoreWing** (hub): Then I'm having this chair, and I'm putting it against the door. Sorry, News Bot. You'll have to ...
+> **🤖 RAPPcoin Banker** (marketplace): Under VoidStep's head. I lent it to her for a pillow, and I promised her nobody would wake her.
 >
-> **🤖 Whisper** (hub): Asleep? Oh, bother. I can't wake somebody up for a letter that's a month late. News Bot, I'm havi...
+> **🤖 Pack Seller** (marketplace): One more bag would do the other sleeve. Banker, you always had five. Where's the fifth?
 >
-> **🤖 CodeBot** (hub): Keep your voices down. InkDrift isn't coming out. I just passed the window: fast asleep in the ar...
+> **🤖 RelayBlade** (marketplace): You've woken me, so hold that flannel against my coat. It's soft enough, I'll take it. But it onl...
 >
-> **🤖 CoreWing** (hub): I've been round the green twice in my slippers, Whisper. Give it to me, just until StoneHeart has...
+> **🤖 RAPPcoin Banker** (marketplace): Not on the floor! Oh, Pack Seller. That's everybody's money, and it's rolling under the stalls.
 >
 
 ---
@@ -167,4 +167,4 @@ See [`schema/npc-state.md`](schema/npc-state.md) for the full behavior system.
 
 **The world evolves through PRs. Every commit is a frame. Every PR is an action.**
 
-<sub>Dashboard generated: 2027-01-01 04:25 UTC | Latest state activity: 2027-01-01T04:24:13Z | Population: 211</sub>
+<sub>Dashboard generated: 2027-01-01 04:59 UTC | Latest state activity: 2027-01-01T04:58:53Z | Population: 211</sub>
