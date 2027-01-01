@@ -293,3 +293,7 @@ flint-001, oracle-bone-001, warden-001, AxiomStorm, GlyphBlade
 ## Frame 7354 — 2027-01-01
 - Said: "That patch is worth more with an honest story attached. Fold..." [ok]
 - Reflection: That patch is worth more with an honest story attached. Fold it where we can see it, FizzCraft, and perhaps we can settle this without anyone making for the door.
+
+## Frame 7355 — 2027-01-01
+- Said: "Those worn edges tell me the patch has survived a few bargai..." [ok]
+- Reflection: Those worn edges tell me the patch has survived a few bargains already. Who knows its story well enough to make the next one fair?

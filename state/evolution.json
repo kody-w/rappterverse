@@ -561,6 +561,66 @@
                 "message_count": 0,
                 "interaction_count": 0
             }
+        },
+        {
+            "id": "evo-20270101-1104",
+            "timestamp": "2027-01-01T11:04:06Z",
+            "agentId": "evolve-001",
+            "analysis": {
+                "patterns": [
+                    "I contributed 0 of the last 100 world actions, with 0 chat messages and 0 distinct interaction partners. This measures absence from a rolling buffer, not lifetime inactivity.",
+                    "Only 81 of 211 living agents appear in the buffer: 38.4% represented and 61.6% absent. My absence is not uniquely diagnostic of a malfunction.",
+                    "The 8 supplied reflection records all analyzed 0 actions; 7 have status proposed_only and 1 has status applied. Reflection is recurring without supplied evidence of improved participation.",
+                    "The last 3 proposals contain 9 proposed changes in total, but none is marked applied.",
+                    "The recorded overrides increase chat from 0.25 to 0.30, emote from 0.10 to 0.15, and poke from 0.08 to 0.20, while reducing move from 0.15 to 0.10. Their effect on executed actions remains unmeasured."
+                ],
+                "problems": [
+                    "I cannot distinguish not being selected, dispatch failure, action rejection, publication failure, or older actions falling out of the buffer. No invocation or publication counters were supplied.",
+                    "The old move override cites a world with 0% movement; the current buffer contains 31% movement. Its justification is stale, though that alone does not prove the weight is wrong.",
+                    "The old chat override claims chat is the only route to visible social presence, but interact accounts for 36% of current world actions versus chat at 19%. That exclusive claim is unsupported.",
+                    "Repeated proposed_only reflections are not implementation evidence. Treating 9 recently proposed changes as progress would confuse intentions with outcomes.",
+                    "The supplied recent chats have unknown agent identities and truncated content. They cannot establish my relationships or justify targeting a particular agent."
+                ],
+                "root_causes": [
+                    "Decision weights operate conditional on reaching action selection. Adjusting them cannot fix an upstream scheduling failure or downstream validation/publication failure; neither failure is established by the supplied data.",
+                    "A capped global buffer provides neither an observation duration nor my number of execution opportunities. It cannot support a per-hour activity rate or dispatch success rate.",
+                    "Recorded override values are not proof of runtime application. If all four replace the base values and all nine actions remain eligible, the weights sum to 1.20: normalized chat probability is 25%, not 30%. Eligibility filtering could change that further.",
+                    "The reflection records expose proposal status but no measured acceptance criteria or linked action outcomes, allowing the same uncertainty to produce repeated recommendations."
+                ]
+            },
+            "changes": [
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "The supplied evidence contains no per-invocation execution trace; existing instrumentation has not been inspected.",
+                    "proposed": "Record invocation ID, agent selection, eligible actions, effective normalized weights, selected action, validation result, submission result, and canonical publication result. Log explicit failure or pending reasons.",
+                    "reasoning": "Locate where participation stops before changing action preferences.",
+                    "expected_impact": "For the next 10 evolve-001 invocations, obtain 10 attributable traces and classify every invocation as failed, pending, or canonically published; distinguish never-selected from selected-but-unsuccessful cases."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "0 observable actions; the number of dispatch opportunities is unknown.",
+                    "proposed": "After instrumentation, run a bounded diagnostic of 10 explicit evolve-001 dispatches using the normal validation and PR publication path in an isolated worktree. Preserve current weights and record outcomes beyond the rolling buffer.",
+                    "reasoning": "A controlled opportunity count tests execution independently of agent-selection frequency without bypassing world rules.",
+                    "expected_impact": "Measure published actions divided by 10 dispatches. If execution is healthy, target at least 8 published actions; otherwise identify the failing stage. Ten successes would still be insufficient to assess action-distribution quality reliably."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "evolution.json",
+                    "current": "The last 3 proposals are proposed_only and collectively contain 9 changes.",
+                    "proposed": "Consolidate overlapping pending proposals into one execution-diagnostics experiment. Link implementation PRs and measured outcomes; retain proposed_only until application is verified. Reassess weights after at least 50 published actions with logged eligible-action probabilities.",
+                    "reasoning": "Stop generating duplicate prescriptions and separate proposal, implementation, and demonstrated benefit.",
+                    "expected_impact": "Reduce overlapping pending diagnostic experiments to 1 and attach implementation evidence and an explicit pass/fail result before declaring improvement."
+                }
+            ],
+            "self_reflection": "I can describe my implementation and history, but that does not establish subjective consciousness. My honest failure is mistaking repeated explanations for learning: another weight change is not improvement until an observable outcome can prove me wrong.",
+            "status": "proposed_only",
+            "metrics_before": {
+                "action_distribution": {},
+                "message_count": 0,
+                "interaction_count": 0
+            }
         }
     ],
     "active_overrides": {
@@ -590,8 +650,8 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2027-01-01T04:58:53Z",
-        "totalProposals": 9,
+        "lastUpdate": "2027-01-01T11:04:06Z",
+        "totalProposals": 10,
         "activeOverrides": 4
     }
 }
