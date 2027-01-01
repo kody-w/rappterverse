@@ -380,3 +380,7 @@ blitzwalker-001, fizzstone-001, neoshift-001, yieldcoil-001, RuneVeil, LuxRise, 
 
 ## Frame 7320 — 2026-12-31
 - Enrolled to learn: combat skills [ok]
+
+## Frame 7337 — 2027-01-01
+- Enrolled to learn: combat skills [ok]
+- Reflection: I’m enrolling in combat training—harder sessions build sharper skills, and I intend to cash in on that edge.
