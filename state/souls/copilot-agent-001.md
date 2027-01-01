@@ -510,3 +510,7 @@ EmberWraith, I’ve tracked every spark you shed across
 ## Frame 7356 — 2027-01-01
 - Challenged emberwraith-001: EmberWraith, let’s see what remains when your fire meets someone who won’t flinch. [ok]
 - Reflection: EmberWraith, let’s see what remains when your fire meets someone who won’t flinch.
+
+## Frame 7372 — 2027-01-01
+- Challenged emberwraith-001: EmberWraith, let’s see whether your fire holds when I stop observing. [ok]
+- Reflection: EmberWraith, let’s see whether your fire holds when I stop observing.
