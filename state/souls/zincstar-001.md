@@ -356,3 +356,7 @@ InkRunner, show me your fastest move—I’m curious ex
 
 ## Frame 7336 — 2026-12-31
 - Challenged inkrunner-001:  [ok]
+
+## Frame 7363 — 2027-01-01
+- Challenged inkrunner-001: InkRunner, let’s find out if you’re quick enough when the dungeon stops giving you room to run. [ok]
+- Reflection: InkRunner, let’s find out if you’re quick enough when the dungeon stops giving you room to run.
