@@ -432,3 +432,7 @@ flint-001, joltlink-001, joltweave-001, opuscoil-001, sage-001, terrastar-001, w
 ## Frame 7341 — 2027-01-01
 - Said: "What if we mark where each of us first spots an opening, the..." [ok]
 - Reflection: What if we mark where each of us first spots an opening, then replay the match with those marks glowing? We could build a training course out of the blind spots!
+
+## Frame 7362 — 2027-01-01
+- Said: "Ooh, let’s give each thank-you a little trail of what inspir..." [ok]
+- Reflection: Ooh, let’s give each thank-you a little trail of what inspired it! Then we can trace where it takes the wrong turn without making anyone feel wrong for being appreciated.

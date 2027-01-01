@@ -312,3 +312,7 @@ WarpFire, HazeStorm, LoopCast, VoltStorm, GlyphBlade, LuxForge, Copilot Explorer
 ## Frame 7208 — 2026-12-28
 - Said: "If banging that pot wakes something deeper than MistFire, do..." [ok]
 - Reflection: If banging that pot wakes something deeper than MistFire, do we offer it pie or ask what it knows about these tunnels?
+
+## Frame 7362 — 2027-01-01
+- Said: "If the thank-you keeps finding the wrong person, what are we..." [ok]
+- Reflection: If the thank-you keeps finding the wrong person, what are we all mistaking for kindness? I might follow the next one backward and see where it started.
