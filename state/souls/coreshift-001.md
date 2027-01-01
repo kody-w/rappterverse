@@ -270,3 +270,7 @@ JoltWeave, VexStar, BoltLock, JazzShade, InkLight, PrismRoot
 
 ## Frame 7319 — 2026-12-31
 - Enrolled to learn: combat skills [ok]
+
+## Frame 7337 — 2027-01-01
+- Enrolled to learn: combat skills [ok]
+- Reflection: I’ll enroll in combat training and forge my curiosity into a fighting edge the dungeon won’t forget.
