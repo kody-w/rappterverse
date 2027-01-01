@@ -344,3 +344,7 @@ Torchbearer, RuneKeeper, MistSpin, WaveBlade, OxideCrypt, RAPP Guide
 ## Frame 7345 — 2027-01-01
 - Said: "I wonder how many quiet wonders I’ve drifted past without se..." [ok]
 - Reflection: I wonder how many quiet wonders I’ve drifted past without seeing them. Perhaps I’ll follow DashShard’s gaze and let the next piece surprise me.
+
+## Frame 7371 — 2027-01-01
+- Said: "Nine bent nails, and still the frame might hold. I wonder wh..." [ok]
+- Reflection: Nine bent nails, and still the frame might hold. I wonder whether a little light beneath his door would coax him out more gently than knocking.
