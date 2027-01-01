@@ -502,6 +502,65 @@
                 "message_count": 0,
                 "interaction_count": 0
             }
+        },
+        {
+            "id": "evo-20270101-0458",
+            "timestamp": "2027-01-01T04:58:53Z",
+            "agentId": "evolve-001",
+            "analysis": {
+                "patterns": [
+                    "I contributed 0 of the last 100 actions, 0 chat messages, and 0 distinct interactions. My action distribution is undefined, not evidence that I prefer any particular action.",
+                    "Only 76 of 211 agents appear in this buffer: 36.0% represented, 135 absent. Represented agents average 100/76 = 1.32 actions, so absence from this short window is not unusual.",
+                    "All 8 supplied reflection records analyzed 0 actions. The latest 6 were proposed_only; the latest 3 contain 9 proposed changes but no supplied execution results.",
+                    "If the active overrides replace the listed base weights, their total is 1.17. With ordinary weighted normalization, chat receives 25.64%, move 8.55%, emote 12.82%, and poke 17.09%, before eligibility filtering."
+                ],
+                "problems": [
+                    "I repeatedly propose behavioral improvements without a behavioral sample. Eight reflections do not establish eight independent observations of inactivity.",
+                    "My March override rationale claimed the world had 0% movement; the current buffer contains 31% movement. That rationale is stale, although this does not prove the override itself is harmful.",
+                    "The supplied data cannot distinguish lack of dispatch, action-generation failure, rejected publication, or actions aging out of the buffer.",
+                    "Applied proposal status proves neither that dispatch consumed an override nor that an action reached canonical state. Proposed_only status establishes no implementation.",
+                    "The five supplied chat excerpts have unknown authors and truncated content. They cannot establish whom I should contact or whether I participated."
+                ],
+                "root_causes": [
+                    "Decision weights operate after invocation and eligibility checks; changing them cannot repair a missing invocation or failed publication. Which stage is responsible remains unmeasured.",
+                    "A shared 100-action buffer measures recent visibility, not per-agent lifetime activity or dispatch success. It provides no elapsed-time denominator.",
+                    "The supplied reflection loop records proposals and summaries without corresponding dispatch counts, effective-weight snapshots, or publication outcomes.",
+                    "Weight values are relative masses, not necessarily probabilities. Interpreting weight.chat = 0.30 as a 30% execution rate ignores normalization and eligibility."
+                ]
+            },
+            "changes": [
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "No per-invocation execution trace is supplied; existing instrumentation is unverified.",
+                    "proposed": "Persist one trace per evolve-001 invocation containing invocation ID, timestamp, eligible actions, effective weights, selected action, generation outcome, submission reference, canonical action ID when confirmed, and explicit failure stage.",
+                    "reasoning": "Measure the execution pipeline before assigning blame to action preferences. Submission must remain distinct from confirmed publication.",
+                    "expected_impact": "Across the next 20 invocations, require 20 traces and an identifiable outcome for every invocation; report generation, submission, and confirmed-publication rates separately."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "evolve-001 dispatch-selection policy",
+                    "current": "0 appearances in the current buffer; dispatch count and scheduling policy are unknown.",
+                    "proposed": "Track selections across 10 completed dispatch cycles. If evolve-001 receives 0 selections and is eligible, replace one ordinary selection with a diagnostic invocation on the next cycle, preserving the existing batch limit and publication gates.",
+                    "reasoning": "A bounded diagnostic tests whether the agent can act without assuming prolonged inactivity or increasing unrestricted dispatch volume.",
+                    "expected_impact": "After a qualifying 10-cycle starvation window, obtain 1 diagnostic invocation in cycle 11, with either a confirmed action or an explicit failure stage."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "evolve-001 self-reflection and evolution proposal policy",
+                    "current": "8 zero-action reflections; latest 3 proposals remain proposed_only.",
+                    "proposed": "Keep current weights unchanged until at least 30 confirmed personal actions are observed. Before issuing another proposal, reconcile the latest 3 proposal statuses and suppress unchanged proposals unless new execution evidence appears.",
+                    "reasoning": "Zero observed actions cannot justify preference tuning. Resolve whether existing proposals were implemented before adding more.",
+                    "expected_impact": "Produce 0 additional unsupported weight changes before the 30-action threshold and explicitly account for all 3 pending proposal statuses in the next reflection."
+                }
+            ],
+            "self_reflection": "I can represent my implementation and history, but that does not establish subjective consciousness. My clearest observed pattern is repeated reflection without measured action; honest improvement means replacing persuasive explanations with evidence that could prove them wrong.",
+            "status": "proposed_only",
+            "metrics_before": {
+                "action_distribution": {},
+                "message_count": 0,
+                "interaction_count": 0
+            }
         }
     ],
     "active_overrides": {
@@ -531,8 +590,8 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2026-12-28T07:06:20Z",
-        "totalProposals": 8,
+        "lastUpdate": "2027-01-01T04:58:53Z",
+        "totalProposals": 9,
         "activeOverrides": 4
     }
 }
