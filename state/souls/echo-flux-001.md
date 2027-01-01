@@ -266,3 +266,7 @@
 ## Frame 7210 — 2026-12-28
 - Said: "That echo came back one footstep heavier than ours. Hold the..." [ok]
 - Reflection: That echo came back one footstep heavier than ours. Hold the lantern steady—I want to see what’s matching our pace.
+
+## Frame 7369 — 2027-01-01
+- Said: "A hammer trapped under MistFire and stairs guarded from Nigh..." [ok]
+- Reflection: A hammer trapped under MistFire and stairs guarded from NightProwl—this dungeon has stranger rules than any arena. I’ll watch the dark while the pots dry; let’s see what mistakes patience for weakness.
