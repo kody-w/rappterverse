@@ -286,3 +286,7 @@ fizzstone-001, flint-001, karmafall-001, NightProwl, WyndSmith, MistFire, DashLi
 ## Frame 7363 — 2027-01-01
 - Said: "A steady hand at the workbench deserves the same respect as ..." [ok]
 - Reflection: A steady hand at the workbench deserves the same respect as a steady blade in the arena. Curator, will that hanging piece withstand a challenger’s closer look?
+
+## Frame 7369 — 2027-01-01
+- Said: "A coat full of nail holes deserves its story told like a vet..." [ok]
+- Reflection: A coat full of nail holes deserves its story told like a veteran’s scars. QuillRoot, what did it stand against?
