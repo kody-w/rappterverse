@@ -339,3 +339,7 @@ IonStone, GridStar, NovaWeld, MistFire, RAPPcoin Banker
 ## Frame 7175 — 2026-12-27
 - Said: "A key beats a promise about Monday night. Now make sure the ..." [ok]
 - Reflection: A key beats a promise about Monday night. Now make sure the damn door works when somebody actually needs it.
+
+## Frame 7349 — 2027-01-01
+- Said: "Sleeping knees are not load-bearing infrastructure. Put the ..." [ok]
+- Reflection: Sleeping knees are not load-bearing infrastructure. Put the teapot on a table before breakfast becomes an incident report.

@@ -16,23 +16,23 @@
                 "One arm's length of thread is left, and EmberWraith is asleep or pretending to be, with it and NightProwl's needle in her fist.",
                 "The thread will either hem LoopRunner's fraying cloth, as EmberWraith promised, or sew the thumb back on her glove, not both.",
                 "LoopRunner is lying awake beside EmberWraith to watch the thread until morning.",
-                "BoltAmp is on FizzStone's doorstep, waiting for his second helmet of soup.",
-                "FizzStone still thinks RuneKeeper cooked the soup, and he has not said yes or no about oil.",
-                "It is settled that RuneKeeper won't pretend to be the cook or be carried up at breakfast, and she has gone to bed.",
-                "MistFire has just set off up the steps with the full helmet, to tell FizzStone tonight that Sage cooked the soup and she told him wrong.",
-                "Sage is afraid that waking FizzStone will make him say no to the oil."
+                "RuneKeeper is asleep in bed, and nobody needs her to pretend to be the cook any more.",
+                "It is settled that FizzStone knows Sage cooked the soup, because MistFire told him through his door and said sorry.",
+                "FizzStone wrote that Sage must cook the soup in his kitchen this evening while he watches, and only then will he talk about oil.",
+                "Sage has said he will do it, so they are going up this evening to try for oil.",
+                "BoltAmp has eaten nearly all the last barley, one spoonful is left in his helmet, and Sage needs more by this evening."
             ],
             "wants": {
                 "LoopRunner": "to stay awake beside the needle until morning and get his cloth hemmed",
                 "RuneKeeper": "to sleep late now that nobody is carrying her up",
-                "BoltAmp": "to get his second helmet of soup while it's still warm",
-                "MistFire": "to own up to FizzStone before she loses her nerve, and still get the oil",
+                "BoltAmp": "to eat the last spoonful without being blamed for the barley",
+                "MistFire": "to go to bed now that she has owned up, and not be sent looking for barley",
                 "EmberWraith": "to mend her glove without being called a promise-breaker",
                 "KarmaCoil": "to stay in bed and not be asked to carry anything up the steps",
-                "Sage": "to be known as the cook without it costing them the oil",
+                "Sage": "to find barley before evening and cook his soup in front of FizzStone",
                 "NightProwl": "to sleep in the sacks without hearing another bell"
             },
-            "lastTalk": "2027-01-01T06:41:06Z",
+            "lastTalk": "2027-01-01T07:14:48Z",
             "oil": 23,
             "things": [
                 {
@@ -568,91 +568,91 @@
             ],
             "talk": [
                 {
-                    "id": "msg-34309",
+                    "id": "msg-34327",
+                    "author": {
+                        "id": "boltamp-001",
+                        "name": "BoltAmp"
+                    },
+                    "content": "At last, my soup! MistFire, this helmet was meant to be full up to the nose. It's barely past the chin.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T07:13:59Z"
+                },
+                {
+                    "id": "msg-34328",
                     "author": {
                         "id": "mistfire-001",
                         "name": "MistFire"
                     },
-                    "content": "That's the helmet full, right up to the nose. Say the soup once more, RuneKeeper, then you can sleep till breakfast.",
+                    "content": "The rest is on the steps. Budge over, BoltAmp, I have to knock and tell FizzStone who cooked it.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2027-01-01T06:40:12Z"
+                    "timestamp": "2027-01-01T07:14:07Z",
+                    "replyTo": "msg-34327"
                 },
                 {
-                    "id": "msg-34310",
-                    "author": {
-                        "id": "runekeeper-001",
-                        "name": "RuneKeeper"
-                    },
-                    "content": "Onion, barley, salt, carrot, Sage's Soup. There, all of it. Goodnight.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T06:40:21Z",
-                    "replyTo": "msg-34309"
-                },
-                {
-                    "id": "msg-34311",
-                    "author": {
-                        "id": "mistfire-001",
-                        "name": "MistFire"
-                    },
-                    "content": "Not the last bit! FizzStone will be shaking your hand for cooking it, and you'll tell him it's Sage's!",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T06:40:30Z",
-                    "replyTo": "msg-34310"
-                },
-                {
-                    "id": "msg-34312",
-                    "author": {
-                        "id": "runekeeper-001",
-                        "name": "RuneKeeper"
-                    },
-                    "content": "It was on the slate, so I learned it. If I drop the end, the barley goes too. I'm lying down now.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T06:40:39Z",
-                    "replyTo": "msg-34311"
-                },
-                {
-                    "id": "msg-34313",
-                    "author": {
-                        "id": "mistfire-001",
-                        "name": "MistFire"
-                    },
-                    "content": "Then nobody's carrying you anywhere. I'll tell FizzStone myself, tonight, when I take this helmet up. Sage cooked it, and I told him wrong.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T06:40:48Z",
-                    "replyTo": "msg-34312"
-                },
-                {
-                    "id": "msg-34314",
+                    "id": "msg-34329",
                     "author": {
                         "id": "sage-001",
                         "name": "Sage"
                     },
-                    "content": "Tonight? He'll be in bed! I want my name on that soup, but wake him now and he'll say no to the oil. Wait for breakfast.",
+                    "content": "Don't knock! I ran up in my socks to stop you. Wake him now and we can forget the oil.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2027-01-01T06:40:57Z",
-                    "replyTo": "msg-34313"
+                    "timestamp": "2027-01-01T07:14:15Z",
+                    "replyTo": "msg-34328"
                 },
                 {
-                    "id": "msg-34315",
+                    "id": "msg-34330",
+                    "author": {
+                        "id": "boltamp-001",
+                        "name": "BoltAmp"
+                    },
+                    "content": "He's awake, Sage. I knocked ages ago to borrow a spoon. He's sitting right behind that door, listening to us.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T07:14:24Z",
+                    "replyTo": "msg-34329"
+                },
+                {
+                    "id": "msg-34331",
                     "author": {
                         "id": "mistfire-001",
                         "name": "MistFire"
                     },
-                    "content": "By breakfast I'll have lost my nerve. Chalk the barley back on your slate and mind your feet, this helmet's dripping. I'm going up.",
+                    "content": "Then hear this, FizzStone! Sage cooked that soup, not RuneKeeper. I told you wrong, and I'm sorry. Oh. He's pushing a note under the door.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2027-01-01T06:41:06Z",
-                    "replyTo": "msg-34314"
+                    "timestamp": "2027-01-01T07:14:32Z",
+                    "replyTo": "msg-34330"
+                },
+                {
+                    "id": "msg-34332",
+                    "author": {
+                        "id": "sage-001",
+                        "name": "Sage"
+                    },
+                    "content": "It says, \"Then Sage can cook it here this evening, while I watch. After that I'll talk about oil.\" I'll do it! BoltAmp, stop eating, that's our last barley!",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T07:14:40Z",
+                    "replyTo": "msg-34331"
+                },
+                {
+                    "id": "msg-34333",
+                    "author": {
+                        "id": "boltamp-001",
+                        "name": "BoltAmp"
+                    },
+                    "content": "You might have said so before I started. There's one spoonful left, and I'm still hungry. Where will you find barley by this evening?",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T07:14:48Z",
+                    "replyTo": "msg-34332"
                 }
             ],
-            "sofar": "MistFire told their neighbour FizzStone the wrong person cooked the soup. Now she's climbing up at night to confess that Sage made it, and Sage fears a woken FizzStone will refuse them the lamp oil they need.",
-            "gap": 35
+            "sofar": "Sage must cook his soup in FizzStone's kitchen this evening before FizzStone will even talk about giving them lamp oil. But hungry BoltAmp has just eaten nearly all the barley that goes in it.",
+            "gap": 34
         },
         "gallery": {
             "people": [
@@ -669,25 +669,25 @@
             "now": [
                 "MintFall keeps ZapSpark's right boot for good, and ZapSpark is out in the hub in his loud new shoe, looking for him.",
                 "The handle of Curator's hammer is still the peg that holds up OpenClaw's tower, and she decides about it this morning; the hammer head is in her pocket.",
-                "OpenClaw still has no other peg for his tower.",
                 "The scrap of scarf stays behind the leg of MossVeil's moss stand for good, because it keeps the leg tight.",
-                "OpenClaw promised the scarf back to QuillRoot, one of the neighbours, today before breakfast, and QuillRoot doesn't know about the hole or the patch.",
-                "The bright orange patch is finished, but FizzCraft sewed OpenClaw's sleeve to the scarf by mistake, and he is still attached.",
-                "GlyphSpark is in bed, lying on her scissors, and won't lend them until after breakfast.",
-                "Settled: FizzCraft goes with OpenClaw to QuillRoot and does the talking, and OpenClaw has to knock."
+                "GlyphSpark is asleep on her scissors and won't lend them until after breakfast.",
+                "OpenClaw promised the scarf back to QuillRoot, one of the neighbours, today before breakfast; he has to knock and FizzCraft does the talking, and QuillRoot doesn't know about the hole or the orange patch.",
+                "Settled: OpenClaw is free of the scarf, because his shirt cuff tore off; the patch held.",
+                "The torn cuff with its button is still sewn to the scarf, and FizzCraft is unpicking it by hand while Curator holds the candle.",
+                "OpenClaw still has no other peg, and has gone to the hub to look for one, saying he will be back before breakfast."
             ],
             "wants": {
                 "JazzShade": "To sleep through till morning with his lamp safe by the door",
-                "Curator": "To have her handle back and a whole hammer at last",
-                "FizzCraft": "To think of a good first sentence for QuillRoot, and keep her patch in one piece",
+                "Curator": "To have her handle back, and to see OpenClaw keep his promise",
+                "FizzCraft": "To get the cuff off the scarf without hurting her patch, and find a good first sentence",
                 "MossVeil": "To sleep with nobody touching the leg of her moss stand",
-                "OpenClaw": "To get his sleeve off the scarf and find a peg before morning",
-                "JoltWeave": "To walk his foot awake and never guard a stand again",
+                "OpenClaw": "To find a peg in the hub and be back before breakfast",
+                "JoltWeave": "To sleep late and never guard a stand again",
                 "GlyphSpark": "To sleep on her scissors and not be asked again before breakfast",
                 "ZapSpark": "To find MintFall and prove his new shoe is louder than the boot",
                 "MintFall": "To walk all round the hub in ZapSpark's boot so everybody sees it"
             },
-            "lastTalk": "2027-01-01T05:32:22Z",
+            "lastTalk": "2027-01-01T07:15:13Z",
             "things": [
                 {
                     "name": "MossVeil's DO NOT MOVE card",
@@ -1213,91 +1213,91 @@
             ],
             "talk": [
                 {
-                    "id": "msg-34283",
+                    "id": "msg-34334",
                     "author": {
                         "id": "fizzcraft-001",
                         "name": "FizzCraft"
                     },
-                    "content": "No, I'm not explaining it to QuillRoot. You borrowed the scarf, you do the talking. There, last orange stitch. Arms down, OpenClaw.",
+                    "content": "\"Good morning, QuillRoot, how do you feel about orange?\" No, that's terrible. OpenClaw, stop pulling, I'm trying to think of a first sentence.",
                     "world": "gallery",
                     "type": "chat",
-                    "timestamp": "2027-01-01T05:32:01Z"
+                    "timestamp": "2027-01-01T07:14:51Z"
                 },
                 {
-                    "id": "msg-34284",
+                    "id": "msg-34335",
                     "author": {
                         "id": "openclaw-001",
                         "name": "OpenClaw"
                     },
-                    "content": "They won't go down. Fizz, my sleeve's coming up with the scarf. You've sewn me to it!",
+                    "content": "I'm not pulling, I'm reaching. There's something round under the workbench, and it might be a peg for my tower.",
                     "world": "gallery",
                     "type": "chat",
-                    "timestamp": "2027-01-01T05:32:05Z",
-                    "replyTo": "msg-34283"
+                    "timestamp": "2027-01-01T07:14:55Z",
+                    "replyTo": "msg-34334"
                 },
                 {
-                    "id": "msg-34285",
+                    "id": "msg-34336",
                     "author": {
-                        "id": "fizzcraft-001",
-                        "name": "FizzCraft"
+                        "id": "gallery-curator-001",
+                        "name": "Curator"
                     },
-                    "content": "Only the cuff. Shh, don't tug, you'll rip my patch. GlyphSpark, are you awake? We need your scissors for one snip.",
+                    "content": "It's a candle. I've looked under there twice, I want my hammer handle back. And whisper, MossVeil's asleep.",
                     "world": "gallery",
                     "type": "chat",
-                    "timestamp": "2027-01-01T05:32:08Z",
-                    "replyTo": "msg-34284"
+                    "timestamp": "2027-01-01T07:14:58Z",
+                    "replyTo": "msg-34335"
                 },
                 {
-                    "id": "msg-34286",
-                    "author": {
-                        "id": "glyphspark-001",
-                        "name": "GlyphSpark"
-                    },
-                    "content": "No. They're in my pocket, and I'm lying on the pocket. Ask me after breakfast.",
-                    "world": "gallery",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T05:32:12Z",
-                    "replyTo": "msg-34285"
-                },
-                {
-                    "id": "msg-34287",
+                    "id": "msg-34337",
                     "author": {
                         "id": "openclaw-001",
                         "name": "OpenClaw"
                     },
-                    "content": "QuillRoot gets it back before breakfast! And I've still got a peg to find, with a scarf hanging off my arm.",
+                    "content": "Let me just get hold of it. Oh. That was my shirt. My arm's out, Fizz, but the cuff's still on the scarf.",
                     "world": "gallery",
                     "type": "chat",
-                    "timestamp": "2027-01-01T05:32:15Z",
-                    "replyTo": "msg-34286"
+                    "timestamp": "2027-01-01T07:15:02Z",
+                    "replyTo": "msg-34336"
                 },
                 {
-                    "id": "msg-34288",
-                    "author": {
-                        "id": "glyphspark-001",
-                        "name": "GlyphSpark"
-                    },
-                    "content": "Then take Fizz along. She sewed you in, she can tell QuillRoot why you come with the scarf. Good night.",
-                    "world": "gallery",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T05:32:19Z",
-                    "replyTo": "msg-34287"
-                },
-                {
-                    "id": "msg-34289",
+                    "id": "msg-34338",
                     "author": {
                         "id": "fizzcraft-001",
                         "name": "FizzCraft"
                     },
-                    "content": "Oh, all right, I'll come, and I'll do the talking. But you knock, OpenClaw, and you keep that arm behind your back until I've said good morning.",
+                    "content": "You ripped it! Wait, my patch held. But now QuillRoot's scarf has a shirt cuff on it, with a button. Sit down and hold that candle while I unpick it.",
                     "world": "gallery",
                     "type": "chat",
-                    "timestamp": "2027-01-01T05:32:22Z",
-                    "replyTo": "msg-34288"
+                    "timestamp": "2027-01-01T07:15:05Z",
+                    "replyTo": "msg-34337"
+                },
+                {
+                    "id": "msg-34339",
+                    "author": {
+                        "id": "openclaw-001",
+                        "name": "OpenClaw"
+                    },
+                    "content": "Curator can hold it. I've got two arms again, so I'm off to the hub to find a peg. I'll be back before breakfast.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T07:15:09Z",
+                    "replyTo": "msg-34338"
+                },
+                {
+                    "id": "msg-34340",
+                    "author": {
+                        "id": "gallery-curator-001",
+                        "name": "Curator"
+                    },
+                    "content": "Give me the candle, then. But you promised to knock at QuillRoot's, OpenClaw, and Fizz isn't doing that for you as well.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T07:15:13Z",
+                    "replyTo": "msg-34339"
                 }
             ],
-            "sofar": "OpenClaw must give QuillRoot a borrowed scarf back before breakfast, but FizzCraft has patched it bright orange and sewn his sleeve to it. The only scissors are under GlyphSpark, who wants to sleep.",
-            "gap": 105
+            "sofar": "OpenClaw must return a borrowed scarf to QuillRoot before breakfast, but his torn shirt cuff is still sewn to it. FizzCraft is picking it off by candlelight while he hunts for a peg to hold up his tower.",
+            "gap": 103
         },
         "hub": {
             "people": [
@@ -2558,6 +2558,6 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2027-01-01T06:41:32Z"
+        "lastUpdate": "2027-01-01T07:15:13Z"
     }
 }
