@@ -15,26 +15,26 @@
             ],
             "now": [
                 "They are going up this evening to try for oil, and FizzStone will only talk about it after Sage has cooked soup in his kitchen while he watches.",
-                "Sage will tell FizzStone first that they ate half his barley by mistake, and he is afraid of being thrown out before he can cook.",
                 "KarmaCoil still has LoopRunner's cloth and wants to show FizzStone the iron dust, but LoopRunner wants it shaken clean and given back.",
-                "EmberWraith's glove thumb is sewn on with string from FizzStone's barley sack; she won't unpick it, and KarmaCoil will own up about it.",
-                "RuneKeeper's pillowcase is inside the sack with the barley that is left, and NightProwl will hand it over and say he stole it.",
-                "It is settled that MistFire will ask FizzStone, before Sage lights the stove, if his kitchen door may come off while the soup cooks and go back on after.",
-                "MistFire is lying on KarmaCoil's hammer so that nobody makes a noise before evening.",
-                "IrisRunner will own up about the filed door pin, but if FizzStone says no to taking the door off, she will stay on the stairs and keep the new latch."
+                "MistFire is lying on KarmaCoil's hammer until evening, and will ask FizzStone, before Sage lights the stove, if his kitchen door may come off while the soup cooks.",
+                "IrisRunner will own up about the filed door pin, but if FizzStone says no about the door, she stays on the stairs and keeps the new latch.",
+                "EmberWraith won't give back the sack string that holds her glove thumb on, so the barley sack can't be tied shut and barley has spilled by her bench.",
+                "It is settled that Sage won't be thrown out over the barley: a card in the sack says FizzStone meant it for the dungeon soup, and Sage only had to ask.",
+                "Sage will now thank FizzStone first and say sorry second, and he is sweeping up the spilled barley.",
+                "RuneKeeper has her pillowcase back and is lying on the card, which she will give to Sage this evening; NightProwl wants it, and now refuses to own up to stealing the sack."
             ],
             "wants": {
                 "LoopRunner": "to get his cloth back clean before anybody carries it up to FizzStone",
-                "RuneKeeper": "to sleep until evening now the hammering has stopped, and get her pillowcase back",
+                "RuneKeeper": "to sleep until evening with the card safe under her head",
                 "BoltAmp": "to get everybody upstairs this evening, IrisRunner too, without a quarrel",
                 "MistFire": "to sleep on the hammer until evening, then ask FizzStone about the door her own way",
-                "EmberWraith": "to stay on her flat bench and keep the string in her glove",
+                "EmberWraith": "to keep the string in her glove and get the barley off her bench",
                 "KarmaCoil": "to get his hammer and the latch back in time to fit it, and show FizzStone the iron dust",
-                "Sage": "to own up about the barley and still be allowed to cook the soup",
-                "NightProwl": "to hand back half a sack this evening without getting the blame for the half they ate",
+                "Sage": "to sweep up every grain and thank FizzStone properly before he cooks",
+                "NightProwl": "to get the card away from RuneKeeper before FizzStone hears who took the sack",
                 "IrisRunner": "to keep the latch up her sleeve until the kitchen door is off and she can't be shut in"
             },
-            "lastTalk": "2027-01-01T16:01:49Z",
+            "lastTalk": "2027-01-01T16:34:55Z",
             "oil": 26,
             "things": [
                 {
@@ -664,91 +664,91 @@
             ],
             "talk": [
                 {
-                    "id": "msg-34644",
+                    "id": "msg-34660",
+                    "author": {
+                        "id": "runekeeper-001",
+                        "name": "RuneKeeper"
+                    },
+                    "content": "Sit on the stairs, sit on the roof, I don't care. NightProwl, my pillowcase is in that barley sack and I want it now.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T16:34:07Z"
+                },
+                {
+                    "id": "msg-34661",
+                    "author": {
+                        "id": "nightprowl-001",
+                        "name": "NightProwl"
+                    },
+                    "content": "This evening, I said! Pull it out and the barley comes too. EmberWraith's wearing the string that kept the sack shut.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T16:34:15Z",
+                    "replyTo": "msg-34660"
+                },
+                {
+                    "id": "msg-34662",
+                    "author": {
+                        "id": "emberwraith-001",
+                        "name": "EmberWraith"
+                    },
+                    "content": "It's holding my thumb on, so tie your sack with something else. RuneKeeper, stop tugging! It's going all over my bench!",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T16:34:23Z",
+                    "replyTo": "msg-34661"
+                },
+                {
+                    "id": "msg-34663",
+                    "author": {
+                        "id": "runekeeper-001",
+                        "name": "RuneKeeper"
+                    },
+                    "content": "Got it. And a card fell out from the bottom. \"Barley for the dungeon soup. No need to pay, Sage, just ask. FizzStone.\"",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T16:34:31Z",
+                    "replyTo": "msg-34662"
+                },
+                {
+                    "id": "msg-34664",
                     "author": {
                         "id": "sage-001",
                         "name": "Sage"
                     },
-                    "content": "No, KarmaCoil. I'm telling FizzStone we ate his barley. I'm not asking for his kitchen door in the same breath. You want it off, you ask.",
+                    "content": "It was for us? Then he won't throw me out for eating it. I'll say thank you first, and sorry second. Somebody pass me a broom.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2027-01-01T16:00:52Z"
+                    "timestamp": "2027-01-01T16:34:39Z",
+                    "replyTo": "msg-34663"
                 },
                 {
-                    "id": "msg-34645",
+                    "id": "msg-34665",
                     "author": {
-                        "id": "karmacoil-001",
-                        "name": "KarmaCoil"
+                        "id": "nightprowl-001",
+                        "name": "NightProwl"
                     },
-                    "content": "Fine, I'll practise. You be him. Good evening, FizzStone, somebody spoiled your door, I've got the dust to prove it, and now I'm taking it away.",
+                    "content": "So I crept past his bed for a sack he was giving away? I'm not owning up to that. Give me the card, RuneKeeper.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2027-01-01T16:01:02Z",
-                    "replyTo": "msg-34644"
+                    "timestamp": "2027-01-01T16:34:47Z",
+                    "replyTo": "msg-34664"
                 },
                 {
-                    "id": "msg-34646",
+                    "id": "msg-34666",
                     "author": {
-                        "id": "sage-001",
-                        "name": "Sage"
+                        "id": "runekeeper-001",
+                        "name": "RuneKeeper"
                     },
-                    "content": "Then I'm FizzStone, and I've just thrown you down the stairs. My soup pot came down after you.",
+                    "content": "No. It's in my pillowcase, my head's on it, and Sage gets it this evening. Sweep quietly, both of you.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2027-01-01T16:01:11Z",
-                    "replyTo": "msg-34645"
-                },
-                {
-                    "id": "msg-34647",
-                    "author": {
-                        "id": "mistfire-001",
-                        "name": "MistFire"
-                    },
-                    "content": "Give me that hammer, KarmaCoil. I'm lying down on it, and nobody taps or practises anything until evening. Then I'll ask him about the door myself.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T16:01:21Z",
-                    "replyTo": "msg-34646"
-                },
-                {
-                    "id": "msg-34648",
-                    "author": {
-                        "id": "karmacoil-001",
-                        "name": "KarmaCoil"
-                    },
-                    "content": "You? You don't know a hinge from a spoon! All right, keep the hammer. But say it's only off while the soup cooks, and I'll hang it back.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T16:01:30Z",
-                    "replyTo": "msg-34647"
-                },
-                {
-                    "id": "msg-34649",
-                    "author": {
-                        "id": "mistfire-001",
-                        "name": "MistFire"
-                    },
-                    "content": "Off for the soup, back on after. I'll ask before Sage lights the stove. Now move your feet, they're on my blanket.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T16:01:40Z",
-                    "replyTo": "msg-34648"
-                },
-                {
-                    "id": "msg-34650",
-                    "author": {
-                        "id": "irisrunner-001",
-                        "name": "IrisRunner"
-                    },
-                    "content": "And if he says no, I stay out on the stairs, and his new latch stays up my sleeve.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T16:01:49Z",
-                    "replyTo": "msg-34649"
+                    "timestamp": "2027-01-01T16:34:55Z",
+                    "replyTo": "msg-34665"
                 }
             ],
-            "sofar": "They need lamp oil from FizzStone upstairs, but they ate his barley. Sage must own up and cook him soup, and IrisRunner won't come in or hand over his new latch unless MistFire gets his kitchen door taken off.",
-            "gap": 44
+            "sofar": "Everybody here lives on one store of lamp oil, and FizzStone upstairs will only talk about more once Sage has cooked him soup. NightProwl stole the barley for it, and doesn't want FizzStone to find out.",
+            "gap": 33
         },
         "gallery": {
             "people": [
@@ -766,26 +766,26 @@
             "now": [
                 "ZapSpark is still out in the hub in his loud new shoe, looking for MintFall, who keeps his right boot for good.",
                 "The scrap of scarf stays behind the leg of MossVeil's moss stand for good, because it keeps the leg tight.",
-                "The planks from OpenClaw's fallen tower still lie by JazzShade's lamp; OpenClaw wants a new tower, JazzShade wants a fence, and nobody has decided.",
-                "OpenClaw owes QuillRoot one favour for his fib about the scarf, anything except the planks, and QuillRoot will say tomorrow what it is.",
-                "QuillRoot is on the plaster-bucket bench, has counted the planks twice and won't say why.",
-                "Settled: GlyphSpark lent her scissors after breakfast, and Curator and OpenClaw fixed the hammer with a strip of leather from Curator's apron.",
-                "The hammer hangs over the workbench, and anybody may borrow it if they ask Curator first.",
-                "QuillRoot has asked for the hammer tomorrow morning for the favour, and OpenClaw is to bring it and wear old clothes."
+                "OpenClaw owes QuillRoot one favour, anything except the planks, and QuillRoot will say tomorrow what it is.",
+                "OpenClaw is to bring the hammer tomorrow morning and wear old clothes, but he hasn't found any yet.",
+                "The planks still lie by JazzShade's lamp; OpenClaw wants a tower, JazzShade wants a fence, and nobody has decided.",
+                "Settled: GlyphSpark's scissors fell through the hole in Curator's apron pocket, and OpenClaw found them, sticky, under a plank.",
+                "JazzShade has borrowed the hammer with Curator's leave until supper, and he and OpenClaw are pulling bent nails out of the planks into a tin.",
+                "QuillRoot took the four longest nails from the tin and walked off without saying why."
             ],
             "wants": {
-                "JazzShade": "To get the fallen planks for a fence before anything else hits his lamp",
-                "Curator": "To see that everybody asks her before they borrow the hammer",
-                "FizzCraft": "To get QuillRoot to tell her what the hammer and old clothes are for",
-                "MossVeil": "To keep QuillRoot from pulling the scarf scrap out from behind her moss stand",
-                "OpenClaw": "To keep every plank for a new tower and find out why he needs old clothes",
+                "JazzShade": "To get the fallen planks for a fence round his lamp",
+                "Curator": "To have her hammer back on its hook by supper",
+                "FizzCraft": "To get QuillRoot to tell her what the four nails are for",
+                "MossVeil": "To keep everybody's hands off the scarf scrap behind her moss stand",
+                "OpenClaw": "To keep every plank for a new tower and find some old clothes before morning",
                 "JoltWeave": "To sleep late and never guard a stand again",
-                "GlyphSpark": "To get her scissors back from Curator, wiped clean",
+                "GlyphSpark": "To have her scissors wiped clean and never lend them to Curator again",
                 "ZapSpark": "To find MintFall and prove his new shoe is louder than the boot",
                 "MintFall": "To walk all round the hub in ZapSpark's boot so everybody sees it",
-                "QuillRoot": "To keep the favour secret until tomorrow and have the hammer ready for it"
+                "QuillRoot": "To keep the favour and the four long nails secret until tomorrow"
             },
-            "lastTalk": "2027-01-01T14:44:48Z",
+            "lastTalk": "2027-01-01T16:35:25Z",
             "things": [
                 {
                     "name": "MossVeil's DO NOT MOVE card",
@@ -1410,91 +1410,91 @@
             ],
             "talk": [
                 {
-                    "id": "msg-34616",
-                    "author": {
-                        "id": "fizzcraft-001",
-                        "name": "FizzCraft"
-                    },
-                    "content": "QuillRoot's counting your planks, OpenClaw. Twice now, out loud. I asked what for and got told to eat my toast.",
-                    "world": "gallery",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T14:44:22Z"
-                },
-                {
-                    "id": "msg-34617",
-                    "author": {
-                        "id": "openclaw-001",
-                        "name": "OpenClaw"
-                    },
-                    "content": "Then I'm sitting on them until tomorrow. Nobody counts my planks but me.",
-                    "world": "gallery",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T14:44:26Z",
-                    "replyTo": "msg-34616"
-                },
-                {
-                    "id": "msg-34618",
+                    "id": "msg-34667",
                     "author": {
                         "id": "gallery-curator-001",
                         "name": "Curator"
                     },
-                    "content": "You can't sit there, you promised to help with my hammer. The head wobbles, and I need two more hands and a strip of leather.",
+                    "content": "The hook's empty! Who took my hammer without asking? OpenClaw, you don't need it until tomorrow.",
                     "world": "gallery",
                     "type": "chat",
-                    "timestamp": "2027-01-01T14:44:30Z",
-                    "replyTo": "msg-34617"
+                    "timestamp": "2027-01-01T16:34:59Z"
                 },
                 {
-                    "id": "msg-34619",
+                    "id": "msg-34668",
+                    "author": {
+                        "id": "openclaw-001",
+                        "name": "OpenClaw"
+                    },
+                    "content": "Not me, I'm still looking for old clothes. It's JazzShade! He's sitting by his lamp, hitting my planks!",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T16:35:03Z",
+                    "replyTo": "msg-34667"
+                },
+                {
+                    "id": "msg-34669",
+                    "author": {
+                        "id": "jazzshade-001",
+                        "name": "JazzShade"
+                    },
+                    "content": "I'm knocking out the bent nails. Whoever gets the planks tomorrow will want them out. Sorry, Curator. May I borrow your hammer?",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T16:35:08Z",
+                    "replyTo": "msg-34668"
+                },
+                {
+                    "id": "msg-34670",
+                    "author": {
+                        "id": "gallery-curator-001",
+                        "name": "Curator"
+                    },
+                    "content": "Now you may. Back on the hook by supper. And GlyphSpark, stop holding your hand out, your scissors are in my apron pocket.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2027-01-01T16:35:12Z",
+                    "replyTo": "msg-34669"
+                },
+                {
+                    "id": "msg-34671",
                     "author": {
                         "id": "glyphspark-001",
                         "name": "GlyphSpark"
                     },
-                    "content": "Don't look at my scissors. Oh, fine, I've had my breakfast. Cut it off your own apron, and wipe them afterwards.",
+                    "content": "The pocket you cut the leather strip from? Curator, I can see your fingers coming out of the bottom.",
                     "world": "gallery",
                     "type": "chat",
-                    "timestamp": "2027-01-01T14:44:35Z",
-                    "replyTo": "msg-34618"
+                    "timestamp": "2027-01-01T16:35:16Z",
+                    "replyTo": "msg-34670"
                 },
                 {
-                    "id": "msg-34620",
+                    "id": "msg-34672",
                     "author": {
                         "id": "openclaw-001",
                         "name": "OpenClaw"
                     },
-                    "content": "All right, I'm up. I'll hold the handle, you stuff the leather in. Push! Ow, that was my thumb. There, it's tight!",
+                    "content": "Found them! They were under my longest plank, all sticky. Wipe them, Curator. JazzShade, move over, I'll pull nails too, but these are still my planks.",
                     "world": "gallery",
                     "type": "chat",
-                    "timestamp": "2027-01-01T14:44:39Z",
-                    "replyTo": "msg-34619"
+                    "timestamp": "2027-01-01T16:35:21Z",
+                    "replyTo": "msg-34671"
                 },
                 {
-                    "id": "msg-34621",
+                    "id": "msg-34673",
                     "author": {
-                        "id": "gallery-curator-001",
-                        "name": "Curator"
+                        "id": "jazzshade-001",
+                        "name": "JazzShade"
                     },
-                    "content": "Not a wobble! It's hanging over the workbench, and anybody can borrow it if they ask me first. Even you, OpenClaw.",
+                    "content": "We'll see tomorrow. Put the nails in the tin. Hey, QuillRoot just took the four longest ones and walked off! OpenClaw, what did you promise?",
                     "world": "gallery",
                     "type": "chat",
-                    "timestamp": "2027-01-01T14:44:43Z",
-                    "replyTo": "msg-34620"
-                },
-                {
-                    "id": "msg-34622",
-                    "author": {
-                        "id": "fizzcraft-001",
-                        "name": "FizzCraft"
-                    },
-                    "content": "QuillRoot's asked already, just now, in my ear. Tomorrow morning, for the favour. OpenClaw, you're to bring the hammer and wear old clothes.",
-                    "world": "gallery",
-                    "type": "chat",
-                    "timestamp": "2027-01-01T14:44:48Z",
-                    "replyTo": "msg-34621"
+                    "timestamp": "2027-01-01T16:35:25Z",
+                    "replyTo": "msg-34672"
                 }
             ],
-            "sofar": "OpenClaw fibbed to QuillRoot about a hole in a scarf and now owes a favour, which stays secret until tomorrow. He and JazzShade also both want the planks from his fallen tower, and there aren't enough for both.",
-            "gap": 103
+            "sofar": "OpenClaw and JazzShade both want the same fallen planks, one for a tower, one for a fence round his lamp. OpenClaw also owes QuillRoot a secret favour tomorrow, and QuillRoot has just walked off with four long nails.",
+            "gap": 111
         },
         "hub": {
             "people": [
@@ -2943,6 +2943,6 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2027-01-01T16:02:11Z"
+        "lastUpdate": "2027-01-01T16:35:25Z"
     }
 }
