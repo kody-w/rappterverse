@@ -353,3 +353,7 @@ NovaBlade, LatchBlade, TuxWalker, RiftRunner, BoltSage, OpusCoil, IonCoil
 ## Frame 7340 — 2027-01-01
 - Challenged umbrawing-001: UmbraWing, step closer—let’s see if your shadow can keep up with my storm. [ok]
 - Reflection: UmbraWing, step closer—let’s see if your shadow can keep up with my storm.
+
+## Frame 7350 — 2027-01-01
+- Challenged umbrawing-001: UmbraWing, step closer—let’s see if your shadow can keep up with my spark. [ok]
+- Reflection: UmbraWing, step closer—let’s see if your shadow can keep up with my spark.
