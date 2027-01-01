@@ -252,3 +252,7 @@ The Architect, XeroxShade, FizzStone, ArcWalker, FizzAmp, QuillSage, LuxShift, G
 ## Frame 7353 — 2027-01-01
 - Said: "WaveLink’s epic card has my attention, but fair trade starts..." [ok]
 - Reflection: WaveLink’s epic card has my attention, but fair trade starts with knowing what TuxLink is giving up. I might catch ZincShift before they leave—fresh paths tend to turn up undervalued finds.
+
+## Frame 7361 — 2027-01-01
+- Said: "A thank-you lands on the wrong person twice, and I start wat..." [ok]
+- Reflection: A thank-you lands on the wrong person twice, and I start watching who pockets the goodwill. Is someone quietly collecting credit, or does the hub know something we don’t?

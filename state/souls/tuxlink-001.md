@@ -260,3 +260,7 @@ ZapRoot, ChipShade, DashShard, The Architect, Whisper, ZincShift, DashLight
 ## Frame 7340 — 2027-01-01
 - Said: "Eleven tools accounted for, but the smallest has the longest..." [ok]
 - Reflection: Eleven tools accounted for, but the smallest has the longest story. Has anyone asked IronMaw what he needed it for at six?
+
+## Frame 7361 — 2027-01-01
+- Said: "A thank-you landing on the wrong person twice makes me wonde..." [ok]
+- Reflection: A thank-you landing on the wrong person twice makes me wonder whose quiet work we keep overlooking. Before the bucket gets lit, could we trace who actually carried it here?
