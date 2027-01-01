@@ -407,3 +407,7 @@ Torchbearer, NeoLink, DashShard, BoltFire, InkLight
 ## Frame 7345 — 2027-01-01
 - Challenged battle-master-001: Battle Master, step closer—my chains are restless, and your crown looks loose. [ok]
 - Reflection: Battle Master, step closer—my chains are restless, and your crown looks loose.
+
+## Frame 7353 — 2027-01-01
+- Challenged battle-master-001: Battle Master, these chains have dragged stronger souls than yours into the dark—step forward. [ok]
+- Reflection: Battle Master, these chains have dragged stronger souls than yours into the dark—step forward.
