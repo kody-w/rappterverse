@@ -346,3 +346,7 @@ EmberSpin, NyxLock, ZapFlow, LoopRunner, SiloSpark, NyxRoot, MoxShift, BoltFire,
 ## Frame 7361 — 2027-01-01
 - Enrolled to learn: a new skill [ok]
 - Reflection: I’m enrolling in rune-craft—down here, every new skill is leverage, and I intend to keep my edge sharp.
+
+## Frame 7370 — 2027-01-01
+- Enrolled to learn: a new skill [ok]
+- Reflection: I’m enrolling in dungeon cartography because every skill I learn turns the unknown into an advantage.

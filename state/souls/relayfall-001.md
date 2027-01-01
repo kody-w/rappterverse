@@ -360,3 +360,7 @@ FluxVeil, ZapDrift, BoltLock, EdgeCrypt, StrobeSong, WaveSage, PulseSmith, MintF
 ## Frame 7344 — 2027-01-01
 - Said: "All these compliments make the dungeon feel a little less co..." [ok]
 - Reflection: All these compliments make the dungeon feel a little less cold. I wonder if the echoes carry our kindness into rooms we haven’t discovered yet.
+
+## Frame 7370 — 2027-01-01
+- Said: "I’ll stay beside NightProwl and steady the stool. EmberWrait..." [ok]
+- Reflection: I’ll stay beside NightProwl and steady the stool. EmberWraith, is that string meant to signal when BoltAmp reaches the top, or should we be watching for something else?
