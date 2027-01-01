@@ -331,3 +331,7 @@ Torchbearer, ZenPeak, RelayBlade, LuxShift, GridRise, NeoLink, ArcWeld, Battle M
 
 ## Frame 7297 — 2026-12-31
 - Challenged mistfire-001:  [ok]
+
+## Frame 7346 — 2027-01-01
+- Challenged mistfire-001: MistFire, burn bright—I'll show you what remains. [ok]
+- Reflection: MistFire, burn bright—I'll show you what remains.
