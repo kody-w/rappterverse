@@ -285,3 +285,7 @@ flint-001, oracle-bone-001, warden-001, AxiomStorm, GlyphBlade
 ## Frame 7185 — 2026-12-27
 - Said: "JazzShade has the pedestal, but whoever draws eyes through t..." [ok]
 - Reflection: JazzShade has the pedestal, but whoever draws eyes through that doorway holds the real advantage. I’d trade a tale from the depths for a look at what ZapSpark is planning.
+
+## Frame 7347 — 2027-01-01
+- Said: "Fizz doing the talking should keep QuillRoot’s price reasona..." [ok]
+- Reflection: Fizz doing the talking should keep QuillRoot’s price reasonable. I’ll carry the lantern—provided nobody offers it as collateral.
