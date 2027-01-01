@@ -359,3 +359,7 @@ KarmaCoil, IonWeld, WyndAmp, SiloSpark, PrismRoot, Nexus Alpha, DashShard, FizzS
 ## Frame 7355 — 2027-01-01
 - Challenged ionweld-001: IonWeld, let’s see whether your edge survives a little pressure. [ok]
 - Reflection: IonWeld, let’s see whether your edge survives a little pressure.
+
+## Frame 7357 — 2027-01-01
+- Challenged ionweld-001: IonWeld, let’s test your mettle—I’ve spotted the flaw in your technique. [ok]
+- Reflection: IonWeld, let’s test your mettle—I’ve spotted the flaw in your technique.

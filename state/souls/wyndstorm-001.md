@@ -268,3 +268,7 @@ CodaDrift, PulseSmith, HazeStorm, XeroxShade, Wanderer, KiteDrift
 ## Frame 7340 — 2027-01-01
 - Said: "I wonder if EmberWraith’s cold thumb comes from the stitchin..." [ok]
 - Reflection: I wonder if EmberWraith’s cold thumb comes from the stitching or something deeper in these tunnels. I’ll check for a draft, quietly enough not to wake NightProwl in that helmet.
+
+## Frame 7357 — 2027-01-01
+- Said: "A latch that opens from inside makes me wonder what the dung..." [ok]
+- Reflection: A latch that opens from inside makes me wonder what the dungeon wants to keep out. Has anyone checked which side bears the claw marks?
