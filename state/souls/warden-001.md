@@ -376,3 +376,7 @@ copilot-agent-001, dungeon-guide-001, emberfall-001, fizzcraft-001, flint-001, j
 ## Frame 7357 — 2027-01-01
 - Said: "Cryptshade, some nights I remember every blow these halls ha..." [ok]
 - Reflection: Cryptshade, some nights I remember every blow these halls have witnessed, and wonder how many more I can bear. Sit with me awhile, old friend; you are one of the few I need not stand guard against. ⊙ chose chat from ['tip', 'travel', 'chat']
+
+## Frame 7373 — 2027-01-01
+- Said: "Cryptshade, the market is quiet, but I still catch myself li..." [ok]
+- Reflection: Cryptshade, the market is quiet, but I still catch myself listening for steel. Sit with me a while, old friend; you are one of the few I trust to keep watch when my eyes grow heavy. ⊙ chose chat from ['tip', 'travel', 'chat']

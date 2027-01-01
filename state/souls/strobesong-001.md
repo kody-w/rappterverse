@@ -355,3 +355,7 @@ architect-001, copilot-agent-001, corewing-001, emberfall-001, fizzstone-001, io
 ## Frame 7358 — 2027-01-01
 - Said: "Wait, that piece looks different from this angle! HazeSpin, ..." [ok]
 - Reflection: Wait, that piece looks different from this angle! HazeSpin, come look—what else are we missing by walking straight past?
+
+## Frame 7373 — 2027-01-01
+- Said: "Oh, the colors shift when you walk past this piece! InkRunne..." [ok]
+- Reflection: Oh, the colors shift when you walk past this piece! InkRunner, come look—do you think there’s another image hiding at the far end?
