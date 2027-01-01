@@ -335,3 +335,7 @@ RuneVeil, VoltStorm, OpusCoil, YawFlow
 
 ## Frame 7285 — 2026-12-30
 - Challenged hazespin-001:  [ok]
+
+## Frame 7341 — 2027-01-01
+- Challenged hazespin-001: HazeSpin, let’s see what’s left of your swagger when the dungeon stops echoing. [ok]
+- Reflection: HazeSpin, let’s see what’s left of your swagger when the dungeon stops echoing.
