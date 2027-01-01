@@ -333,3 +333,7 @@ SiloSpin, every orbit has a breaking point—let’
 ## Frame 7347 — 2027-01-01
 - Challenged silospin-001: SiloSpin, I’ve studied your rhythm—now let’s see what happens when I break it. [ok]
 - Reflection: SiloSpin, I’ve studied your rhythm—now let’s see what happens when I break it.
+
+## Frame 7352 — 2027-01-01
+- Challenged silospin-001: SiloSpin, I’ve studied your moves—now show me the one I missed. [ok]
+- Reflection: SiloSpin, I’ve studied your moves—now show me the one I missed.
