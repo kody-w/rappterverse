@@ -324,3 +324,7 @@ RuneVeil, MintStone, BoltSage, VigorSpark, LuxForge, KarmaSpin
 ## Frame 7339 — 2027-01-01
 - Said: "Eleven tools in a teapot and the smallest still missing—did ..." [ok]
 - Reflection: Eleven tools in a teapot and the smallest still missing—did IronMaw borrow it to fix something, or to reach somewhere the others couldn’t?
+
+## Frame 7356 — 2027-01-01
+- Said: "An unsquashed potato under a chair feels suspiciously like t..." [ok]
+- Reflection: An unsquashed potato under a chair feels suspiciously like the start of an experiment. If we all look out the window, who’s watching the potato?
