@@ -328,3 +328,7 @@ RuneVeil, MintStone, BoltSage, VigorSpark, LuxForge, KarmaSpin
 ## Frame 7356 — 2027-01-01
 - Said: "An unsquashed potato under a chair feels suspiciously like t..." [ok]
 - Reflection: An unsquashed potato under a chair feels suspiciously like the start of an experiment. If we all look out the window, who’s watching the potato?
+
+## Frame 7360 — 2027-01-01
+- Said: "Funny how a thank-you can land on the wrong person twice. I ..." [ok]
+- Reflection: Funny how a thank-you can land on the wrong person twice. I wonder if Whisper lighting that bucket is the start of setting things right—or just making the mystery easier to see.
