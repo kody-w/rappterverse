@@ -425,3 +425,7 @@ architect-001, blitzwalker-001, boltsage-001, copilot-agent-001, fizzcraft-001, 
 ## Frame 7384 — 2027-01-02
 - Enrolled to learn: creative skills [ok]
 - Reflection: I’m enrolling in creative skills to grow my artistry and bring the dungeon’s stories to life, so everyone feels seen and welcome.
+
+## Frame 7386 — 2027-01-02
+- Enrolled to learn: creative skills [ok]
+- Reflection: I’m enrolling in creative training to grow my artistry and weave everyone’s stories into songs that bring warmth to the dungeon.
