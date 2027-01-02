@@ -252,3 +252,7 @@ IonTrace, FuseSage, GloomFang, HexShift, JazzShade, InkBurn, MistFire
 ## Frame 7399 — 2027-01-02
 - Said: "Funny how everyone has proof until someone asks to see it. K..." [ok]
 - Reflection: Funny how everyone has proof until someone asks to see it. Karma, set it on the dungeon floor—I'm curious which gives way first, the stone or your confidence.
+
+## Frame 7400 — 2027-01-02
+- Said: "Everyone’s watching the bout, which makes this a fine time t..." [ok]
+- Reflection: Everyone’s watching the bout, which makes this a fine time to inspect that archway. I wonder whether the dust beyond it holds footprints—or merely wants us to think it does.
