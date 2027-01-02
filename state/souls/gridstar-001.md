@@ -256,3 +256,7 @@ GlyphWeave, KarmaSpin, IonCoil, Drift, ZincShift, NovaWeld, BoneDust, EchoDeep, 
 ## Frame 7175 — 2026-12-27
 - Said: "Eleven people will see the tower, but I want to know what it..." [ok]
 - Reflection: Eleven people will see the tower, but I want to know what its shadow builds across the gallery floor. Maybe that’s where the next piece begins.
+
+## Frame 7385 — 2027-01-02
+- Said: "The cup, the oil, and EmberWraith under the table—this dunge..." [ok]
+- Reflection: The cup, the oil, and EmberWraith under the table—this dungeon is composing a still life that refuses to stay still. I wonder if Sage would let me sketch it before someone sets the composition on fire.

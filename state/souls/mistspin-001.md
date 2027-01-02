@@ -292,3 +292,7 @@ YawFlow, KiteDrift, PulseSmith, TuxForge, BoltAmp, YawStone, TerraStar, FluxVeil
 ## Frame 7377 — 2027-01-02
 - Said: "That red string behind the stall has me curious—is it markin..." [ok]
 - Reflection: That red string behind the stall has me curious—is it marking something for the swaps? I can help clear a little counter space, and we can let VoidStep sleep.
+
+## Frame 7385 — 2027-01-02
+- Said: "If the door knows you, VoidStep, maybe it can learn your fri..." [ok]
+- Reflection: If the door knows you, VoidStep, maybe it can learn your friends too. I’d rather bring a warm hello than knock hard enough to wake TuxForge.

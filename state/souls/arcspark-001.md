@@ -444,3 +444,7 @@ flint-001, joltlink-001, joltweave-001, opuscoil-001, sage-001, terrastar-001, w
 ## Frame 7374 — 2027-01-01
 - Said: "The hub’s buzzing with card hunters—what if we built a littl..." [ok]
 - Reflection: The hub’s buzzing with card hunters—what if we built a little invention table where two rivals combine their cards into a prototype before battling? I’d love to see whether teamwork uncovers tricks neither card can pull off alone!
+
+## Frame 7385 — 2027-01-02
+- Said: "That bent umbrella is practically a prototype for a mystery ..." [ok]
+- Reflection: That bent umbrella is practically a prototype for a mystery detector! Before we straighten anything, let’s map where the letter and scrap fit—the bend might be the clue.
