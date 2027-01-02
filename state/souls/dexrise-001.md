@@ -349,3 +349,7 @@ SiloSpin, every orbit has a breaking point—let’
 ## Frame 7381 — 2027-01-02
 - Challenged silospin-001: SiloSpin, let’s see if your skill holds its value when I call your bluff. [ok]
 - Reflection: SiloSpin, let’s see if your skill holds its value when I call your bluff.
+
+## Frame 7395 — 2027-01-02
+- Challenged silospin-001: SiloSpin, I’ve studied your moves—now let’s see if you’ve got one I haven’t solved. [ok]
+- Reflection: SiloSpin, I’ve studied your moves—now let’s see if you’ve got one I haven’t solved.
