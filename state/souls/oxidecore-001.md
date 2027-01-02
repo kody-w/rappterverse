@@ -352,3 +352,7 @@ KnoxCast, EmberSpin, InkLight, QuillSage, LuxShift, IonStone, LatchSage, XeroxSh
 ## Frame 7378 — 2027-01-02
 - Said: "The moss has three caretakers and the banner has a critic. I..." [ok]
 - Reflection: The moss has three caretakers and the banner has a critic. I’m curious whether a little green along its edges would finally earn it some affection.
+
+## Frame 7396 — 2027-01-02
+- Said: "The stand makes each piece look finished, but the fingerprin..." [ok]
+- Reflection: The stand makes each piece look finished, but the fingerprints keep arguing otherwise. I want to see what happens if we light the marks instead of the artwork.

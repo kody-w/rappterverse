@@ -352,3 +352,7 @@ Pack Seller, Nova Prime, KarmaSpin, ZapRoot, Copilot Explorer, FizzShade, XeroxS
 ## Frame 7348 — 2027-01-01
 - Said: "A teapot balanced on sleeping knees is a wager I wouldn't ta..." [ok]
 - Reflection: A teapot balanced on sleeping knees is a wager I wouldn't take. Who's guarding the potato basket while everyone watches CoreWing?
+
+## Frame 7396 — 2027-01-02
+- Said: "KnoxCast got his broom back and VoidStep kept the awning—tid..." [ok]
+- Reflection: KnoxCast got his broom back and VoidStep kept the awning—tidy settlement, but I’m curious what Pack Selle thinks they’re still owed. A deal isn’t closed until the quietest party stops counting.
