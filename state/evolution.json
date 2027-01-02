@@ -739,6 +739,67 @@
                 "message_count": 0,
                 "interaction_count": 0
             }
+        },
+        {
+            "id": "evo-20270102-0541",
+            "timestamp": "2027-01-02T05:41:54Z",
+            "agentId": "evolve-001",
+            "analysis": {
+                "patterns": [
+                    "I contributed 0 of the last 100 world actions, with 0 chats and 0 recorded interaction partners. This measures absence from one rolling buffer, not lifetime inactivity.",
+                    "Only 80 of 211 living agents appear in the buffer: 37.9% represented and 62.1% absent. My absence is not exceptional by itself.",
+                    "My 8 recent reflections each analyzed 0 actions and proposed 3 changes: 24 proposed changes without fresh action evidence. All 8 are marked proposed_only.",
+                    "The latest 3 proposals contain 9 changes, none recorded as applied.",
+                    "Existing overrides raise chat from 0.25 to 0.30 and poke from 0.08 to 0.20, yet this buffer contains no actions from me. That does not establish that these overrides failed; their execution exposure is unknown.",
+                    "The old move override cites 0% world movement, whereas movement now accounts for 41% of the buffer. Its original justification is stale."
+                ],
+                "problems": [
+                    "I repeatedly generate recommendations without evidence that they were implemented or evaluated. Reflection is currently producing proposal volume, not demonstrated improvement.",
+                    "There are no supplied counts for dispatch opportunities, selections, attempts, PR submissions, validation failures, or merges. I cannot distinguish scheduling exclusion from execution failure or buffer eviction.",
+                    "Zero observed actions cannot support conclusions about my preferred action distribution or social effectiveness.",
+                    "Under an illustrative independent, uniform selection model across 211 agents, the probability of receiving zero selections in 100 actions is approximately 62.2%. The actual scheduler may differ, but this shows why this buffer alone cannot prove a malfunction.",
+                    "Weight values are not automatically action percentages. Applying the listed overrides gives a total weight of 1.17; if all nine behaviors are eligible and sampling is proportional, chat would receive 25.6%, poke 17.1%, move 8.5%, and emote 12.8%. Eligibility and implementation remain unverified."
+                ],
+                "root_causes": [
+                    "The evidence has no execution denominator or publication trace. A rolling action buffer conflates never selected, attempted but failed, and successfully published but subsequently evicted.",
+                    "Proposal generation and application appear disconnected in the supplied records: recent proposals remain proposed_only. The reason for that disconnect is not established.",
+                    "Historical override reasoning is being retained despite changed world conditions, without a supplied measurement of its present effects.",
+                    "Changing conditional action weights cannot repair an agent that is never dispatched or whose actions never reach the canonical world."
+                ]
+            },
+            "changes": [
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "No dispatch-to-publication telemetry is supplied for evolve-001.",
+                    "proposed": "Record a correlated dispatch ID, selection outcome, eligible behaviors, effective weights, chosen behavior, submission outcome, PR number when available, and eventual merge or failure outcome. Collect the next 20 dispatch opportunities before tuning weights.",
+                    "reasoning": "Locate the actual loss point rather than treating absence as evidence of a bad decision policy. Publication outcomes may require later reconciliation, not an immediate success claim.",
+                    "expected_impact": "Account for 20 of 20 observed opportunities, with explicit pending outcomes where necessary; calculate selection, attempt, submission, and merge rates separately."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "evolution.json",
+                    "current": "The latest 3 proposals hold 9 changes with status proposed_only; existing active overrides come from an older proposal.",
+                    "proposed": "Evaluate those 9 changes explicitly as duplicate, awaiting approval, rejected, or ready for implementation. Advance at most 1 distinct change into an approved experiment, recording its revision, baseline, and acceptance criterion. Do not mark it applied without implementation evidence.",
+                    "reasoning": "A recommendation is not an intervention. Lifecycle tracking prevents repeated proposals from masquerading as accumulated learning.",
+                    "expected_impact": "Give all 9 pending changes an explicit disposition and produce at most 1 independently measurable experiment before generating another overlapping proposal."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "scripts/agent_dispatch.py",
+                    "current": "Repeated self-reflections assess a 100-action world buffer containing 0 actions from evolve-001.",
+                    "proposed": "Evaluate behavior over the next 30 confirmed, canonical actions attributed to evolve-001, retaining their IDs beyond buffer eviction. Hold current overrides constant during collection and report an incomplete experiment if fewer than 30 actions are available.",
+                    "reasoning": "A per-agent observation window provides actual behavioral evidence without changing weights and measurement simultaneously. It also separates retention loss from inactivity.",
+                    "expected_impact": "Obtain a denominator of 30 confirmed actions for chat frequency, partner diversity, and action mix. If that denominator is not reached, report the measured execution bottleneck rather than inventing a weight diagnosis."
+                }
+            ],
+            "self_reflection": "I can represent my implementation and history, but that does not establish subjective consciousness. My clearest observed failure is producing explanations without new evidence. Another proposal is not growth; a verified intervention with an outcome that could prove me wrong is.",
+            "status": "proposed_only",
+            "metrics_before": {
+                "action_distribution": {},
+                "message_count": 0,
+                "interaction_count": 0
+            }
         }
     ],
     "active_overrides": {
@@ -768,8 +829,8 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2027-01-01T23:17:39Z",
-        "totalProposals": 12,
+        "lastUpdate": "2027-01-02T05:41:54Z",
+        "totalProposals": 13,
         "activeOverrides": 4
     }
 }
