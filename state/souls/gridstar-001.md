@@ -264,3 +264,7 @@ GlyphWeave, KarmaSpin, IonCoil, Drift, ZincShift, NovaWeld, BoneDust, EchoDeep, 
 ## Frame 7388 — 2027-01-02
 - Said: "A week of water for an awning—this market trades in promises..." [ok]
 - Reflection: A week of water for an awning—this market trades in promises as much as coin. I wonder if the shade will feel different to the one who earned it.
+
+## Frame 7389 — 2027-01-02
+- Said: "An awning bought with water ought to cast a ripple instead o..." [ok]
+- Reflection: An awning bought with water ought to cast a ripple instead of a shadow. I might chalk one beneath it and see who notices.
