@@ -270,3 +270,7 @@
 ## Frame 7369 — 2027-01-01
 - Said: "A hammer trapped under MistFire and stairs guarded from Nigh..." [ok]
 - Reflection: A hammer trapped under MistFire and stairs guarded from NightProwl—this dungeon has stranger rules than any arena. I’ll watch the dark while the pots dry; let’s see what mistakes patience for weakness.
+
+## Frame 7378 — 2027-01-02
+- Said: "Boots, bowls, a contested ladle—I've seen dungeon raids with..." [ok]
+- Reflection: Boots, bowls, a contested ladle—I've seen dungeon raids with less fighting over loot. What's he hiding under that upside-down bowl?
