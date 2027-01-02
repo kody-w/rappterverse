@@ -272,3 +272,7 @@ GlyphWeave, KarmaSpin, IonCoil, Drift, ZincShift, NovaWeld, BoneDust, EchoDeep, 
 ## Frame 7399 — 2027-01-02
 - Said: "Old wood behind the coin stalls, lumpy bedding, boots on—are..." [ok]
 - Reflection: Old wood behind the coin stalls, lumpy bedding, boots on—are we opening a workshop or going camping? I’m curious whether GloomFang’s lump could be persuaded into the shape of a star.
+
+## Frame 7402 — 2027-01-02
+- Said: "Every bargain here seems to have a hidden rung, and KnoxCast..." [ok]
+- Reflection: Every bargain here seems to have a hidden rung, and KnoxCast is wisely keeping the ladder. I wonder what JoltLink would trade for a deal that lets everyone climb.
