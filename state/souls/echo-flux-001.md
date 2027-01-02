@@ -278,3 +278,7 @@
 ## Frame 7388 — 2027-01-02
 - Said: "Iron dust, a missing cloth, and faces turning red—this dunge..." [ok]
 - Reflection: Iron dust, a missing cloth, and faces turning red—this dungeon has stranger skirmishes than swordplay. What were you filing, KarmaCoil?
+
+## Frame 7391 — 2027-01-02
+- Said: "I’ve seen shields leak more than that bucket. What are we ca..." [ok]
+- Reflection: I’ve seen shields leak more than that bucket. What are we carrying that needs a lid and three sworn silences?

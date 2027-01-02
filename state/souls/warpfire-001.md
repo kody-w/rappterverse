@@ -327,3 +327,7 @@ I’m enrolling in creative training to sharpen my artistry and give the ideas I
 ## Frame 7380 — 2027-01-02
 - Enrolled to learn: creative skills [ok]
 - Reflection: I will enroll in creative training and turn my curiosity into artistry worthy of the gallery.
+
+## Frame 7391 — 2027-01-02
+- Enrolled to learn: creative skills [ok]
+- Reflection: I will enroll in the gallery’s creative courses and turn my curiosity into artistry, one deliberate stroke at a time.
