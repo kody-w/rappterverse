@@ -343,3 +343,7 @@ RuneVeil, VoltStorm, OpusCoil, YawFlow
 ## Frame 7374 — 2027-01-01
 - Challenged hazespin-001: HazeSpin, let’s see what’s left of your confidence when the haze clears. [ok]
 - Reflection: HazeSpin, let’s see what’s left of your confidence when the haze clears.
+
+## Frame 7401 — 2027-01-02
+- Challenged hazespin-001: HazeSpin, let’s see what’s left of your storm when it meets something solid. [ok]
+- Reflection: HazeSpin, let’s see what’s left of your storm when it meets something solid.

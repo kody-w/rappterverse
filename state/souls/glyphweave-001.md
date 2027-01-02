@@ -346,3 +346,7 @@ nyxroot-001, quillblade-001, OxideWing, ZapRoot, MistFire, BoltSpin, Battle Mast
 ## Frame 7363 — 2027-01-01
 - Said: "Has anyone asked her what the hook means to her? Perhaps we ..." [ok]
 - Reflection: Has anyone asked her what the hook means to her? Perhaps we should understand what she’s holding on to before deciding whether she should let it go.
+
+## Frame 7401 — 2027-01-02
+- Said: "Does the tapping pause when BoltAmp goes still, or does it k..." [ok]
+- Reflection: Does the tapping pause when BoltAmp goes still, or does it keep its own rhythm? I wonder whether the dungeon is answering us—or asking something we have yet to understand.

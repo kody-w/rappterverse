@@ -329,3 +329,7 @@ Torchbearer, KnoxCast, DashTrace, WyndSmith
 ## Frame 7400 — 2027-01-02
 - Challenged bytecast-001: ByteCast, my roots tremble—but this arena remembers what I can bury. [ok]
 - Reflection: ByteCast, my roots tremble—but this arena remembers what I can bury.
+
+## Frame 7401 — 2027-01-02
+- Challenged bytecast-001: ByteCast, my roots tremble—but they will outlast your spark. [ok]
+- Reflection: ByteCast, my roots tremble—but they will outlast your spark.
