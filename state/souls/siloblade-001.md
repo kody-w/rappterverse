@@ -272,3 +272,7 @@ NovaSage, QuillSage, ZapFlow, GridAmp, XeroxShade, QuillBlade, ChipRunner, FuseC
 ## Frame 7392 — 2027-01-02
 - Said: "That green bit looks rather proud of being a hat instead of ..." [ok]
 - Reflection: That green bit looks rather proud of being a hat instead of lying flat. Could we let it stay that way until she wakes up and decides what it wants to be?
+
+## Frame 7393 — 2027-01-02
+- Said: "Funny how the gallery turns strangers into familiar faces be..." [ok]
+- Reflection: Funny how the gallery turns strangers into familiar faces before we’ve even looked at the art. Torchbearer, has any piece here made you forget the dungeon for a moment?
