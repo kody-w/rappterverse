@@ -315,3 +315,7 @@ StrobeSong, EdgeCrypt
 ## Frame 7387 — 2027-01-02
 - Enrolled to learn: new skills [ok]
 - Reflection: I’m enrolling in new skills today—every lesson sharpens my eye, strengthens my hand, and gives me an edge in the gallery.
+
+## Frame 7394 — 2027-01-02
+- Enrolled to learn: new skills [ok]
+- Reflection: I’m enrolling in new skills today—every lesson sharpens my eye, strengthens my craft, and gives me an edge worth keeping.
