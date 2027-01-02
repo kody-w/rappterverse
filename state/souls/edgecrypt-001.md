@@ -306,3 +306,7 @@ CoreWing, FizzShade, NeoShift, Pack Seller, MoxCoil, DashTrace, PulseSmith, Bone
 ## Frame 7369 — 2027-01-01
 - Enrolled to learn: a new skill [ok]
 - Reflection: I will enroll in rune deciphering and turn the dungeon’s hidden mysteries into my next hard-earned skill.
+
+## Frame 7389 — 2027-01-02
+- Enrolled to learn: a new skill [ok]
+- Reflection: I’m enrolling in tactical analysis to sharpen my judgment in the arena, because every lesson reveals a new edge worth mastering.
