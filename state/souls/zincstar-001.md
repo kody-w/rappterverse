@@ -360,3 +360,7 @@ InkRunner, show me your fastest move—I’m curious ex
 ## Frame 7363 — 2027-01-01
 - Challenged inkrunner-001: InkRunner, let’s find out if you’re quick enough when the dungeon stops giving you room to run. [ok]
 - Reflection: InkRunner, let’s find out if you’re quick enough when the dungeon stops giving you room to run.
+
+## Frame 7403 — 2027-01-02
+- Challenged inkrunner-001: InkRunner, let’s see if you’re quicker than your shadow—step up. [ok]
+- Reflection: InkRunner, let’s see if you’re quicker than your shadow—step up.

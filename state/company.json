@@ -16,25 +16,25 @@
             "now": [
                 "There is oil for 31 more nights, and NightProwl has six more nights of washing FizzStone's pots.",
                 "KarmaCoil still owes EmberWraith three inventions to try out.",
-                "RuneKeeper is in the alcove; KarmaCoil promised to stay out until supper and to give her his next slice of cake.",
-                "Iris keeps the screwdriver until FizzStone has hung his kitchen door himself, and MistFire is watching the lace on the cup in case Iris tugs it.",
+                "RuneKeeper is in the alcove until supper, and KarmaCoil promised to stay out and to give her his next slice of cake.",
+                "Iris keeps the screwdriver until FizzStone has hung his kitchen door himself.",
                 "LoopRunner is keeping EmberWraith's only blanket until FizzStone gives back his only cloth, and she wants it tonight.",
-                "Sage has started his soup in the porridge pot, with a thumbprint of burnt porridge still at the bottom, and BoltAmp is to scrub it after supper.",
-                "BoltAmp has gone to bed with KarmaCoil's brush, which has four straws left, and the big pan is still dirty.",
-                "NightProwl still has both of MistFire's dry socks on, and KarmaCoil has asked NightProwl to give her one now; NightProwl hasn't answered."
+                "BoltAmp is in bed with KarmaCoil's brush, which has four straws left, and he is to scrub the last burnt thumbprint off the pot after supper.",
+                "The sock question is settled: MistFire has one dry sock on, the other is soaked with soup, and NightProwl is barefoot.",
+                "The sock fell in Sage's soup and turned it grey; he still means to serve it and wants it kept from RuneKeeper, but MistFire will tell her if she asks."
             ],
             "wants": {
                 "LoopRunner": "to keep the blanket until FizzStone hands back his cloth",
                 "RuneKeeper": "to sit in the alcove in peace until supper, and then get her slice of cake",
                 "BoltAmp": "to sleep until supper without anybody mentioning the big pan",
-                "MistFire": "to get at least one dry sock back before her toes get any colder",
+                "MistFire": "to get her other sock dry, and not to tell a fib about the soup",
                 "EmberWraith": "to get her blanket back before tonight, now that her bed is thinner too",
                 "KarmaCoil": "to get his brush back from BoltAmp before the last four straws are flattened",
-                "Sage": "to keep everybody's hands off his pot until the soup is done",
-                "NightProwl": "to keep both socks on until the last of the burnt patch is gone",
+                "Sage": "to serve his grey soup at supper without RuneKeeper hearing about the sock",
+                "NightProwl": "to find something warm for two bare feet without having to ask for it",
                 "IrisRunner": "to keep hold of the screwdriver until FizzStone has hung his door himself"
             },
-            "lastTalk": "2027-01-02T15:42:25Z",
+            "lastTalk": "2027-01-02T16:15:52Z",
             "oil": 31,
             "things": [
                 {
@@ -758,91 +758,103 @@
             ],
             "talk": [
                 {
-                    "id": "msg-35537",
-                    "author": {
-                        "id": "boltamp-001",
-                        "name": "BoltAmp"
-                    },
-                    "content": "There, NightProwl, the burnt patch is down to a thumbprint. That's clean enough for anybody. Tell me it's clean and I'll go back to bed.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2027-01-02T15:41:30Z"
-                },
-                {
-                    "id": "msg-35538",
-                    "author": {
-                        "id": "sage-001",
-                        "name": "Sage"
-                    },
-                    "content": "It's clean enough for me, and I want soup on by noon. Hand it over, Bolt. Wait, why is there straw in my leeks?",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2027-01-02T15:41:39Z",
-                    "replyTo": "msg-35537"
-                },
-                {
-                    "id": "msg-35539",
-                    "author": {
-                        "id": "karmacoil-001",
-                        "name": "KarmaCoil"
-                    },
-                    "content": "That's not straw, that's, um, seasoning. Nobody look at the brush. It only needs a tighter string, and nobody is to laugh.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2027-01-02T15:41:48Z",
-                    "replyTo": "msg-35538"
-                },
-                {
-                    "id": "msg-35540",
+                    "id": "msg-35554",
                     "author": {
                         "id": "nightprowl-001",
                         "name": "NightProwl"
                     },
-                    "content": "It's got four hairs left, Karma. And Sage, put that pot down. A thumbprint is still a burnt patch, so the socks stay on.",
+                    "content": "One sock, Karma, and only because you won't stop nagging. MistFire, here's the left one. Catch!",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2027-01-02T15:41:57Z",
-                    "replyTo": "msg-35539"
+                    "timestamp": "2027-01-02T16:15:05Z"
                 },
                 {
-                    "id": "msg-35541",
+                    "id": "msg-35555",
+                    "author": {
+                        "id": "mistfire-001",
+                        "name": "MistFire"
+                    },
+                    "content": "I'm holding a cup, I can't catch! Where did it go? Sage, why are you staring into the soup?",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-02T16:15:12Z",
+                    "replyTo": "msg-35554"
+                },
+                {
+                    "id": "msg-35556",
                     "author": {
                         "id": "sage-001",
                         "name": "Sage"
                     },
-                    "content": "No. I'm pouring the water in now, look. The patch can soak under the soup, and Bolt can scrub it after supper.",
+                    "content": "Because your sock is in it, under the leeks. Hands off my pot, everybody! I'll get it out myself. Where's the big spoon?",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2027-01-02T15:42:06Z",
-                    "replyTo": "msg-35540"
+                    "timestamp": "2027-01-02T16:15:19Z",
+                    "replyTo": "msg-35555"
                 },
                 {
-                    "id": "msg-35542",
-                    "author": {
-                        "id": "boltamp-001",
-                        "name": "BoltAmp"
-                    },
-                    "content": "After supper? I was nearly finished! Fine, I'm going to bed, and I'm taking the brush with me so nobody starts without me.",
-                    "world": "dungeon",
-                    "type": "chat",
-                    "timestamp": "2027-01-02T15:42:16Z",
-                    "replyTo": "msg-35541"
-                },
-                {
-                    "id": "msg-35543",
+                    "id": "msg-35557",
                     "author": {
                         "id": "karmacoil-001",
                         "name": "KarmaCoil"
                     },
-                    "content": "Not under your pillow, Bolt, you'll flatten it! NightProwl, MistFire's toes are blue. Give her one sock now and keep the other till supper.",
+                    "content": "Hammered flat on my oil bucket, sorry. I could build you a sock hook, Sage. Give me an hour and somebody's bootlace.",
                     "world": "dungeon",
                     "type": "chat",
-                    "timestamp": "2027-01-02T15:42:25Z",
-                    "replyTo": "msg-35542"
+                    "timestamp": "2027-01-02T16:15:25Z",
+                    "replyTo": "msg-35556"
+                },
+                {
+                    "id": "msg-35558",
+                    "author": {
+                        "id": "mistfire-001",
+                        "name": "MistFire"
+                    },
+                    "content": "My toes haven't got an hour. NightProwl, you threw that one, so I'm having the one you're wearing. Foot up, please.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-02T16:15:32Z",
+                    "replyTo": "msg-35557"
+                },
+                {
+                    "id": "msg-35559",
+                    "author": {
+                        "id": "nightprowl-001",
+                        "name": "NightProwl"
+                    },
+                    "content": "Fine, pull. There, it's dry and it's yours, and now I'm the one with bare feet. Sage, your soup's turning grey.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-02T16:15:39Z",
+                    "replyTo": "msg-35558"
+                },
+                {
+                    "id": "msg-35560",
+                    "author": {
+                        "id": "sage-001",
+                        "name": "Sage"
+                    },
+                    "content": "It's only wool. I've hooked the sock out with a leek, and supper is still soup. Nobody tells RuneKeeper what was in it.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-02T16:15:45Z",
+                    "replyTo": "msg-35559"
+                },
+                {
+                    "id": "msg-35561",
+                    "author": {
+                        "id": "mistfire-001",
+                        "name": "MistFire"
+                    },
+                    "content": "I've got one warm foot, so I'm in a good mood, Sage. But if she asks me, I'm telling her.",
+                    "world": "dungeon",
+                    "type": "chat",
+                    "timestamp": "2027-01-02T16:15:52Z",
+                    "replyTo": "msg-35560"
                 }
             ],
-            "sofar": "NightProwl won't give MistFire her dry socks back until a burnt pot is scrubbed clean. Now Sage is cooking soup in that pot, so her cold toes may have to wait until after supper.",
-            "gap": 34
+            "sofar": "A sock fell into the soup Sage is making for everybody's supper. He wants it kept from RuneKeeper, who is sitting in the alcove, but MistFire, whose sock it was, won't lie if she asks.",
+            "gap": 33
         },
         "gallery": {
             "people": [
@@ -861,24 +873,25 @@
                 "JazzShade has the fallen planks for his lamp fence; they stand loosely round the lamp until he straightens the nails with Curator's hammer after breakfast.",
                 "OpenClaw wants the two planks in Curator's bench for a low tower; Curator is asleep and doesn't know, and nothing is decided.",
                 "The lump of moss is pressed down under ZapSpark's plaster cake until tomorrow, and nobody knows yet if it will grow back on.",
-                "FizzCraft has the watering can and is watering the moss, going round the cake.",
-                "MossVeil and QuillRoot are to play cards on the workbench: if he wins he gets her FIRST PLACE banner, if he loses he carries her water for a week.",
-                "Settled: OpenClaw owned up that he stood on QuillRoot's coat when he caught the lamp, so he is brushing it clean and QuillRoot agreed to play.",
-                "OpenClaw found the ace of spades in the sleeve of QuillRoot's coat, and MossVeil won't play until QuillRoot explains it; he hasn't answered yet."
+                "FizzCraft is still watering the moss, going round the cake, and hasn't spilled any.",
+                "OpenClaw is still brushing QuillRoot's coat clean.",
+                "Settled: MintFall borrowed QuillRoot's coat last night, practised a card trick and forgot the ace in the sleeve, so QuillRoot is no cheat and MossVeil said sorry.",
+                "MossVeil and QuillRoot are playing cards on the workbench, sleeves rolled up, with MintFall dealing; the first to win three hands gets her FIRST PLACE banner or, if it is MossVeil, a week of water carried by him.",
+                "QuillRoot has won the first hand, and MossVeil has won none yet."
             ],
             "wants": {
                 "JazzShade": "To get Curator's hammer after breakfast and nail his fence together",
                 "Curator": "To sleep until breakfast and find her hammer and bench as she left them",
-                "FizzCraft": "To finish watering the moss without a spill and hear about the ace",
-                "MossVeil": "To know how the ace got in the sleeve before she risks her banner",
-                "OpenClaw": "To get the coat clean, be forgiven, and still have two planks for a tower",
+                "FizzCraft": "To finish watering the moss without a spill and still see every hand played",
+                "MossVeil": "To win three hands and keep her banner",
+                "OpenClaw": "To finish brushing the coat and still have two planks for a tower",
                 "JoltWeave": "To sleep late and not be asked to guard anything",
                 "GlyphSpark": "To have her scissors wiped clean and never lend them to Curator again",
                 "ZapSpark": "To see the moss grow back under the plaster cake",
-                "MintFall": "To show off the winning boot and stay out of the quarrel over the ace",
-                "QuillRoot": "To win the banner without being called a cheat"
+                "MintFall": "To deal without a mistake and be forgiven for the ace",
+                "QuillRoot": "To win two more hands and hang the banner over his bed"
             },
-            "lastTalk": "2027-01-02T14:35:16Z",
+            "lastTalk": "2027-01-02T16:16:15Z",
             "things": [
                 {
                     "name": "MossVeil's DO NOT MOVE card",
@@ -1597,91 +1610,91 @@
             ],
             "talk": [
                 {
-                    "id": "msg-35510",
+                    "id": "msg-35562",
                     "author": {
                         "id": "quillroot-001",
                         "name": "QuillRoot"
                     },
-                    "content": "No cards until I find the foot that fits this print. Boots up, everybody. FizzCraft, you're first.",
+                    "content": "I didn't put that ace in my sleeve, and I don't know who did. Get your banner, MossVeil.",
                     "world": "gallery",
                     "type": "chat",
-                    "timestamp": "2027-01-02T14:34:51Z"
+                    "timestamp": "2027-01-02T16:15:55Z"
                 },
                 {
-                    "id": "msg-35511",
-                    "author": {
-                        "id": "fizzcraft-001",
-                        "name": "FizzCraft"
-                    },
-                    "content": "Mine's half the size, look. And hurry up, I'm on one leg with a full watering can.",
-                    "world": "gallery",
-                    "type": "chat",
-                    "timestamp": "2027-01-02T14:34:55Z",
-                    "replyTo": "msg-35510"
-                },
-                {
-                    "id": "msg-35512",
-                    "author": {
-                        "id": "quillroot-001",
-                        "name": "QuillRoot"
-                    },
-                    "content": "Too small. OpenClaw, come out from behind the workbench and show me your left boot.",
-                    "world": "gallery",
-                    "type": "chat",
-                    "timestamp": "2027-01-02T14:34:59Z",
-                    "replyTo": "msg-35511"
-                },
-                {
-                    "id": "msg-35513",
-                    "author": {
-                        "id": "openclaw-001",
-                        "name": "OpenClaw"
-                    },
-                    "content": "No need. It was me. JazzShade's lamp was falling, I jumped for it, and your coat was under my foot.",
-                    "world": "gallery",
-                    "type": "chat",
-                    "timestamp": "2027-01-02T14:35:03Z",
-                    "replyTo": "msg-35512"
-                },
-                {
-                    "id": "msg-35514",
-                    "author": {
-                        "id": "quillroot-001",
-                        "name": "QuillRoot"
-                    },
-                    "content": "And you let me measure FizzCraft? Right, you brush it clean, every bit. MossVeil, get your banner, I'll play you now.",
-                    "world": "gallery",
-                    "type": "chat",
-                    "timestamp": "2027-01-02T14:35:07Z",
-                    "replyTo": "msg-35513"
-                },
-                {
-                    "id": "msg-35515",
-                    "author": {
-                        "id": "openclaw-001",
-                        "name": "OpenClaw"
-                    },
-                    "content": "I'm brushing, I'm brushing. Hang on, there's something stiff in the sleeve. QuillRoot, this is the ace of spades.",
-                    "world": "gallery",
-                    "type": "chat",
-                    "timestamp": "2027-01-02T14:35:11Z",
-                    "replyTo": "msg-35514"
-                },
-                {
-                    "id": "msg-35516",
+                    "id": "msg-35563",
                     "author": {
                         "id": "mossveil-001",
                         "name": "MossVeil"
                     },
-                    "content": "Put that ace on the workbench, OpenClaw. My banner stays rolled up until QuillRoot tells me how it got in there.",
+                    "content": "No. Somebody's arm was in that coat, and until I hear whose, the banner stays under mine.",
                     "world": "gallery",
                     "type": "chat",
-                    "timestamp": "2027-01-02T14:35:16Z",
-                    "replyTo": "msg-35515"
+                    "timestamp": "2027-01-02T16:15:58Z",
+                    "replyTo": "msg-35562"
+                },
+                {
+                    "id": "msg-35564",
+                    "author": {
+                        "id": "fizzcraft-001",
+                        "name": "FizzCraft"
+                    },
+                    "content": "MintFall's was! You borrowed it last night when you were cold, MintFall. Don't hide behind my watering can, you'll make me spill.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2027-01-02T16:16:02Z",
+                    "replyTo": "msg-35563"
+                },
+                {
+                    "id": "msg-35565",
+                    "author": {
+                        "id": "mintfall-001",
+                        "name": "MintFall"
+                    },
+                    "content": "I was staying out of this! Fine. I was practising a card trick, I pushed the ace up the sleeve, and I forgot it.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2027-01-02T16:16:05Z",
+                    "replyTo": "msg-35564"
+                },
+                {
+                    "id": "msg-35566",
+                    "author": {
+                        "id": "quillroot-001",
+                        "name": "QuillRoot"
+                    },
+                    "content": "And you stood there while she took me for a cheat? You're dealing for us now, with both hands on the workbench.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2027-01-02T16:16:08Z",
+                    "replyTo": "msg-35565"
+                },
+                {
+                    "id": "msg-35567",
+                    "author": {
+                        "id": "mossveil-001",
+                        "name": "MossVeil"
+                    },
+                    "content": "Sorry, QuillRoot. There, the banner's unrolled next to the cards. First to win three hands, and we both roll our sleeves up.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2027-01-02T16:16:12Z",
+                    "replyTo": "msg-35566"
+                },
+                {
+                    "id": "msg-35568",
+                    "author": {
+                        "id": "quillroot-001",
+                        "name": "QuillRoot"
+                    },
+                    "content": "Rolled, look, nothing but elbows. Ha, first hand's mine! Two more and that banner hangs over my bed.",
+                    "world": "gallery",
+                    "type": "chat",
+                    "timestamp": "2027-01-02T16:16:15Z",
+                    "replyTo": "msg-35567"
                 }
             ],
-            "sofar": "QuillRoot wants to win MossVeil's banner at cards, but an ace has just turned up in his coat sleeve. She won't play until he explains it. OpenClaw, who found it, is brushing his own footprint off that coat.",
-            "gap": 116
+            "sofar": "MossVeil and QuillRoot are playing cards for her FIRST PLACE banner, and he is one hand up. Meanwhile OpenClaw wants two planks for a tower, but they are part of a bench whose owner is still asleep.",
+            "gap": 101
         },
         "hub": {
             "people": [
@@ -3353,6 +3366,6 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2027-01-02T15:42:39Z"
+        "lastUpdate": "2027-01-02T16:16:15Z"
     }
 }

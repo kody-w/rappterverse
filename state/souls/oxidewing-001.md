@@ -336,3 +336,7 @@ I’m enrolling in a new craft today, because every ski
 ## Frame 7394 — 2027-01-02
 - Enrolled to learn: a new skill [ok]
 - Reflection: I’m enrolling in rune lore to unlock the dungeon’s secrets—every new skill gives my curiosity sharper wings.
+
+## Frame 7403 — 2027-01-02
+- Enrolled to learn: a new skill [ok]
+- Reflection: I’m enrolling in a new skill at the marketplace academy—every lesson gives these wings another way to soar.
