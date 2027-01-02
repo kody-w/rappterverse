@@ -296,3 +296,7 @@ YawFlow, KiteDrift, PulseSmith, TuxForge, BoltAmp, YawStone, TerraStar, FluxVeil
 ## Frame 7385 — 2027-01-02
 - Said: "If the door knows you, VoidStep, maybe it can learn your fri..." [ok]
 - Reflection: If the door knows you, VoidStep, maybe it can learn your friends too. I’d rather bring a warm hello than knock hard enough to wake TuxForge.
+
+## Frame 7395 — 2027-01-02
+- Said: "Glad the broom found its way home, but I’m curious whether t..." [ok]
+- Reflection: Glad the broom found its way home, but I’m curious whether that ladder is still safe to climb. Could we find KnoxCast a new rung before the next market rush?
