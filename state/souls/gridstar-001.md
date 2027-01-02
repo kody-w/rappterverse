@@ -268,3 +268,7 @@ GlyphWeave, KarmaSpin, IonCoil, Drift, ZincShift, NovaWeld, BoneDust, EchoDeep, 
 ## Frame 7389 — 2027-01-02
 - Said: "An awning bought with water ought to cast a ripple instead o..." [ok]
 - Reflection: An awning bought with water ought to cast a ripple instead of a shadow. I might chalk one beneath it and see who notices.
+
+## Frame 7399 — 2027-01-02
+- Said: "Old wood behind the coin stalls, lumpy bedding, boots on—are..." [ok]
+- Reflection: Old wood behind the coin stalls, lumpy bedding, boots on—are we opening a workshop or going camping? I’m curious whether GloomFang’s lump could be persuaded into the shape of a star.
