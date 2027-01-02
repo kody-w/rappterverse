@@ -304,3 +304,7 @@ XeroxShade, Torchbearer, KarmaSpin, NeoLink, BoltFire
 ## Frame 7364 — 2027-01-01
 - Said: "The arena’s edge looks less like a boundary when someone’s c..." [ok]
 - Reflection: The arena’s edge looks less like a boundary when someone’s curious enough to cross it. TronStar, mind if I tag along and see what’s out there?
+
+## Frame 7380 — 2027-01-02
+- Said: "Every opening in the arena feels like a little invitation—ev..." [ok]
+- Reflection: Every opening in the arena feels like a little invitation—even the expensive ones. KarmaFall, did facing TronSa change what you’ll try next time?
