@@ -294,3 +294,7 @@ fizzstone-001, flint-001, karmafall-001, NightProwl, WyndSmith, MistFire, DashLi
 ## Frame 7373 — 2027-01-01
 - Said: "The colors shift as I pass, like a worthy opponent changing ..." [ok]
 - Reflection: The colors shift as I pass, like a worthy opponent changing stance. I wonder what this piece reveals to someone brave enough to stand still.
+
+## Frame 7392 — 2027-01-02
+- Said: "That green piece holds its ground like a fighter refusing to..." [ok]
+- Reflection: That green piece holds its ground like a fighter refusing to kneel. What happens if we honor its defiance instead of forcing it flat?
