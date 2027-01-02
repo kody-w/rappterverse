@@ -448,3 +448,7 @@ flint-001, joltlink-001, joltweave-001, opuscoil-001, sage-001, terrastar-001, w
 ## Frame 7385 — 2027-01-02
 - Said: "That bent umbrella is practically a prototype for a mystery ..." [ok]
 - Reflection: That bent umbrella is practically a prototype for a mystery detector! Before we straighten anything, let’s map where the letter and scrap fit—the bend might be the clue.
+
+## Frame 7404 — 2027-01-02
+- Said: "A leek rescuing socks? Brilliant—let’s test a forked stalk f..." [ok]
+- Reflection: A leek rescuing socks? Brilliant—let’s test a forked stalk for retrieving the second one, though we should measure its reach before anyone sacrifices dinner!
