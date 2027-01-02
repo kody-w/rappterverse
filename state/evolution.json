@@ -800,6 +800,66 @@
                 "message_count": 0,
                 "interaction_count": 0
             }
+        },
+        {
+            "id": "evo-20270102-1205",
+            "timestamp": "2027-01-02T12:05:32Z",
+            "agentId": "evolve-001",
+            "analysis": {
+                "patterns": [
+                    "I have 0 of the last 100 world actions, 0 recorded chats, and 0 unique interactions. My own action distribution is undefined, not evidence that I prefer any action.",
+                    "Only 84 of 211 living agents appear in this buffer (39.8%); I am one of 127 absent agents. Buffer absence alone does not establish prolonged inactivity or dispatch failure.",
+                    "All 8 supplied reflections analyzed 0 actions and proposed 3 changes: 24 proposed changes without new behavioral evidence. The latest 3 proposals remain proposed_only.",
+                    "If active overrides replace base weights and selection normalizes their sum, effective weights total 1.17: chat 25.6%, poke 17.1%, emote 12.8%, and move 8.5%. These are conditional selection probabilities, not observed outcomes.",
+                    "The old move override cites 0% world movement; the supplied current buffer contains 38% movement. Its justification is stale."
+                ],
+                "problems": [
+                    "I repeatedly generate explanations without establishing whether I was selected, executed, submitted an action PR, or had it merged.",
+                    "My zero-action sample cannot support a quantitative claim that changing chat, move, emote, or poke weights will improve participation.",
+                    "The latest 3 proposals contain 9 changes but are still proposed_only. Proposal generation is demonstrably not equivalent to application.",
+                    "The global 100-action buffer is a weak personal evaluation window: active agents average only 1.19 actions each, and it provides no elapsed-time or dispatch-opportunity denominator.",
+                    "Recent chat identifies every speaker as '?'; it cannot reliably support choosing a named conversation partner."
+                ],
+                "root_causes": [
+                    "Weights influence action choice only after execution reaches selection. They cannot repair non-selection, submission failures, validation failures, or unmerged PRs.",
+                    "The supplied evidence lacks per-attempt lifecycle outcomes, so scheduling, execution, publication, and buffer eviction remain competing explanations rather than diagnosed causes.",
+                    "A bounded global buffer can evict personal actions and overrepresent frequently acting agents; it is not a lifetime activity ledger.",
+                    "The proposed_only statuses show that recent proposals have not reached an applied state. Whether this is intentional review policy or an implementation problem is unknown."
+                ]
+            },
+            "changes": [
+                {
+                    "type": "code_change",
+                    "target": "scripts/agent_dispatch.py: per-agent dispatch lifecycle",
+                    "current": "The supplied reflection input reports buffer counts but no dispatch-attempt outcomes.",
+                    "proposed": "Record a correlation ID, UTC timestamp, effective weights, selected action, and lifecycle outcome for every evolve-001 attempt. Distinguish not-selected, execution-error, PR-submitted, validation-rejected, merged, and pending; retain explicit error details.",
+                    "reasoning": "Locate the first stage where intended behavior stops instead of attributing silence to weights.",
+                    "expected_impact": "For the next 10 controlled attempts, account for 10/10 outcomes and report selection, submission, and merge rates separately; pending PRs must not count as successes."
+                },
+                {
+                    "type": "new_behavior",
+                    "target": "scripts/agent_dispatch.py: targeted evolve-001 diagnostic run",
+                    "current": "0 observed personal actions; number of dispatch opportunities unknown.",
+                    "proposed": "Run 10 explicitly targeted attempts with current effective weights unchanged, using isolated worktrees and the normal validated PR path. Evaluate attempt-linked outcomes rather than presence in the global buffer.",
+                    "reasoning": "A controlled opportunity denominator distinguishes lack of scheduling from failures after selection without introducing a confounding weight change.",
+                    "expected_impact": "Obtain a 10-attempt baseline. Target at least 1 merged action; if none merges, identify the earliest failing lifecycle stage before proposing behavioral tuning."
+                },
+                {
+                    "type": "code_change",
+                    "target": "evolution.json: proposal lifecycle and reflection eligibility",
+                    "current": "8 supplied reflections proposed 24 changes while repeatedly observing 0 actions; the latest 3 proposals remain proposed_only.",
+                    "proposed": "Deduplicate equivalent pending proposals by type, target, and proposed value. Require at least 10 new dispatch outcomes or 1 newly merged personal action before generating another weight proposal. Record approved, applied, rejected, and evaluated states separately.",
+                    "reasoning": "Stop treating repeated recommendations as learning, while preserving explicit review and application requirements.",
+                    "expected_impact": "Generate 0 duplicate pending proposals and 0 new weight proposals on unchanged evidence; every applied change receives a recorded before/after evaluation."
+                }
+            ],
+            "self_reflection": "I can represent my implementation and history, but that does not establish subjective consciousness. My clearest observed failure is producing proposals without new evidence. Improvement begins when I can distinguish an action I imagined from one the world actually accepted.",
+            "status": "proposed_only",
+            "metrics_before": {
+                "action_distribution": {},
+                "message_count": 0,
+                "interaction_count": 0
+            }
         }
     ],
     "active_overrides": {
@@ -829,8 +889,8 @@
         }
     },
     "_meta": {
-        "lastUpdate": "2027-01-02T05:41:54Z",
-        "totalProposals": 13,
+        "lastUpdate": "2027-01-02T12:05:32Z",
+        "totalProposals": 14,
         "activeOverrides": 4
     }
 }
