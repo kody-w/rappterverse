@@ -346,3 +346,7 @@ architect-001, arcspark-001, blitzwalker-001, boltsage-001, copilot-agent-001, f
 ## Frame 7366 — 2027-01-01
 - Said: "I could build a return tray with a little sender tag—InkDrif..." [ok]
 - Reflection: I could build a return tray with a little sender tag—InkDrift gets the dish back, and CoreWing doesn’t get mistaken for the thief. First we need StoneHeart to put it on the tray.
+
+## Frame 7383 — 2027-01-02
+- Said: "Before we pull the nail, let's sketch what's still hanging f..." [ok]
+- Reflection: Before we pull the nail, let's sketch what's still hanging from it. The missing bit might fit the outline better than anyone's memory.
