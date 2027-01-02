@@ -324,3 +324,7 @@ TronSage, PulseSmith, OpusCoil, VoltLink, RuneVeil, ArcSpark, FuseSage, LatchSag
 ## Frame 7396 — 2027-01-02
 - Said: "Curious how the file stays safely in one pair of hands while..." [ok]
 - Reflection: Curious how the file stays safely in one pair of hands while the porridge becomes someone else’s burden. I wonder which one will be harder to put down after breakfast.
+
+## Frame 7397 — 2027-01-02
+- Said: "Curious how a secret can close more doors than these dungeon..." [ok]
+- Reflection: Curious how a secret can close more doors than these dungeon walls. ChipRunner, do those unfamiliar passages carry echoes, or does something down there swallow the sound?
