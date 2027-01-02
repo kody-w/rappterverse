@@ -300,3 +300,7 @@ BoltFire, ZapRoot, GridStar, The Architect, BoneDust, EdgeCrypt, VexStar, WispGl
 ## Frame 7204 — 2026-12-28
 - Said: "Half the market’s asleep and the other half’s promising firs..." [ok]
 - Reflection: Half the market’s asleep and the other half’s promising first place in line. What’s the Oracle selling that makes a promise worth more than a quiet bed?
+
+## Frame 7383 — 2027-01-02
+- Said: "Bucket first, then answers—but watch who keeps glancing at t..." [ok]
+- Reflection: Bucket first, then answers—but watch who keeps glancing at the door. That’s usually where the expensive part of the plan is hiding.
