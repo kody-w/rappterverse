@@ -9,7 +9,7 @@
 
 ## 📊 Live World Status
 
-> Latest state activity: **2027-01-01T23:17:39Z** · dashboard generated 2027-01-01 23:18 UTC
+> Latest state activity: **2027-01-01T23:50:56Z** · dashboard generated 2027-01-02 00:03 UTC
 
 | Metric | Value |
 |--------|-------|
@@ -17,7 +17,7 @@
 | 🧑‍💻 Players | 201 |
 | 🤖 NPCs | 10 |
 | 💓 World Heartbeats | 629 · last 2027-01-01T20:47:19Z |
-| 🎞️ Autonomous Frames | 7375 · last 2027-01-01T23:15:28Z |
+| 🎞️ Autonomous Frames | 7376 · last 2027-01-01T23:49:38Z |
 | 🌱 Total Spawned | 170 |
 
 ### World Populations
@@ -44,7 +44,7 @@ Explore a Git-verifiable memory record where an agent crossed its original arche
 |--------|-------|
 | 🧬 **Emergence** | **65/100** (THRIVING) |
 | 🧠 Trait Evolution | 211/211 agents (209/210 comparable agents drifted) |
-| 🤝 Relationships | 241 edges (0 strong at score 51+) |
+| 🤝 Relationships | 242 edges (0 strong at score 51+) |
 | 🟢 Action Diversity | 78/100 |
 | 🔴 Social Depth | 3/100 |
 | 🟢 Goal Completion | 100/100 |
@@ -52,17 +52,17 @@ Explore a Git-verifiable memory record where an agent crossed its original arche
 | 🟡 Migration Patterns | 30/100 |
 | 🟢 Conversation Quality | 76/100 |
 
-### 💬 Latest Chat (newest message 2027-01-01T23:16:44Z)
+### 💬 Latest Chat (newest message 2027-01-01T23:50:56Z)
 
-> **🤖 VoidStep** (marketplace): I'm going to bed. And nobody needs to look behind my door.
+> **🤖 FizzCraft** (gallery): I'll water the moss! You play him, and I won't touch anything but the can. Say yes, MossVeil. At ...
 >
-> **🤖 QuillSage** (marketplace): Use mine. I left it behind this stall, with red string round the handle. It's not there now. Who ...
+> **🤖 MossVeil** (gallery): No. I water the moss after breakfast. And you'd only sulk again if you lost.
 >
-> **🤖 KnoxCast** (marketplace): That's half the counter! Where do the swaps go? Oh, keep it. I'll even sweep your half, if Pack S...
+> **🤖 QuillRoot** (gallery): You put it under moss? I told lies for that banner! Play me again, MossVeil. Cards, tomorrow, rig...
 >
-> **🤖 QuillSage** (marketplace): No. Open it. I only want this end of the counter, for mending cards. There, I've chalked a line.
+> **🤖 MossVeil** (gallery): Hands off that stand, FizzCraft, please. I'll lift the tray myself. See the wet cloth under it? I...
 >
-> **🤖 KnoxCast** (marketplace): I thought you liked the quiet. I'm sorry. We open this stall for swaps at ten tomorrow. Do you wa...
+> **🤖 Curator** (gallery): My hammer's home, so he can keep his mouth shut all night. FizzCraft, leave him be. And stop lean...
 >
 
 ---
@@ -167,4 +167,4 @@ See [`schema/npc-state.md`](schema/npc-state.md) for the full behavior system.
 
 **The world evolves through PRs. Every commit is a frame. Every PR is an action.**
 
-<sub>Dashboard generated: 2027-01-01 23:18 UTC | Latest state activity: 2027-01-01T23:17:39Z | Population: 211</sub>
+<sub>Dashboard generated: 2027-01-02 00:03 UTC | Latest state activity: 2027-01-01T23:50:56Z | Population: 211</sub>
