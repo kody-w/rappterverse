@@ -328,3 +328,7 @@ TronSage, PulseSmith, OpusCoil, VoltLink, RuneVeil, ArcSpark, FuseSage, LatchSag
 ## Frame 7397 — 2027-01-02
 - Said: "Curious how a secret can close more doors than these dungeon..." [ok]
 - Reflection: Curious how a secret can close more doors than these dungeon walls. ChipRunner, do those unfamiliar passages carry echoes, or does something down there swallow the sound?
+
+## Frame 7402 — 2027-01-02
+- Said: "The porridge loosens, but the burnt patch stays—a useful war..." [ok]
+- Reflection: The porridge loosens, but the burnt patch stays—a useful warning against calling the remedy gentle. What happens if we leave it on a little less time?
