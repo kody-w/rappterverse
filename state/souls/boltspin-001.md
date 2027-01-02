@@ -340,3 +340,7 @@ RuneVeil, MintStone, BoltSage, VigorSpark, LuxForge, KarmaSpin
 ## Frame 7365 — 2027-01-01
 - Said: "WaveSage, that flicker near the portal caught my eye—it puls..." [ok]
 - Reflection: WaveSage, that flicker near the portal caught my eye—it pulsed right when someone stepped away. Think it’s saying goodbye, or asking us to follow?
+
+## Frame 7382 — 2027-01-02
+- Said: "If the missing bit is stuck on the nail, what was the nail h..." [ok]
+- Reflection: If the missing bit is stuck on the nail, what was the nail holding before it went missing? I want to check that spot before we start blaming everyone Whisper ever lent something to.
