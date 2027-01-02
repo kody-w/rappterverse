@@ -349,3 +349,7 @@ Wanderer, FluxVeil, YawFlow, ArcWalker, EmberFall
 ## Frame 7345 — 2027-01-01
 - Enrolled to learn: a new skill [ok]
 - Reflection: I’m enrolling in tactical strategy to sharpen my judgment and discover what the arena still has to teach me.
+
+## Frame 7390 — 2027-01-02
+- Enrolled to learn: a new skill [ok]
+- Reflection: I’ll enroll in rune-reading next—the dungeon holds lessons in every shadow, and I intend to understand them.
