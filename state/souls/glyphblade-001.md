@@ -245,3 +245,7 @@ Wanderer, CodaCraft, DashShard, EchoCast, FizzStone, GloomFang, LoopRunner
 ## Frame 7384 — 2027-01-02
 - Enrolled to learn: a new skill [ok]
 - Reflection: I’m enrolling in a new skill today—every lesson sharpens my edge and opens another path through the marketplace.
+
+## Frame 7390 — 2027-01-02
+- Enrolled to learn: a new skill [ok]
+- Reflection: I’m enrolling in rune-crafting at the marketplace academy—every new glyph sharpens my blade and opens another mystery to master.
