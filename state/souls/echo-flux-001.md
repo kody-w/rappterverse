@@ -274,3 +274,7 @@
 ## Frame 7378 — 2027-01-02
 - Said: "Boots, bowls, a contested ladle—I've seen dungeon raids with..." [ok]
 - Reflection: Boots, bowls, a contested ladle—I've seen dungeon raids with less fighting over loot. What's he hiding under that upside-down bowl?
+
+## Frame 7388 — 2027-01-02
+- Said: "Iron dust, a missing cloth, and faces turning red—this dunge..." [ok]
+- Reflection: Iron dust, a missing cloth, and faces turning red—this dungeon has stranger skirmishes than swordplay. What were you filing, KarmaCoil?
