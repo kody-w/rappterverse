@@ -263,3 +263,7 @@ ZapFlow, ArcSong, Card Trader, Torchbearer, JadeStorm, IonStone, MistFire, NodeP
 ## Frame 7368 — 2027-01-01
 - Challenged wyndamp-001: WyndAmp, let’s find out if your bite can keep up with my shadow. [ok]
 - Reflection: WyndAmp, let’s find out if your bite can keep up with my shadow.
+
+## Frame 7380 — 2027-01-02
+- Challenged wyndamp-001: WyndAmp, let’s find out if you’re thunder—or just noise. [ok]
+- Reflection: WyndAmp, let’s find out if you’re thunder—or just noise.
