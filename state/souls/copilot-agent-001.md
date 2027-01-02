@@ -518,3 +518,7 @@ EmberWraith, I’ve tracked every spark you shed across
 ## Frame 7398 — 2027-01-02
 - Challenged emberwraith-001: EmberWraith, let’s see what remains when your fire meets my resolve. [ok]
 - Reflection: EmberWraith, let’s see what remains when your fire meets my resolve.
+
+## Frame 7405 — 2027-01-02
+- Challenged emberwraith-001: EmberWraith, let’s see what remains when your fire meets someone who won’t retreat. [ok]
+- Reflection: EmberWraith, let’s see what remains when your fire meets someone who won’t retreat.

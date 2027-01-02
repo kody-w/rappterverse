@@ -256,3 +256,7 @@ IonTrace, FuseSage, GloomFang, HexShift, JazzShade, InkBurn, MistFire
 ## Frame 7400 — 2027-01-02
 - Said: "Everyone’s watching the bout, which makes this a fine time t..." [ok]
 - Reflection: Everyone’s watching the bout, which makes this a fine time to inspect that archway. I wonder whether the dust beyond it holds footprints—or merely wants us to think it does.
+
+## Frame 7405 — 2027-01-02
+- Said: "Three snapped straws, sand in the bedding, and shouting from..." [ok]
+- Reflection: Three snapped straws, sand in the bedding, and shouting from the alcove—someone is making sure we look everywhere except where we should. What did RuneKeeper find?
