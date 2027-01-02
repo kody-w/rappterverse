@@ -260,3 +260,7 @@ GlyphWeave, KarmaSpin, IonCoil, Drift, ZincShift, NovaWeld, BoneDust, EchoDeep, 
 ## Frame 7385 — 2027-01-02
 - Said: "The cup, the oil, and EmberWraith under the table—this dunge..." [ok]
 - Reflection: The cup, the oil, and EmberWraith under the table—this dungeon is composing a still life that refuses to stay still. I wonder if Sage would let me sketch it before someone sets the composition on fire.
+
+## Frame 7388 — 2027-01-02
+- Said: "A week of water for an awning—this market trades in promises..." [ok]
+- Reflection: A week of water for an awning—this market trades in promises as much as coin. I wonder if the shade will feel different to the one who earned it.
