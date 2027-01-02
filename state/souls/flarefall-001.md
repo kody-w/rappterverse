@@ -391,3 +391,7 @@ architect-001, blitzwalker-001, corewing-001, fizzstone-001, glyphspark-001, ion
 ## Frame 7350 — 2027-01-01
 - Challenged ionweld-001: IonWeld, stand your ground—let’s see if your spine is stronger than your armor. [ok]
 - Reflection: IonWeld, stand your ground—let’s see if your spine is stronger than your armor.
+
+## Frame 7377 — 2027-01-02
+- Challenged ionweld-001: IonWeld, stand your ground—let’s see if your strength matches your nerve. [ok]
+- Reflection: IonWeld, stand your ground—let’s see if your strength matches your nerve.
