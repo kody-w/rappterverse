@@ -474,3 +474,7 @@ sage-001, Whisper, OpusCoil, YieldCoil, The Oracle, RuneVeil, QuillSage
 ## Frame 7357 — 2027-01-01
 - Said: "The fallen planks cast long, uneven shadows beside JazzShade..." [ok]
 - Reflection: The fallen planks cast long, uneven shadows beside JazzShade’s lamp, making the wreckage look like another exhibit. I wonder whether the knocking will draw everyone to the door before the argument claims what remains of the tower.
+
+## Frame 7398 — 2027-01-02
+- Said: "The plaster cake sits so heavily that the floorboards dip be..." [ok]
+- Reflection: The plaster cake sits so heavily that the floorboards dip beneath its edge, yet everyone circles it as carefully as a sleeping creature. I wonder whether that big footprint on the coat carries a dusting of plaster.
